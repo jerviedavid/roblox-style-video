@@ -9,7 +9,7 @@
 [![命令行需要 Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-268354?style=flat-square)](#深入使用与脚本工具)
 [![MIT 许可证](https://img.shields.io/badge/License-MIT-2563eb?style=flat-square)](LICENSE)
 
-**[地铁场景对比](#subway-acting-comparison)** · [短片示例](#短片示例) · [安装 v1.13.0](#作为-agent-skill-安装调用) · [Skill 指南](skills/roblox-style-video/SKILL.md)
+**[地铁场景对比](#subway-acting-comparison)** · [短片示例](#短片示例) · [安装 v1.14.0](#作为-agent-skill-安装调用) · [Skill 指南](skills/roblox-style-video/SKILL.md)
 
 [English](README.md) · **简体中文** · [繁體中文](docs/i18n/README.zh-TW.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Português](docs/i18n/README.pt-BR.md) · [Русский](docs/i18n/README.ru.md)
 
@@ -67,10 +67,10 @@
 
 ## 作为 Agent Skill 安装调用
 
-固定安装 [v1.13.0 Git 标签](https://github.com/yuzhang-zhong/roblox-style-video/tree/v1.13.0)即可获得上面的导演引擎、可选的弹性动作、故事起伏提示、电影感成片、发布套件与表演工作流：
+固定安装 [v1.14.0 Git 标签](https://github.com/yuzhang-zhong/roblox-style-video/tree/v1.14.0)即可获得上面的导演引擎、可选的弹性动作、故事起伏提示、电影感成片、发布套件与表演工作流：
 
 ```bash
-gh skill install yuzhang-zhong/roblox-style-video roblox-style-video@v1.13.0
+gh skill install yuzhang-zhong/roblox-style-video roblox-style-video@v1.14.0
 ```
 
 也可以通过跨 Agent 的 Skills CLI 从默认分支安装（支持 Claude Code、GitHub Copilot、Codex、Cursor、Gemini CLI 与 Pi）：
@@ -79,7 +79,7 @@ gh skill install yuzhang-zhong/roblox-style-video roblox-style-video@v1.13.0
 npx skills add https://github.com/yuzhang-zhong/roblox-style-video --skill roblox-style-video
 ```
 
-如果宿主没有自带安装命令，直接把[该标签下的完整 Skill 目录](https://github.com/yuzhang-zhong/roblox-style-video/tree/v1.13.0/skills/roblox-style-video)复制到宿主的 Skills 文件夹即可，注意保留 `SKILL.md`、`scripts/`、`references/`、`templates/` 和 `assets/` 在同一目录。
+如果宿主没有自带安装命令，直接把[该标签下的完整 Skill 目录](https://github.com/yuzhang-zhong/roblox-style-video/tree/v1.14.0/skills/roblox-style-video)复制到宿主的 Skills 文件夹即可，注意保留 `SKILL.md`、`scripts/`、`references/`、`templates/` 和 `assets/` 在同一目录。
 
 装好后，可以直接这样向 Agent 提需求：
 
@@ -200,7 +200,7 @@ node scripts/export_roblox_studio.mjs --spec templates/custom_story_spec.json --
 | 组件 | 作用 |
 | --- | --- |
 | [`skills/roblox-style-video/SKILL.md`](skills/roblox-style-video/SKILL.md) | Skill 主说明，定义制作模式（含 1–2 分钟短剧的导演模式 `Direct`）与角色造型规则。 |
-| [`scripts/director.mjs`](scripts/director.mjs) | 1–2 分钟短剧的剧本→分镜导演：镜头覆盖、景别运镜、走位、防跳切、黄金三秒钩子、按目标时长分配节奏、配乐与音效提示，并输出导演分镜表（末尾附故事起伏提示）；支持自由 `PROP` / `SET` / `PLACE` 语句、自定义角色造型与 `[give]` / `[drop]` 道具动作。 |
+| [`scripts/director.mjs`](scripts/director.mjs) | 1–2 分钟短剧的剧本→分镜导演：镜头覆盖、景别运镜、走位、防跳切、黄金三秒钩子、按目标时长分配节奏、配乐与音效提示（20 种配乐风格可按剧情自动选、74 种音效、人声优先混音），并输出导演分镜表（末尾附故事起伏提示）；支持自由 `PROP` / `SET` / `PLACE` 语句、自定义角色造型与 `[give]` / `[drop]` 道具动作。 |
 | [`scripts/spring_motion.mjs`](scripts/spring_motion.mjs) | 弹性动作：从关节曲线里找出姿态，几帧内冲到下一个姿态，再用阻尼弹簧过冲、回弹、停住。可选：`"motion": "bounce"` 或 `--motion bounce` |
 | [`scripts/story_arc.mjs`](scripts/story_arc.mjs) | 读导演分镜的故事起伏：张力曲线、主角处境、转折和注意力空档，输出分镜表里的提示、SVG 曲线图和只提示不拦截的故事检查。 |
 | [`scripts/scene_kit.mjs`](scripts/scene_kit.mjs) | 用基础形状自由搭建道具、场景、穿戴物/手持物与角色配色，并为外部模型生成对应的提示词描述。 |
@@ -214,7 +214,7 @@ node scripts/export_roblox_studio.mjs --spec templates/custom_story_spec.json --
 | [`scripts/render_blender.py`](scripts/render_blender.py) | 可选 Blender 4.2+/5.x 渲染后端，生成微倒角网格和经典贴图（展示图与逐镜关键帧静帧）。 |
 | [`scripts/export_roblox_studio.mjs`](scripts/export_roblox_studio.mjs) | 把分镜 JSON 转成可在 Roblox Studio 直接运行的 `.luau` 场景脚本。 |
 
-参考手册：[角色比例与材质](references/avatar-geometry-and-materials.md) · [经典道具词库](references/classic-roblox-catalog.md) · [各模型提示词](references/model-prompt-playbook.md) · [跑偏修复](references/rescue-and-anti-drift.md) · [镜头节奏与音效](references/short-video-beats-and-audio.md) · [12 套分镜模板](references/viral-archetypes-catalog.md) · [镜头与剪辑](references/cinematography-and-editing.md) · [传播度与发布](references/shareability.md) · [故事设计](references/story-design.md)
+参考手册：[角色比例与材质](references/avatar-geometry-and-materials.md) · [经典道具词库](references/classic-roblox-catalog.md) · [各模型提示词](references/model-prompt-playbook.md) · [跑偏修复](references/rescue-and-anti-drift.md) · [镜头节奏与音效](references/short-video-beats-and-audio.md) · [配乐与音效库](references/music-and-sound.md) · [12 套分镜模板](references/viral-archetypes-catalog.md) · [镜头与剪辑](references/cinematography-and-editing.md) · [传播度与发布](references/shareability.md) · [故事设计](references/story-design.md)
 
 本地验证：
 
