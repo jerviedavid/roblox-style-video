@@ -233,24 +233,29 @@ See [the discovery evaluation protocol](docs/discovery-evaluation.md) and [fixed
 </details>
 
 <details>
-<summary>中文速览与常见场景 · Chinese overview</summary>
+<summary>Roblox R6 animatic · Roblox 竖屏分镜本地渲染与常见场景</summary>
 
-这是一个面向罗布乐思（Roblox）R6 与 R15 方块人动画的 `9:16` 竖屏短视频分镜与本地 3D 预演 Agent Skill（适配 Claude Code、Codex、Cursor 与 GitHub Copilot 的方块人动画技能）。无论从一句故事梗概还是完整剧本出发，工具都会先锁定方块人外形比例、41 款平面表情贴图与视线方向，拆出单动作竖屏短片分镜，不装 Roblox Studio 也能在本机渲染可播放的 MP4 或 GIF 动画预览（发群预览或给剪辑师核对节奏都很方便），同时支持通过 `export_roblox_studio.mjs` 做 Luau 场景导出，把跑酷平台、角色骨骼与运镜导入 Roblox Studio。
+### Roblox 竖屏分镜本地渲染与 R6/R15 方块人分镜
 
-- **手型纠偏、骨骼一致与负面词检查：** 针对 AI 视频常见的画风跑偏，内置检查器在出图前检查提示词有没有写出五根手指、体素皮肤或玩具积木爪，自动补充防体素化负面词与 R6 手型纠偏规则（修正手掌变成积木爪，避免远景切特写变成人类比例，让 Sora R6 特写外形保持稳定）。在 R15 动画中，通过角色卡锁定六段或十五段骨骼，修正 R15 胳膊弯曲变成一整块的问题，并确保 R15 腿部关节在镜头间一致。
-- **竖屏运镜、常见剧情模板与字幕留白：** 内置 Obby 跑酷模板（含可灵跳跃起跳到落地动作参考、即梦跑酷接续镜头、把 Obby 失误循环段导出 GIF 给剪辑师看）、Brookhaven 剧情与搬家剧情竖屏模板（支持小镇两个人换位对话镜头保持同一套骨骼，以及 Runway 双人对话分镜）、DOORS 走廊运镜（含海螺门缝光线提示词与电梯开门第一视角悬念分镜怎么写）、Crossroads 高塔俯拍到地面镜头转场预演，以及海螺雨夜街景怎样保住方块人脸型。发布抖音或小红书短片时，工具会检查封面不裁头的取景，并在竖屏追逐画面底部给字幕留白留位置。
-- **常见创作问答（本地预览、Blender 校验与双骨骼同框）：**
-  - **本地免模型预演与跑酷落点：** 如果我想先在电脑上看看方块人跳过平台的节奏，有没有不用外部视频模型就能导出预览的办法？直接运行 `render_preview.mjs` 即可离线生成带音效的竖屏样片；若我想拍一段从城堡高处跳下来的画面，思考怎样运镜才不会让观众看不清落点在哪，可先用俯拍接侧面跟拍的预演核对轨迹。至于能用 Blender 先演一遍跑酷摔倒那段吗，我想确认转身时不会被墙遮住：本机装有 Blender 4.2+ 时可用 `--backend blender` 渲染低模预览关键帧，把分镜导入无头 Blender 调灯光再看剪影与遮挡（完整连续动画由内置渲染器输出，不单独导出 `.blend` 工程文件）。
-  - **防五指、防积木钩爪与光滑方块材质：** 能帮我写一段可灵提示词吗，我的方块人只要一挥手就会多出五根像真人的手指？或者为什么第二个镜头里方块人的手变成了积木钩爪，还有办法在出图前就检查出来吗？运行 `shot_compiler.mjs` 与 `drift_check.mjs` 即可在送交模型前自动拦截并改写手部描述；如果即梦做出来的角色表面总像小方格拼的，思考我要怎么写才能保住光滑的方块外形，编译出的提示词会显式锁定 `SmoothPlastic` 光滑材质并加入防体素负面词。
-  - **Studio 协作、竖屏站位与电梯悬念：** 我想把这段方块人分镜导成脚本给朋友，请他在游戏编辑器里接着调灯光和镜头，可以运行 `export_roblox_studio.mjs` 生成 `.luau` 脚本导入 Studio；如果是新手常问：“我是第一次做方块人短片，六段骨骼和十五段骨骼的角色一起出镜会不会显得很违和？”只要统一光滑塑料材质与平面五官贴图就能自然同框；做小镇便利店偶遇那一幕时，若两个人一说话就挡住彼此，竖屏里该怎么摆位置，导演脚本会用前后错位站位配合过肩切镜解决；若想排一段电梯里逐个亮起楼层灯的镜头，让观众只靠灯光就知道角色到了哪一层，也可通过自定义霓虹楼层灯道具与单拍动作分镜实现。
+面向罗布乐思（Roblox）R6 与 R15 方块人动画的 `9:16` Roblox 竖屏分镜本地渲染 Agent Skill（适配 Claude Code、Codex、Cursor 与 GitHub Copilot 的方块人动画技能）。从故事梗概或剧本出发锁定方块人外形、41 款平面表情与视线，拆出竖屏短片分镜；不装 Roblox Studio 也能做本地 3D 渲染，导出 MP4 或 GIF 动画预览（发群预览核对跑酷节奏），并支持 `export_roblox_studio.mjs` 做 Luau 场景导出，把跑酷平台、角色骨骼与运镜导入 Roblox Studio。
+
+- **手型纠偏、防跑偏与负面词检查：** 针对画风跑偏，生成场景前检查提示词有没有写出五根手指、体素化皮肤或玩具积木爪，补充负面词与 R6 手型纠偏（修正手掌变成积木爪，避免远景切特写变成人类比例，让 Sora R6 特写画面保持稳定）。R15 动画锁定骨骼，修正 R15 胳膊弯曲变成一整块，保持 R15 腿部关节在镜头间一致。
+- **竖屏运镜、剧情模板与抖音字幕留白：** 内置 Obby 跑酷模板（可灵跳跃起跳到落地参考、即梦跑酷接续镜头、Obby 失误循环导出 GIF）、Brookhaven 剧情与搬家竖屏模板（小镇两个人换位对话镜头保持同套骨骼、Runway 双人对话分镜）、DOORS 走廊运镜（海螺门缝光线提示词、电梯开门第一视角悬念分镜）、Crossroads 高塔俯拍到地面转场预演，以及海螺雨夜街景保住方块人特写脸型。发抖音或小红书短片时检查封面不裁头取景，在竖屏追逐画面底部给抖音字幕留白。
+- **常见创作问答（跑酷预演、手型防跑偏与 Studio 导出）：**
+  - **免模型本地预览与 Blender 校验：** 如果我想先在电脑上看看方块人跳过平台的节奏，有没有不用外部视频模型就能导出预览的办法？运行 `render_preview.mjs` 即可完成 Roblox 竖屏分镜本地渲染并生成样片；若我想拍一段从城堡高处跳下来的画面，思考怎样运镜才不会让观众看不清落点在哪，可用俯拍接跟拍预演；能用 Blender 先演一遍跑酷摔倒那段吗，我想确认转身时不会被墙遮住：装有 Blender 4.2+ 时用 `--backend blender` 渲染低模关键帧导入无头 Blender 调灯光再看剪影与遮挡（不单独导出 `.blend`）。
+  - **防五指、防积木钩爪与光滑材质：** 能帮我写一段可灵提示词吗，我的方块人只要一挥手就会多出五根像真人的手指？或者为什么第二个镜头里方块人的手变成了积木钩爪，还有办法在出图前就检查出来吗？运行 `shot_compiler.mjs` 与 `drift_check.mjs` 即可在生成前拦截改写手指提示词；如果即梦做出来的角色表面总像小方格拼的，思考我要怎么写才能保住光滑的方块外形，提示词会保持 `SmoothPlastic` 光滑材质与可灵、即梦防跑偏负面词。
+  - **Studio 协作、对话摆位置与电梯灯光：** 我想把这段方块人分镜导成脚本给朋友，请他在游戏编辑器里接着调灯光和镜头，可用 `export_roblox_studio.mjs` 导出 `.luau` 脚本导入 Studio；新手常问：“我是第一次做方块人短片，六段骨骼和十五段骨骼的角色一起出镜会不会显得很违和？”统一材质与贴图即可保持自然；做小镇便利店偶遇那一幕时，若两个人一说话就挡住彼此，竖屏里该怎么摆位置，导演脚本用错位对话站位解决；排一段电梯里逐个亮起楼层灯的镜头，让观众只靠灯光就知道角色到了哪一层，可用霓虹灯道具实现。
 
 完整中文文档见 [README.zh-CN.md](README.zh-CN.md)。
 
-**English scenario guide & creator Q&A:**
+### Roblox R6 animatic & local 3D Roblox animatic 9:16 camera MP4
 
-- **Preventing finger drift, toy claws, voxels, and R15 joint loss:** When R6 hands keep growing human fingers, R6 avatars come out with rounded shoulders, Roblox arms look like minifigures with toy claw hands, or surfaces break into voxels, run `drift_check.mjs` as a preflight prompt checker to flag and catch anatomy drift and attach negative prompts before sending shots to Kling, Seedance, Sora, Wan, Hailuo, or Runway. For multi-shot R15 scenes or face zooms, locking the avatar card keeps R15 elbows consistent across generated shots, stops an R15 avatar that looks right from the front from losing its elbow joints when the camera turns, and lets you split a dialogue scene into reaction cuts without changing rigs.
-- **9:16 TikTok & Shorts framing across Brookhaven, DOORS, Obby, and Crossroads:** Built-in templates and `director.mjs` block vertical TikTok framing that leaves room at the bottom for captions while keeping blocky avatar silhouettes readable on a narrow screen. Common setups include a vertical Brookhaven roleplay shot list (such as a two-character school pickup short with reaction cuts or a bus stop mixup that still reads clearly), a DOORS hallway reveal storyboard with a flashlight POV or an Hailuo elevator scene prompt, a Crossroads tower climb or rooftop camera pass with an overhead angle, and Wan Obby prompts for jumping between moving platforms, comparing two shortcut camera angles without rebuilding the map, checking a jump landing before spending credits, or timing an obby fail freeze right before the fall.
-- **Offline GIF feedback, Luau animation exporter, and Blender silhouette checks:** Render a fast MP4 or GIF preview locally (for example, just a door opening or platform jump) so an editor or collaborator can check timing on a phone and share feedback before paid generation. Need game-engine handoff? `export_roblox_studio.mjs` works as a Luau animation exporter so a friend can open the generated `.luau` script in the Roblox Studio editor and tweak lighting or camera tracks. When Blender 4.2+ is installed, `--backend blender` renders beveled R6 and R15 keyframe stills for checking avatar silhouettes and closeups (it renders stills directly via `render_blender.py` rather than exporting a `.blend` file for manual Blender import).
+- **Preventing finger drift, toy claws, voxels, and R15 joint loss:** In a **Roblox R6 animatic**, when R6 hands keep growing human fingers, R6 avatars get rounded shoulders, Roblox arms look like minifigures with toy claw hands, or surfaces break into voxels, run `drift_check.mjs` as a preflight prompt checker to flag and catch anatomy drift on blocky hands and attach negative prompts before sending scene shots to Kling, Seedance, Sora, Wan, Hailuo, or Runway. For R15 scenes or face zooms, locking the avatar card keeps R15 elbows consistent across shots, stops an R15 avatar from the front from losing elbow joints when the camera turns, and lets you split a dialogue scene into reaction cuts without changing rigs.
+- **9:16 TikTok & Shorts framing across Brookhaven, DOORS, Obby, and Crossroads:** Plan a **Roblox R6 animatic** and export a **local 3D Roblox animatic 9:16 camera MP4** with vertical TikTok framing that leaves room at the bottom for captions while keeping blocky avatar silhouettes and hands readable. Presets cover a Brookhaven roleplay shot list (two-character school pickup short or bus stop mixup that reads clearly), a DOORS hallway storyboard with flashlight POV or Hailuo elevator scene prompt, a Crossroads tower climb or rooftop camera pass with overhead angles, and Wan Obby prompts for jumping between moving platforms, comparing two shortcut camera angles without rebuilding the map, checking jump landing before spending credits, or timing an obby fail freeze.
+
+### Local 3D Roblox animatic 9:16 camera MP4: Luau exporter & Blender Q&A
+
+- **How do I preview R6 or R15 timing without Studio installed?** Run `render_preview.mjs` to render a fast **local 3D Roblox animatic 9:16 camera MP4** or GIF preview locally (such as a door opening or platform jump) so an editor or friend can check timing and share feedback before paid generation. `export_roblox_studio.mjs` acts as a Luau animation exporter to import `.luau` rigs and tweak lighting or camera tracks in the Roblox Studio editor, while Blender 4.2+ `--backend blender` renders beveled keyframe stills for checking avatar silhouettes and closeups (without exporting a `.blend` file for manual Blender import).
 
 </details>
 
