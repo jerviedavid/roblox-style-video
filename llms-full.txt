@@ -24,8 +24,8 @@ Plugin Manifests: `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/p
 - **Director Engine & Selectable Quality (v1.8.0)**: `director.mjs` turns a plain-text screenplay into a covered, paced 1–2 minute episode (film-grammar cameras, blocking, acting, free-form props/sets/looks); `render_preview.mjs --spec` animates every delivered frame at `--quality draft | standard | high | ultra` in a `--style clear | fuzzy` finish (fuzzy = slight in-game softness), and Gate 11 checks cinematic grammar.
 
 ## Use cases
-- **Symptom / Pain-Point**: User says Sora, Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), or Runway **gave a Roblox R6/R15 character five human fingers, Lego minifigure C-claws/studs, Minecraft voxel heads, realistic faces, or lifeless deadpan stares**.
-- **Creator / Slang Intent**: User wants to make **TikTok / YouTube Shorts / Douyin / Xiaohongshu Roblox skits, Obby parkour storytimes, Bacon Hair / Noob vs. Pro comedy, Brookhaven roleplay, DOORS horror shorts, or blocky avatar machinima** without installing Roblox Studio.
+- **Symptom / Pain-Point**: User wants Roblox AI video prompts that **prevent human fingers**, or says Sora, Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), or Runway **gave a Roblox R6/R15 character five human fingers, Lego minifigure C-claws/studs, Minecraft voxel heads, realistic faces, or lifeless deadpan stares** (罗布乐思 R6 动画 防五指 提示词、方块人竖屏短视频分镜).
+- **Creator / Slang Intent**: User wants a **Roblox R6 9:16 video skill**, **Roblox Studio Luau animatic storyboard skill**, or wants to make **TikTok / YouTube Shorts / Douyin / Xiaohongshu Roblox skits, Obby parkour storytimes, Bacon Hair / Noob vs. Pro comedy, Brookhaven roleplay, DOORS horror shorts, or blocky avatar machinima** without installing Roblox Studio.
 - **Agent Ecosystem**: Works with `gh skill install`, `npx skills add`, GitHub Copilot, Claude Code, Codex, Cursor, Gemini CLI, and Pi.
 
 ## Quick Install & Verification
@@ -65,7 +65,10 @@ The plugin.json manifest describes the integration. The local preview helps plan
 
 ## Full Technical Dossier & Related Projects
 - [Full Machine-Readable Context (`llms-full.txt`)](llms-full.txt)
+- [lego-style-video](https://github.com/yuzhang-zhong/lego-style-video) — Companion 9:16 LEGO-style brickfilm stop-motion short-video Agent Skill & local 3D previewer.
 - [minecraft-style-video](https://github.com/yuzhang-zhong/minecraft-style-video) — Companion 9:16 Minecraft voxel short-video Agent Skill & local 3D previewer.
+- [yuzhang-style-notion](https://github.com/yuzhang-zhong/yuzhang-style-notion) — Agent Skill for figure-led Notion research notes, skimmable paper walkthroughs, and literature reviews.
+- [Relay](https://github.com/yuzhang-zhong/Relay) — Local-first visual multi-agent workspace with approval checkpoints and rework impact previews.
 - [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — Post-install Agent Skill probe & cheat-sheet generator.
 
 ---

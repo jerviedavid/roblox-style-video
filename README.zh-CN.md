@@ -53,7 +53,7 @@
   <a href="examples/red-light-freeze/assets/red_light_freeze.mp4"><img src="examples/red-light-freeze/assets/red_light_freeze.gif" width="134" alt="Red Light Freeze 9:16 animated preview" /></a>
 </p>
 
-**1–2 分钟导演短片**（`scripts/director.mjs` 读纯文本剧本自动导演，逐帧动画）：[地铁最后一个座位](examples/director-subway-seat-war/)（80 秒、33 镜）与[最后一块蛋糕](examples/director-last-cake/)（45 秒，场景、道具、造型全部自由搭建）。[画质，你来选](examples/promo-quality-select/)是一支 57 秒的可选画质宣传片：同一组镜头按每档 `--quality` 和 `--style` 渲染后剪在一起。
+**1 到 2 分钟导演短片**（`scripts/director.mjs` 读纯文本剧本自动导演，逐帧动画）：[地铁最后一个座位](examples/director-subway-seat-war/)（80 秒、33 镜）与[最后一块蛋糕](examples/director-last-cake/)（45 秒，场景、道具、造型全部自由搭建）。[画质，你来选](examples/promo-quality-select/)是一支 57 秒的可选画质宣传片：同一组镜头按每档 `--quality` 和 `--style` 渲染后剪在一起。
 
 <p align="center">
   <a href="examples/director-subway-seat-war/assets/the_last_subway_seat.mp4"><img src="examples/director-subway-seat-war/assets/the_last_subway_seat.gif" width="180" alt="地铁最后一个座位 80 秒导演短片" /></a>
@@ -114,7 +114,7 @@ npx skills add https://github.com/yuzhang-zhong/roblox-style-video --skill roblo
 
 </details>
 
-### 1–2 分钟短剧：剧本 → 导演 → 渲染
+### 1 到 2 分钟短剧：从剧本到导演分镜与渲染
 
 把故事写成节拍（台词、反应、笑点、反转），由 `director.mjs` 自动决定镜头覆盖、景别、运镜、走位、节奏、转场与音效；先出草稿检查节奏，再出交付画质，或把分镜交给外部模型生成后自动组装：
 
@@ -153,7 +153,7 @@ CAST: mo=commuter:Mo:grin:shirt=#14b8a6:pants=navy:hair=brown
 
 ### 提前拦住画风跑偏
 
-在把提示词送去外部模型之前，内置检查脚本会自动排查真人五指、乐高圆粒与 C 型爪、像素体素混入、单镜动作超载，以及手机小屏上看不清表情和道具的问题。
+在把提示词送去外部模型之前，内置检查脚本会自动执行防五指（排查真人五根手指）、防乐高圆粒与 C 型爪、防像素体素混入、防单镜动作超载，以及手机小屏上看不清表情和道具的问题。
 
 <p align="center">
   <img src="assets/showcase/drift_rescue_comparison.zh.png" width="760" alt="真人五指、乐高圆粒与C型爪、MC像素方头与标准 R6 方块比例几何对比图" />
@@ -201,8 +201,8 @@ node scripts/export_roblox_studio.mjs --spec templates/custom_story_spec.json --
 
 | 组件 | 作用 |
 | --- | --- |
-| [`skills/roblox-style-video/SKILL.md`](skills/roblox-style-video/SKILL.md) | Skill 主说明，定义制作模式（含 1–2 分钟短剧的导演模式 `Direct`）与角色造型规则。 |
-| [`scripts/director.mjs`](scripts/director.mjs) | 1–2 分钟短剧的剧本→分镜导演：镜头覆盖、景别运镜、走位、防跳切、黄金三秒钩子、按目标时长分配节奏、配乐与音效提示（20 种配乐风格可按剧情自动选、74 种音效、人声优先混音），并输出导演分镜表（末尾附故事起伏提示）；支持自由 `PROP` / `SET` / `PLACE` 语句、自定义角色造型与 `[give]` / `[drop]` 道具动作。 |
+| [`skills/roblox-style-video/SKILL.md`](skills/roblox-style-video/SKILL.md) | Skill 主说明，定义制作模式（含 1 到 2 分钟短剧的导演模式 `Direct`）与角色造型规则。 |
+| [`scripts/director.mjs`](scripts/director.mjs) | 1 到 2 分钟短剧的剧本转分镜导演：镜头覆盖、景别运镜、走位、防跳切、黄金三秒钩子、按目标时长分配节奏、配乐与音效提示（20 种配乐风格可按剧情自动选、74 种音效、人声优先混音），并输出导演分镜表（末尾附故事起伏提示）；支持自由 `PROP` / `SET` / `PLACE` 语句、自定义角色造型与 `[give]` / `[drop]` 道具动作。 |
 | [`scripts/spring_motion.mjs`](scripts/spring_motion.mjs) | 弹性动作：从关节曲线里找出姿态，几帧内冲到下一个姿态，再用阻尼弹簧过冲、回弹、停住。可选：`"motion": "bounce"` 或 `--motion bounce` |
 | [`scripts/story_arc.mjs`](scripts/story_arc.mjs) | 读导演分镜的故事起伏：张力曲线、主角处境、转折和注意力空档，输出分镜表里的提示、SVG 曲线图和只提示不拦截的故事检查。 |
 | [`scripts/scene_kit.mjs`](scripts/scene_kit.mjs) | 用基础形状自由搭建道具、场景、穿戴物/手持物与角色配色，并为外部模型生成对应的提示词描述。 |
@@ -238,9 +238,11 @@ Agent Skill 回复与命令行 `--lang` 支持 `en`、`zh`、`zh-tw`、`ja`、`k
 
 ## 相关项目
 
-来自 [Yuzhang Zhong](https://github.com/yuzhang-zhong) 的其他 AI 短视频与 Agent Skill 项目：
+来自 [Yuzhang Zhong](https://github.com/yuzhang-zhong) 的其他 AI 短视频、工作流与 Agent Skill 项目：
 
 - [lego-style-video](https://github.com/yuzhang-zhong/lego-style-video)：9:16 乐高风格定格积木短视频 Agent Skill 与本地 3D 预演工具。
 - [minecraft-style-video](https://github.com/yuzhang-zhong/minecraft-style-video)：9:16 Minecraft 体素短视频 Agent Skill 与本地 3D 预演引擎。
+- [yuzhang-style-notion](https://github.com/yuzhang-zhong/yuzhang-style-notion)：面向论文精读、图文对应与文献综述的 Notion 研究笔记 Agent Skill。
+- [Relay](https://github.com/yuzhang-zhong/Relay)：本地优先的可视化多智能体协作工作台，支持审批关卡、返工范围预览与产物核查。
 - [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding)：新装 Agent Skill 安全只读探测与一页式速查卡生成工具。
 - [API-Guard](https://github.com/yuzhang-zhong/API-Guard)：用系统钥匙串替代明文 `.env` 的 API Key 隔离 CLI 与 Agent Skill。

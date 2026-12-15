@@ -2,7 +2,7 @@
 
 # Roblox Style Video Skill
 
-An Agent Skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a short story idea into a `9:16` Roblox-style animated short. It builds consistent blocky characters, a 4-shot vertical storyboard, an offline 3D MP4/GIF preview you can watch before paying for video credits, and optional prompts for Kling, Seedance, Hailuo, Wan, Sora, or Runway.
+An Agent Skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a short story idea into a `9:16` Roblox-style animated short. It builds consistent R6 and R15 blocky characters, a 4-shot vertical storyboard, an offline 3D MP4/GIF animatic preview you can watch before paying for video credits, and optional prompts for Kling, Seedance, Hailuo, Wan, Sora, or Runway.
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-0f172a?style=flat-square)](skills/roblox-style-video/SKILL.md)
 [![Skill validation](https://github.com/yuzhang-zhong/roblox-style-video/actions/workflows/skill-validation.yml/badge.svg)](https://github.com/yuzhang-zhong/roblox-style-video/actions/workflows/skill-validation.yml)
@@ -19,7 +19,7 @@ An Agent Skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a s
 
 ## Why this exists
 
-Asking an AI video model for "a Roblox short" usually runs into two problems. First, the style drifts: blocky hands sprout five human fingers, avatars pick up Lego C-claws or floor studs, heads turn into Minecraft cubes, and limbs bend like rubber whenever a single clip tries to pack in too many actions. Second, even when the proportions stay intact, blocky characters stare straight ahead and look lifeless.
+Asking a Roblox AI video model for "a Roblox short" usually runs into two problems. First, the style drifts: blocky hands sprout five human fingers, avatars pick up Lego C-claws or floor studs, heads turn into Minecraft cubes, and limbs bend like rubber whenever a single clip tries to pack in too many actions. Second, even when the proportions stay intact, blocky characters stare straight ahead and look lifeless.
 
 This skill splits the work into clear steps so you can lock both the look and the acting before spending generation credits. Your agent plans the cast and expressions, breaks the story into four single-action shots, checks prompts for style drift, and renders an offline 3D animatic locally so you can review framing, timing, and chat bubbles first.
 
@@ -53,7 +53,7 @@ Twelve classic blocky story formats are built in, from Obby runs and Brookhaven 
   <a href="examples/red-light-freeze/assets/red_light_freeze.mp4"><img src="examples/red-light-freeze/assets/red_light_freeze.gif" width="134" alt="Red Light Freeze 9:16 animated preview" /></a>
 </p>
 
-**1–2 minute director shorts** (`scripts/director.mjs` from a plain-text script; every frame animated): [The Last Subway Seat](examples/director-subway-seat-war/) (80 s, 33 shots) and [The Last Cake](examples/director-last-cake/) (45 s, free-form set, props and outfits). [Pick Your Quality](examples/promo-quality-select/) is a 57-second promo for `--quality` and `--style`, cut from the same shots rendered at every setting.
+**1 to 2 minute director shorts** (`scripts/director.mjs` from a plain-text script; every frame animated): [The Last Subway Seat](examples/director-subway-seat-war/) (80 s, 33 shots) and [The Last Cake](examples/director-last-cake/) (45 s, free-form set, props and outfits). [Pick Your Quality](examples/promo-quality-select/) is a 57-second promo for `--quality` and `--style`, cut from the same shots rendered at every setting.
 
 <p align="center">
   <a href="examples/director-subway-seat-war/assets/the_last_subway_seat.mp4"><img src="examples/director-subway-seat-war/assets/the_last_subway_seat.gif" width="180" alt="The Last Subway Seat 80-second director short" /></a>
@@ -114,7 +114,7 @@ Chaining three or four actions inside a 4-5 second clip causes video models to m
 
 </details>
 
-### 1–2 minute shorts: script → director → render
+### 1 to 2 minute shorts: script to director to render
 
 Write the story as beats (dialogue, reactions, gags, reveals) and let `director.mjs` choose coverage, shot sizes, camera moves, blocking, pacing, transitions and sound. Render a fast draft, then the delivery quality, or send the shots to an external engine and assemble the clips:
 
@@ -140,7 +140,7 @@ Quality profiles: `draft` (720p), `standard`, `high` and `ultra` (1080×1920, 24
 
 **Ready to post.** Every render and every assembly also writes a `publish/` folder next to the video: a cover in 9:16 and 3:4 (plus one without text), the first 1.5 seconds as a strip, a contact sheet, and `publish.md` with title options, description, hashtags, a comment prompt, per-platform notes and a check of the finished file (format and colour tags, loudness, silence, black or frozen pictures, a readable face in the opening, captions over faces). Run it on any MP4 with `node scripts/publish_kit.mjs --video final.mp4 --spec episode.json`, or skip it with `--no-publish-kit`. See the [shareability guide](references/shareability.md).
 
-**Free-form props, sets and looks.** Nothing has to come from a preset: build props from primitive parts (any size, colour, material, pattern), make your own set (sky, floor, wall, set pieces that actors walk to, sit on or put things on), dress the cast in any colours and worn or held items, and hand objects over with `[give]` / `[drop]` beats — all in the script:
+**Free-form props, sets and looks.** Nothing has to come from a preset: build props from primitive parts (any size, colour, material, pattern), make your own set (sky, floor, wall, set pieces that actors walk to, sit on or put things on), dress the cast in any colours and worn or held items, and hand objects over with `[give]` / `[drop]` beats, all in the script:
 
 ```text
 PROP cake "草莓蛋糕 / strawberry cake": cylinder 0.34x0.2 cream | cylinder 0.36x0.04 pink @0,0.21,0 | sphere 0.07 red glossy @0,0.27,0
@@ -153,7 +153,7 @@ See the [free-form example](examples/director-last-cake/) and [§8 of the guide]
 
 ### Keeping the blocky look consistent
 
-Before you spend paid video credits, the skill checks each prompt for common style leaks (human fingers, Lego claws and floor studs, voxel cubes, or action overload) and verifies that expressions and props remain readable on a small phone screen.
+Before you spend paid video credits, the skill checks each prompt to prevent human fingers, Lego claws and floor studs, voxel cubes, or action overload, and verifies that expressions and props remain readable on a small phone screen.
 
 <p align="center">
   <img src="assets/showcase/drift_rescue_comparison.en.png" width="760" alt="Geometry check comparing human fingers, Lego C-claws, and voxel heads against locked blocky R6 proportions" />
@@ -180,7 +180,7 @@ The default local renderer runs on Node.js 18+ with zero npm dependencies, and n
 
 Local previews come with synthesized sound so you can judge pacing, staging, and proportions before paying for video generation. When you want finished AI video clips, paste the generated prompts into Kling, Seedance, Hailuo, Wan, Sora, or Runway.
 
-If Blender 4.2+ is installed locally, passing `--backend auto` switches the previewer to beveled polygon meshes and classic clothing textures. For director episodes, Blender renders per-shot keyframe stills (`--backend blender --shots-only`); the animated cut always comes from the built-in renderer. You can also export any story spec into a runnable Roblox Studio `.luau` script.
+If Blender 4.2+ is installed locally, passing `--backend auto` switches the previewer to beveled polygon meshes and classic clothing textures. For director episodes, Blender renders per-shot keyframe stills (`--backend blender --shots-only`); the animated cut always comes from the built-in renderer. You can also export any story spec into a runnable Roblox Studio Luau (`.luau`) script.
 
 <a name="skill-workflow-and-quick-start"></a>
 <a name="under-the-hood"></a>
@@ -201,8 +201,8 @@ Use `--style fuzzy` for the slight softness of in-game footage with the same cha
 
 | Component | Role |
 | --- | --- |
-| [`skills/roblox-style-video/SKILL.md`](skills/roblox-style-video/SKILL.md) | Skill instructions, production modes (including `Direct` for 1–2 minute shorts), and geometry rules. |
-| [`scripts/director.mjs`](scripts/director.mjs) | Script → shot list for 1–2 minute shorts: coverage, film-grammar cameras, blocking, anti jump-cut, hooks, pacing to a target duration, music and SFX cues (20 score moods chosen from the story, 74 effects, a voice-first mix), plus a director's shot list that ends with the story arc notes. Reads free-form `PROP` / `SET` / `PLACE` lines, custom cast looks and `[give]` / `[drop]` beats. |
+| [`skills/roblox-style-video/SKILL.md`](skills/roblox-style-video/SKILL.md) | Skill instructions, production modes (including `Direct` for 1 to 2 minute shorts), and geometry rules. |
+| [`scripts/director.mjs`](scripts/director.mjs) | Script to shot list for 1 to 2 minute shorts: coverage, film-grammar cameras, blocking, anti jump-cut, hooks, pacing to a target duration, music and SFX cues (20 score moods chosen from the story, 74 effects, a voice-first mix), plus a director's shot list that ends with the story arc notes. Reads free-form `PROP` / `SET` / `PLACE` lines, custom cast looks and `[give]` / `[drop]` beats. |
 | [`scripts/spring_motion.mjs`](scripts/spring_motion.mjs) | Bounce motion: finds the poses in a joint's curve, travels between them in a few frames and lands on a damped spring. Optional: `"motion": "bounce"` or `--motion bounce` |
 | [`scripts/story_arc.mjs`](scripts/story_arc.mjs) | Story arc of a directed episode: tension curve, the hero's fortune, turns and attention gaps, as shot-list notes, an SVG chart and the advisory story gate. |
 | [`scripts/scene_kit.mjs`](scripts/scene_kit.mjs) | Free-form props, sets, worn / held items and character colours built from primitive parts, plus their prompt descriptions for external engines. |
@@ -228,6 +228,17 @@ See [the discovery evaluation protocol](docs/discovery-evaluation.md) and [fixed
 
 </details>
 
+<details>
+<summary>中文速览与常见场景 · Chinese overview</summary>
+
+这是一个面向罗布乐思（Roblox）R6 与 R15 方块人动画的 `9:16` 竖屏短视频分镜与本地 3D 预演 Agent Skill，支持 Claude Code、Codex、Cursor 与 GitHub Copilot。输入一句故事想法或纯文本剧本，工具会先锁定方块人身体比例、41 款平面表情贴图与视线方向，拆出单动作竖屏短视频分镜，并在本机直接渲染可播放的 MP4/GIF 预演（无需安装 Roblox Studio 或配置视频模型 API Key），也可导出可在 Roblox Studio 运行的 Luau 场景脚本。
+
+针对 AI 生成罗布乐思 R6 动画常见的画风跑偏问题，内置检查器提供防五指（防止方块手长出五根人类手指）、防乐高圆粒与 C 型爪、防像素体素串味及手机缩略图可读性检查。确认本地预演的走位、头顶聊天气泡和节奏后，可编译适配可灵（Kling）、即梦（Seedance / Jimeng）、海螺（Hailuo）、通义万相（Wan）、Sora 与 Runway 的图生视频与文生视频提示词，适合制作跑酷故事会、Brookhaven 小镇追逐、DOORS 惊悚走廊与日常搞笑短剧。
+
+完整中文文档见 [README.zh-CN.md](README.zh-CN.md)。
+
+</details>
+
 ## Languages
 
 Agent replies and CLI `--lang` output support `en`, `zh`, `zh-tw`, `ja`, `ko`, `es`, `fr`, `de`, `pt`, and `ru`.
@@ -238,9 +249,11 @@ Agent replies and CLI `--lang` output support `en`, `zh`, `zh-tw`, `ja`, `ko`, `
 
 ## Related projects
 
-More AI video and Agent Skill projects by [Yuzhang Zhong](https://github.com/yuzhang-zhong):
+More AI video, workflow, and Agent Skill projects by [Yuzhang Zhong](https://github.com/yuzhang-zhong):
 
 - [lego-style-video](https://github.com/yuzhang-zhong/lego-style-video): 9:16 LEGO-style brickfilm stop-motion short-video Agent Skill and local 3D previewer.
 - [minecraft-style-video](https://github.com/yuzhang-zhong/minecraft-style-video): 9:16 Minecraft voxel character, mob, and block short-video Agent Skill and local 3D animatic CLI.
+- [yuzhang-style-notion](https://github.com/yuzhang-zhong/yuzhang-style-notion): Agent Skill for figure-led Notion research notes, skimmable paper walkthroughs, and literature reviews.
+- [Relay](https://github.com/yuzhang-zhong/Relay): Local-first visual multi-agent workspace with approval checkpoints, rework impact previews, and artifact checks.
 - [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding): Post-install read-only Agent Skill probe that builds a one-page cheat sheet of hidden commands and prompts.
 - [API-Guard](https://github.com/yuzhang-zhong/API-Guard): Zero-dependency OS keychain API key vault CLI and Skill to keep `.env` secrets away from coding agents.
