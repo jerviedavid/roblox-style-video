@@ -15,7 +15,7 @@
 
 </div>
 
-<p align="center"><a href="https://yuzhang-zhong.github.io/roblox-style-video/zh/">方块人竖屏短片静音后，怎样让观众看懂角色在指什么？</a></p>
+<p align="center"><a href="https://yuzhang-zhong.github.io/roblox-style-video/zh/">方块人竖屏短片静音后，怎样让观众看懂角色在指什么？</a> · <a href="https://yuzhang-zhong.github.io/roblox-style-video/zh/#shape">方块人为什么越来越像积木人？</a></p>
 
 ## 这个项目解决什么问题
 

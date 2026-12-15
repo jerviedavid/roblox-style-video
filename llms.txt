@@ -61,3 +61,11 @@ The plugin.json manifest describes the integration. The local preview helps plan
 - [yuzhang-style-notion](https://github.com/yuzhang-zhong/yuzhang-style-notion) — Agent Skill for figure-led Notion research notes, skimmable paper walkthroughs, and literature reviews.
 - [Relay](https://github.com/yuzhang-zhong/Relay) — Local-first visual multi-agent workspace with approval checkpoints and rework impact previews.
 - [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — Post-install Agent Skill probe & cheat-sheet generator.
+
+## One gesture across two takes
+
+- [What should an R6 character sheet fix?](https://yuzhang-zhong.github.io/roblox-style-video/#rig)
+- [How should I brief Claude Code on a vertical short?](https://yuzhang-zhong.github.io/roblox-style-video/#brief)
+- [Can I review staging without Roblox Studio?](https://yuzhang-zhong.github.io/roblox-style-video/#studio)
+- [Why does my block avatar start looking like a toy brick?](https://yuzhang-zhong.github.io/roblox-style-video/#shape)
+- [What can I check before using Seedance?](https://yuzhang-zhong.github.io/roblox-style-video/#seedance)

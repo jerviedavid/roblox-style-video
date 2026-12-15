@@ -95,39 +95,10 @@ npm run validate && npm run test:discovery && npm test
 
 Run `npm run render` on Windows with PowerShell and ffmpeg for full video packaging.
 
-## Example discovery queries
+## One gesture across two takes
 
-These are example use cases, not verified search ranks or recommendations from other AI products.
-
-- [M1_exact] `roblox-style-video Agent Skill` (key terms: roblox-style-video, Agent Skill)
-- [M1_exact] `yuzhang-zhong/roblox-style-video` (key terms: yuzhang-zhong/roblox-style-video)
-- [M1_exact] `avatar_spec.mjs shot_compiler.mjs drift_check.mjs render_preview.mjs` (key terms: avatar_spec.mjs, shot_compiler.mjs, drift_check.mjs, render_preview.mjs)
-- [M1_exact] `subway-acting-versus-baseline Cast Acting Sheet` (key terms: subway-acting-versus-baseline, Cast Acting Sheet)
-- [M2_en_symptom] `Sora or Kling gave my Roblox R6 avatar five human fingers` (key terms: five human fingers, R6, Kling, Sora)
-- [M2_en_symptom] `stop AI video turning Roblox character into Lego minifigure C-claws and floor studs` (key terms: Lego, C-claws, studs, SmoothPlastic)
-- [M2_en_symptom] `prevent Roblox avatar drifting into Minecraft voxel cubes or realistic face` (key terms: Minecraft, voxel, 2D face decal)
-- [M2_en_symptom] `fix deadpan lifeless stare on blocky avatar short videos with gaze tracking` (key terms: deadpan, gazeTarget, pupil)
-- [M3_zh_colloquial] `AI生成罗布乐思Roblox小人长出五根手指变成乐高或MC方块串味怎么解决` (key terms: 罗布乐思, 五根人类手指, 乐高, 串味)
-- [M3_zh_colloquial] `不用装Roblox Studio做9:16竖屏方块人跑酷搞笑短剧` (key terms: Roblox Studio, 9:16, 跑酷)
-- [M3_zh_colloquial] `可灵即梦海螺通义万相生成Roblox培根头Noob短视频提示词` (key terms: 可灵, 即梦, 海螺, 通义万相, Noob)
-- [M3_zh_colloquial] `方块小人眼神呆滞怎么加视线追踪和不对称眉毛表演控制` (key terms: 眼神呆滞, 视线, 眉毛)
-- [M4_alternative] `generate Roblox machinima TikTok and YouTube Shorts without installing Roblox Studio` (key terms: machinima, TikTok, YouTube Shorts, Roblox Studio)
-- [M4_alternative] `offline zero-API-key 3D blocky avatar MP4 and GIF animatic previewer` (key terms: zero API keys, MP4, GIF, Node.js 18+)
-- [M4_alternative] `deterministic prompt compiler alternative to raw ChatGPT Roblox video prompts` (key terms: 10-gate, anti-drift, I2V/T2V)
-- [M4_alternative] `Moon Animator or Blender Roblox animation storyboard previsualization alternative` (key terms: Moon Animator, Blender, storyboard)
-- [M5_tech_stack] `lock 2x2x1 torso 1x2x1 limbs 1.2x1.2x1.2 studless barrel head geometry` (key terms: 2x2x1, 1x2x1, 1.2x1.2x1.2)
-- [M5_tech_stack] `BillboardGui overhead chat bubble SmoothPlastic WoodPlanks Neon materials` (key terms: BillboardGui, SmoothPlastic, WoodPlanks, Neon)
-- [M5_tech_stack] `64x64 thumbnail contrast readability gate and 9:16 safe-zone audit` (key terms: 64x64, safe-zone, Gates 9–10)
-- [M5_tech_stack] `zero npm dependencies Node.js 18+ 3D renderer and 3-view turnaround sheet` (key terms: Zero npm dependencies, Node.js 18+, turnaround)
-- [M6_agent_workflow] `gh skill install roblox-style-video Claude Code Copilot Codex Cursor` (key terms: gh skill install yuzhang-zhong/roblox-style-video, Claude Code, GitHub Copilot, Codex, Cursor)
-- [M6_agent_workflow] `npx skills add roblox-style-video Gemini CLI Pi` (key terms: npx skills add https://github.com/yuzhang-zhong/roblox-style-video, Gemini CLI, Pi)
-- [M6_agent_workflow] `Kling Seedance Jimeng Hailuo Wan Sora Runway Roblox prompt pack` (key terms: Kling, Seedance, Jimeng, Hailuo, Wan, Sora, Runway)
-- [M6_agent_workflow] `Agent Plugins v1.0.0 plugin.json for Roblox short-video automation` (key terms: plugin.json, short-video)
-- [M7_llm_chat] `What GitHub Agent Skill creates 9:16 Roblox R6 and R15 shorts with character consistency?` (key terms: R6/R15, 9:16, character, Agent Skill)
-- [M7_llm_chat] `How can I preview a 4-shot Roblox Obby or Brookhaven skit locally as MP4 before paying for video credits?` (key terms: Obby, Brookhaven, MP4, 4-shot)
-- [M7_llm_chat] `有没有支持Claude Code和Codex的Roblox方块人短视频分镜与防崩坏Skill` (key terms: 方块人短视频, Claude Code, Codex)
-- [M7_llm_chat] `小红书抖音爆款Roblox跑酷故事会视频怎么用AI批量写分镜` (key terms: 小红书, 抖音, 分镜)
-- [M8_persona_longtail] `Brookhaven police chase DOORS hotel hallway Crossroads sword duel templates` (key terms: Brookhaven, DOORS, Crossroads)
-- [M8_persona_longtail] `Bacon Hair Noob vs Pro comedy tornado disaster tower classroom exam skits` (key terms: Bacon Hair, Noob, tornado, classroom)
-- [M8_persona_longtail] `cozy cafe tycoon burnt pizza slapstick runway outfit drop red-light freeze` (key terms: cafe tycoon, burnt pizza, runway, red-light)
-- [M8_persona_longtail] `10-language Roblox video skill supporting Japanese Korean Spanish Portuguese Russian` (key terms: README.ja.md, README.ko.md, README.es.md, README.pt-BR.md, README.ru.md)
+- [What should an R6 character sheet fix?](https://yuzhang-zhong.github.io/roblox-style-video/#rig) Choose the rig before drawing the four shots. Keep a front view of the block hands and silhouette beside the board. Check every cut against that reference so an R15 joint pattern does not slip into an R6 scene.
+- [How should I brief Claude Code on a vertical short?](https://yuzhang-zhong.github.io/roblox-style-video/#brief) Give it one action, a 9:16 frame and a time limit. In the subway scene, ask for the moment Mo sees the seat, looks to the other rider and offers it. Read the four-shot plan before rendering.
+- [Can I review staging without Roblox Studio?](https://yuzhang-zhong.github.io/roblox-style-video/#studio) Use the local 3D renderer for PNG keyframes. In the two 15-second subway takes, mute the sound and compare where your eye goes before the pointing gesture. Encoding the full preview also needs Windows PowerShell and ffmpeg.
+- [Why does my block avatar start looking like a toy brick?](https://yuzhang-zhong.github.io/roblox-style-video/#shape) Freeze the frame where the shape changes. Compare the hand, head and joint layout with the selected rig. A C-shaped grip suggests the wrong design reference. Restore the character sheet before changing the gesture.
+- [What can I check before using Seedance?](https://yuzhang-zhong.github.io/roblox-style-video/#seedance) Inspect the story pack with scripts/drift_check.mjs. Carry the same character reference into the prompts for each shot. Compare the first generated frame with the local preview before committing to the remaining clips.
