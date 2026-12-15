@@ -31,7 +31,7 @@
 
 [并排播放两段 15 秒预演](https://yuzhang-zhong.github.io/roblox-style-video/#compare-takes)。拖动同一条时间轴，比较乘客指向空座前的视线。
 
-下面两段本地预演沿用完全相同的角色、车厢、机位和 15 秒节奏。加入表演设计后，Mo 会先用视线瞄向空座再转看 Noob，挑起一侧眉毛并抬手指座，关掉声音也能一眼看懂笑点。
+**方块小人眼神呆滞怎么办？** 先给视线一个落点。两段预演的角色、车厢、机位和节奏都一样。在[表演版分镜](examples/subway-acting-versus-baseline/acting_rich_spec.json)里，Mo 盯着空座（`gazeTarget: "empty_seat"`），挑起一侧眉毛（`eyebrows: "left-up-right-down"`）。等 Noob 抢先坐下，Mo 的视线就转向他（`gazeTarget: "noob"`）。静音播放，看看哪一版更容易看出 Mo 的反应。
 
 [只锁定比例的基线版（MP4）](examples/subway-acting-versus-baseline/assets/baseline/subway_baseline.mp4) · [加入表演的版本（MP4）](examples/subway-acting-versus-baseline/assets/acting_rich/subway_acting_rich.mp4) · [中文对比图](examples/subway-acting-versus-baseline/assets/baseline_vs_acting_comparison.zh.png) · [示例输入](examples/subway-acting-versus-baseline/README.md)
 
