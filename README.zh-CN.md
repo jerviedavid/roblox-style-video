@@ -2,30 +2,30 @@
 
 # Roblox Style Video Skill
 
-面向 Claude Code、Cursor、GitHub Copilot 与 Codex 的 Agent Skill，把一句剧情想法变成 `9:16` 竖屏 Roblox 风格方块人短片。它会固定角色造型、拆出四镜头分镜、在本地直接渲染可播放的 3D 预演，也能按需生成可灵、即梦、海螺、通义万相、Sora 或 Runway 提示词。
+给 Claude Code、Codex、Cursor 和 GitHub Copilot 用的短片技能。输入一句剧情，先看 9:16 分镜和本地 3D 预演，再决定哪些镜头值得花视频积分。
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-0f172a?style=flat-square)](skills/roblox-style-video/SKILL.md)
 [![Skill validation](https://github.com/yuzhang-zhong/roblox-style-video/actions/workflows/skill-validation.yml/badge.svg)](https://github.com/yuzhang-zhong/roblox-style-video/actions/workflows/skill-validation.yml)
 [![命令行需要 Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-268354?style=flat-square)](#深入使用与脚本工具)
 [![MIT 许可证](https://img.shields.io/badge/License-MIT-2563eb?style=flat-square)](LICENSE)
 
-**[地铁场景对比](#subway-acting-comparison)** · [短片示例](#短片示例) · [安装 v1.14.1](#作为-agent-skill-安装调用) · [Skill 指南](skills/roblox-style-video/SKILL.md)
+**[看 45 秒成片](https://yuzhang-zhong.github.io/roblox-style-video/#exhibit)** · [复制第一条提示词](https://yuzhang-zhong.github.io/roblox-style-video/#start) · [安装 v1.14.1](#作为-agent-skill-安装调用)
 
 [English](README.md) · **简体中文** · [繁體中文](docs/i18n/README.zh-TW.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Português](docs/i18n/README.pt-BR.md) · [Русский](docs/i18n/README.ru.md)
 
 </div>
 
-<p align="center"><a href="https://yuzhang-zhong.github.io/roblox-style-video/zh/">方块人竖屏短片静音后，怎样让观众看懂角色在指什么？</a> · <a href="https://yuzhang-zhong.github.io/roblox-style-video/zh/#shape">方块人为什么越来越像积木人？</a></p>
-
 ## 这个项目解决什么问题
 
-直接让 AI 视频模型生成「Roblox 小人短片」，通常会遇到两个麻烦。一是画风容易串味：方块手长出五根人类手指、身体变成乐高圆粒或 C 型爪、脑袋跑偏成《我的世界》像素方头，或者一镜里塞太多动作导致僵硬四肢软化穿模。二是哪怕比例对了，角色也经常直勾勾盯着前方，眼神呆滞，完全看不出剧情笑点。
+最容易漏掉的是重复的动作和变形的手。先查故事文件，再看画面。
 
-这个 Skill 把创作拆成清晰的小步骤，让你在花视频模型额度之前，先确认好造型、视线和节奏。AI 助手会帮你定下角色与表情、按单动作拆出四镜竖屏分镜、提前拦住跑偏描述，并在本地渲染出可播放的 3D 预演，看完构图和聊天气泡满意后再去出片。
+先运行[四镜头检查](https://yuzhang-zhong.github.io/roblox-style-video/#audit)。原样例有四个不同的动作。我们把第二镜替换成第一镜的副本，检查器报告了一处重复。角色比例仍需对照画面检查。
 
 <a name="subway-acting-comparison"></a>
 
 ## 同一个地铁场景，两种表演
+
+[并排播放两段 15 秒预演](https://yuzhang-zhong.github.io/roblox-style-video/#compare-takes)。拖动同一条时间轴，比较乘客指向空座前的视线。
 
 下面两段本地预演沿用完全相同的角色、车厢、机位和 15 秒节奏。加入表演设计后，Mo 会先用视线瞄向空座再转看 Noob，挑起一侧眉毛并抬手指座，关掉声音也能一眼看懂笑点。
 

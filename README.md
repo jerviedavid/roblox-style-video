@@ -2,30 +2,30 @@
 
 # Roblox Style Video Skill
 
-An Agent Skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a short story idea into a `9:16` Roblox-style animated short. It builds consistent R6 and R15 blocky characters, a 4-shot vertical storyboard, an offline 3D MP4/GIF animatic preview you can watch before paying for video credits, and optional prompts for Kling, Seedance, Hailuo, Wan, Sora, or Runway.
+Turn a story idea into a 9:16 Roblox-style storyboard and a local 3D preview. Use this Agent Skill in Claude Code, Codex, Cursor or GitHub Copilot to check R6 and R15 characters before spending video credits.
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-0f172a?style=flat-square)](skills/roblox-style-video/SKILL.md)
 [![Skill validation](https://github.com/yuzhang-zhong/roblox-style-video/actions/workflows/skill-validation.yml/badge.svg)](https://github.com/yuzhang-zhong/roblox-style-video/actions/workflows/skill-validation.yml)
 [![Node.js 18+ for the CLI](https://img.shields.io/badge/Node.js-18%2B-268354?style=flat-square)](#under-the-hood)
 [![MIT license](https://img.shields.io/badge/License-MIT-2563eb?style=flat-square)](LICENSE)
 
-**[Subway acting comparison](#subway-acting-comparison)** · [Video examples](#video-examples) · [Install v1.14.1](#install-as-an-agent-skill) · [Skill guide](skills/roblox-style-video/SKILL.md)
+**[Watch the 45-second film](https://yuzhang-zhong.github.io/roblox-style-video/#exhibit)** · [Try a prompt](https://yuzhang-zhong.github.io/roblox-style-video/#start) · [Install v1.14.1](#install-as-an-agent-skill)
 
 **English** · [简体中文](README.zh-CN.md) · [繁體中文](docs/i18n/README.zh-TW.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Português](docs/i18n/README.pt-BR.md) · [Русский](docs/i18n/README.ru.md)
 
 </div>
 
-<p align="center"><a href="https://yuzhang-zhong.github.io/roblox-style-video/">How do you make a blocky avatar’s gesture readable without sound?</a> · <a href="https://yuzhang-zhong.github.io/roblox-style-video/#shape">How do I keep the same block avatar through a hand gesture?</a></p>
-
 ## Why this exists
 
-Asking a Roblox AI video model for "a Roblox short" usually runs into two problems. First, the style drifts: blocky hands sprout five human fingers, avatars pick up Lego C-claws or floor studs, heads turn into Minecraft cubes, and limbs bend like rubber whenever a single clip tries to pack in too many actions. Second, even when the proportions stay intact, blocky characters stare straight ahead and look lifeless.
+A repeated action can hide in a script. A hand that changes shape may only show up on screen. Check both before committing to a full render.
 
-This skill splits the work into clear steps so you can lock both the look and the acting before spending generation credits. Your agent plans the cast and expressions, breaks the story into four single-action shots, checks prompts for style drift, and renders an offline 3D animatic locally so you can review framing, timing, and chat bubbles first.
+Run the [four-shot example](https://yuzhang-zhong.github.io/roblox-style-video/#audit) to check the story file. The supplied example passed with four distinct actions. Replacing the second shot with a copy of the first flagged one duplicate. To check proportions, compare a rendered frame with the character sheet.
 
 <a name="subway-acting-comparison"></a>
 
 ## One subway scene, rendered twice
+
+[Compare both 15-second takes](https://yuzhang-zhong.github.io/roblox-style-video/#compare-takes) on one timeline. Pause just before Mo points and follow the direction of the gaze.
 
 Both previews use the exact same cast, subway car, camera, and 15-second timing. In the acting version, Mo glances from the empty seat to Noob, raises a brow, and points toward the seat so the joke lands even with the sound off.
 
