@@ -2,7 +2,7 @@
 
 # Roblox Style Video Skill
 
-给 Claude Code、Codex、Cursor 和 GitHub Copilot 用的短片技能。输入一句剧情，先看 9:16 分镜和本地 3D 预演，再决定哪些镜头值得花视频积分。
+把剧本做成 Roblox 风格的 9:16 竖屏短片。用 Claude Code、Codex、Cursor 或 GitHub Copilot 编排角色、镜头和表演，在本地免费导出带声音和字幕的 MP4。也可以把外部视频模型生成的片段剪成成片。
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-0f172a?style=flat-square)](skills/roblox-style-video/SKILL.md)
 [![Skill validation](https://github.com/yuzhang-zhong/roblox-style-video/actions/workflows/skill-validation.yml/badge.svg)](https://github.com/yuzhang-zhong/roblox-style-video/actions/workflows/skill-validation.yml)
@@ -15,11 +15,15 @@
 
 </div>
 
-## 这个项目解决什么问题
+## 从剧本到成片
 
-最容易漏掉的是重复的动作和变形的手。先查故事文件，再看画面。
+《最后一块蛋糕》是一条 45 秒、23 个镜头的竖屏喜剧。看看[原始剧本](examples/director-last-cake/script.txt)里的咖啡店、角色和蛋糕，如何变成[镜头表](examples/director-last-cake/shotlist.md)里的特写、交接动作和反应镜头。
 
-先运行[四镜头检查](https://yuzhang-zhong.github.io/roblox-style-video/#audit)。原样例有四个不同的动作。我们把第二镜替换成第一镜的副本，检查器报告了一处重复。角色比例仍需对照画面检查。
+1. **写故事，定角色。** 给出场景、对白和动作，设定 R6 或 R15 角色的外观。导演脚本安排机位、走位和节奏。
+2. **拍成短片。** [在本地渲染样片](https://yuzhang-zhong.github.io/roblox-style-video/#make-film)，确认表演后输出 MP4。也可以导出分镜提示词，交给外部模型生成片段，再[合成成片](https://yuzhang-zhong.github.io/roblox-style-video/#external)。
+3. **准备发布。** [发布工具](scripts/publish_kit.mjs)生成9:16 和 3:4 封面、分镜总览和文案建议，并检查成片格式。
+
+导演模式用 Node.js 18+ 和 ffmpeg 即可在本地导出 MP4，无需 Roblox Studio 或视频模型密钥。想在渲染前查找重复动作，可以先试[四镜头检查](https://yuzhang-zhong.github.io/roblox-style-video/#audit)。 编程助手或外部视频服务可能单独收费。
 
 <a name="subway-acting-comparison"></a>
 

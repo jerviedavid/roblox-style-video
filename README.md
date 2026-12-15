@@ -2,7 +2,7 @@
 
 # Roblox Style Video Skill
 
-Turn a story idea into a 9:16 Roblox-style storyboard and a local 3D preview. Use this Agent Skill in Claude Code, Codex, Cursor or GitHub Copilot to check R6 and R15 characters before spending video credits.
+Turn a script into a **Roblox-style video**. This Agent Skill for Claude Code, Codex, Cursor and GitHub Copilot directs the shots and renders a vertical MP4 with sound and captions. **Local rendering is free.** You can also edit clips from an external video model into the same story.
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-0f172a?style=flat-square)](skills/roblox-style-video/SKILL.md)
 [![Skill validation](https://github.com/yuzhang-zhong/roblox-style-video/actions/workflows/skill-validation.yml/badge.svg)](https://github.com/yuzhang-zhong/roblox-style-video/actions/workflows/skill-validation.yml)
@@ -15,11 +15,15 @@ Turn a story idea into a 9:16 Roblox-style storyboard and a local 3D preview. Us
 
 </div>
 
-## Why this exists
+## From script to finished video
 
-A repeated action can hide in a script. A hand that changes shape may only show up on screen. Check both before committing to a full render.
+*The Last Cake* is a 45-second comedy told in 23 shots. Follow the cake from the café counter to a character’s hand in the [screenplay](examples/director-last-cake/script.txt), then see the close-ups and reactions in the [shot list](examples/director-last-cake/shotlist.md).
 
-Run the [four-shot example](https://yuzhang-zhong.github.io/roblox-style-video/#audit) to check the story file. The supplied example passed with four distinct actions. Replacing the second shot with a copy of the first flagged one duplicate. To check proportions, compare a rendered frame with the character sheet.
+1. **Write and cast.** Describe the set, dialogue and action. Choose consistent R6 or R15 looks. The director plans camera moves, blocking and timing.
+2. **Make the film.** [Render the example locally](https://yuzhang-zhong.github.io/roblox-style-video/#make-film), review a draft and export the MP4. Or export shot prompts, generate clips with a video service and [edit them together](https://yuzhang-zhong.github.io/roblox-style-video/#external).
+3. **Prepare the release.** The [publish kit](scripts/publish_kit.mjs) prepares covers, a contact sheet, suggested copy and a delivery check.
+
+The local director workflow uses Node.js 18+ and ffmpeg. You can make an MP4 without Roblox Studio or a video API key. To spot repeated actions before rendering, try the [four-shot storyboard check](https://yuzhang-zhong.github.io/roblox-style-video/#audit). Coding assistants and external video services may charge separately.
 
 <a name="subway-acting-comparison"></a>
 
@@ -53,7 +57,7 @@ Twelve classic blocky story formats are built in, from Obby runs and Brookhaven 
   <a href="examples/red-light-freeze/assets/red_light_freeze.mp4"><img src="examples/red-light-freeze/assets/red_light_freeze.gif" width="100" alt="Red Light Freeze 9:16 animated preview" /></a>
 </p>
 
-**1 to 2 minute director shorts** (`scripts/director.mjs` from a plain-text script; every frame animated): [The Last Subway Seat](examples/director-subway-seat-war/) (80 s, 33 shots) and [The Last Cake](examples/director-last-cake/) (45 s, free-form set, props and outfits). [Pick Your Quality](examples/promo-quality-select/) is a 57-second promo for `--quality` and `--style`, cut from the same shots rendered at every setting.
+**Short films made with the director** (`scripts/director.mjs` from a plain-text script; every frame animated): [The Last Subway Seat](examples/director-subway-seat-war/) (80 s, 33 shots) and [The Last Cake](examples/director-last-cake/) (45 s, free-form set, props and outfits). [Pick Your Quality](examples/promo-quality-select/) is a 57-second promo for `--quality` and `--style`, cut from the same shots rendered at every setting.
 
 <p align="center">
   <a href="examples/director-subway-seat-war/assets/the_last_subway_seat.mp4"><img src="examples/director-subway-seat-war/assets/the_last_subway_seat.gif" width="120" alt="The Last Subway Seat 80-second director short" /></a>
