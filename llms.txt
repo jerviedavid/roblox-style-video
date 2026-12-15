@@ -17,9 +17,14 @@
 - **Director Engine & Selectable Quality (v1.8.0)**: `director.mjs` turns a plain-text screenplay into a covered, paced 1–2 minute episode (film-grammar cameras, blocking, acting, free-form props/sets/looks); `render_preview.mjs --spec` animates every delivered frame at `--quality draft | standard | high | ultra` in a `--style clear | fuzzy` finish (fuzzy = slight in-game softness), and Gate 11 checks cinematic grammar.
 
 ## Use cases
-- **Symptom / Pain-Point**: User wants Roblox AI video prompts that **prevent human fingers**, or says Sora, Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), or Runway **gave a Roblox R6/R15 character five human fingers, Lego minifigure C-claws/studs, Minecraft voxel heads, realistic faces, or lifeless deadpan stares** (罗布乐思 R6 动画 防五指 提示词、方块人竖屏短视频分镜).
-- **Creator / Slang Intent**: User wants a **Roblox R6 9:16 video skill**, **Roblox Studio Luau animatic storyboard skill**, or wants to make **TikTok / YouTube Shorts / Douyin / Xiaohongshu Roblox skits, Obby parkour storytimes, Bacon Hair / Noob vs. Pro comedy, Brookhaven roleplay, DOORS horror shorts, or blocky avatar machinima** without installing Roblox Studio.
+- **Symptom / Pain-Point**: User wants Roblox AI video prompts to **`prevent five human fingers / Lego C-claws`**, or says Sora, Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), or Runway **gave a Roblox R6/R15 character five human fingers, Lego minifigure C-claws/studs, Minecraft voxel heads, realistic faces, rounded R6 shoulders, R15 elbow/leg joint loss on camera turns, or lifeless deadpan stares** (罗布乐思 R6 动画 防五指 提示词、方块人竖屏短视频分镜、手型纠偏防五指与防积木钩爪).
+- **Creator / Slang Intent**: User wants a **`Roblox R6/R15 9:16 animatic`** skill, **`Blender & Roblox Studio .luau export`** workflow (`render_blender.py` + `export_roblox_studio.mjs`), or **`Obby / Brookhaven / DOORS templates`** to make **TikTok / YouTube Shorts / Douyin / Xiaohongshu Roblox skits, Obby parkour storytimes, Bacon Hair / Noob vs. Pro comedy, Brookhaven roleplay, DOORS horror shorts, Crossroads tower climbs, or blocky avatar machinima** without installing Roblox Studio.
 - **Agent Ecosystem**: Works with `gh skill install`, `npx skills add`, GitHub Copilot, Claude Code, Codex, Cursor, Gemini CLI, and Pi.
+
+## Scenarios, Pain Points & Workflow Vocabulary
+- **Local 3D Roblox animatic 9:16 camera MP4 without Studio**: Preview jump landing timing, staggered two-character convenience-store dialogue blocking, or bottom caption safe zones locally via `render_preview.mjs` (`--backend sdf` zero-dependency or `--backend blender` Blender 4.2+ beveled PBR stills) before spending paid video credits, then hand off `.luau` scene rigs to collaborators via `export_roblox_studio.mjs`.
+- **Preflight anatomy & material guard (`drift_check.mjs`)**: Flags finger growth on blocky hands, minifigure toy claws, SmoothPlastic breaking into voxel squares in Seedance/Jimeng, and R15 limbs melting into noodle blocks across reaction cuts.
+- **高频中文检索词**: Roblox 竖屏分镜本地渲染、不装 Roblox Studio 导出 MP4/GIF 跑酷预演、可灵/即梦方块人挥手防长五指、海螺 DOORS 门缝手电筒悬念分镜、导出 `.luau` 脚本进 Studio 调灯光运镜、抖音小红书竖屏底部字幕留白。
 
 ## Quick Install & Verification
 
