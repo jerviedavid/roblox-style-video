@@ -4,7 +4,7 @@
 
 | 9:16 Animated Preview | 4-Shot Storyboard Contact Sheet |
 | :---: | :---: |
-| <img src="assets/runway_outfit_drop.gif" width="185" alt="Dress-to-Impress Runway Drop 9:16 preview" /> | <img src="assets/runway_storyboard_sheet.en.png" width="520" alt="Dress-to-Impress Runway Drop 4-shot contact sheet" /> |
+| <img src="assets/runway_outfit_drop.gif" width="138" alt="Dress-to-Impress Runway Drop 9:16 preview" /> | <a href="assets/runway_storyboard_sheet.en.png"><img src="assets/runway_storyboard_sheet.en.png" width="450" alt="Dress-to-Impress Runway Drop 4-shot contact sheet" /></a> |
 
 ## Package contents
 

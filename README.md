@@ -38,36 +38,33 @@ Both previews use the exact same cast, subway car, camera, and 15-second timing.
 Twelve classic blocky story formats are built in, from Obby runs and Brookhaven chases to hotel horror corridors and slapstick comedy. Each 4-second loop below is an offline 3D animatic rendered locally (click any GIF to play its MP4). These previews let you check character proportions, camera movement, and overhead chat bubbles before taking the prompts to an external video model.
 
 <p align="center">
-  <a href="examples/monday-alarm-meltdown/assets/monday_alarm_meltdown.mp4"><img src="examples/monday-alarm-meltdown/assets/monday_alarm_meltdown.gif" width="134" alt="Monday Alarm 9:16 animated preview" /></a>
-  <a href="examples/obby-sky-run/assets/obby_sky_run.mp4"><img src="examples/obby-sky-run/assets/obby_sky_run.gif" width="134" alt="Sky Obby 9:16 animated preview" /></a>
-  <a href="examples/duo-bestie-contrast/assets/duo_bestie_contrast.mp4"><img src="examples/duo-bestie-contrast/assets/duo_bestie_contrast.gif" width="134" alt="Y2K vs. Noob 9:16 animated preview" /></a>
-  <a href="examples/cozy-cafe-tycoon/assets/cozy_cafe_tycoon.mp4"><img src="examples/cozy-cafe-tycoon/assets/cozy_cafe_tycoon.gif" width="134" alt="Cozy Cafe 9:16 animated preview" /></a>
-  <a href="examples/runway-outfit-drop/assets/runway_outfit_drop.mp4"><img src="examples/runway-outfit-drop/assets/runway_outfit_drop.gif" width="134" alt="Runway Drop 9:16 animated preview" /></a>
-  <a href="examples/burnt-pizza-slapstick/assets/burnt_pizza_slapstick.mp4"><img src="examples/burnt-pizza-slapstick/assets/burnt_pizza_slapstick.gif" width="134" alt="Burnt Pizza 9:16 animated preview" /></a>
+  <a href="examples/monday-alarm-meltdown/assets/monday_alarm_meltdown.mp4"><img src="examples/monday-alarm-meltdown/assets/monday_alarm_meltdown.gif" width="100" alt="Monday Alarm 9:16 animated preview" /></a>
+  <a href="examples/obby-sky-run/assets/obby_sky_run.mp4"><img src="examples/obby-sky-run/assets/obby_sky_run.gif" width="100" alt="Sky Obby 9:16 animated preview" /></a>
+  <a href="examples/duo-bestie-contrast/assets/duo_bestie_contrast.mp4"><img src="examples/duo-bestie-contrast/assets/duo_bestie_contrast.gif" width="100" alt="Y2K vs. Noob 9:16 animated preview" /></a>
+  <a href="examples/cozy-cafe-tycoon/assets/cozy_cafe_tycoon.mp4"><img src="examples/cozy-cafe-tycoon/assets/cozy_cafe_tycoon.gif" width="100" alt="Cozy Cafe 9:16 animated preview" /></a>
+  <a href="examples/runway-outfit-drop/assets/runway_outfit_drop.mp4"><img src="examples/runway-outfit-drop/assets/runway_outfit_drop.gif" width="100" alt="Runway Drop 9:16 animated preview" /></a>
+  <a href="examples/burnt-pizza-slapstick/assets/burnt_pizza_slapstick.mp4"><img src="examples/burnt-pizza-slapstick/assets/burnt_pizza_slapstick.gif" width="100" alt="Burnt Pizza 9:16 animated preview" /></a>
   <br />
-  <a href="examples/disaster-tower-tornado/assets/disaster_tower_tornado.mp4"><img src="examples/disaster-tower-tornado/assets/disaster_tower_tornado.gif" width="134" alt="Tornado Tower 9:16 animated preview" /></a>
-  <a href="examples/brookhaven-police-chase/assets/brookhaven_police_chase.mp4"><img src="examples/brookhaven-police-chase/assets/brookhaven_police_chase.gif" width="134" alt="Police Chase 9:16 animated preview" /></a>
-  <a href="examples/doors-flashlight-hallway/assets/doors_flashlight_hallway.mp4"><img src="examples/doors-flashlight-hallway/assets/doors_flashlight_hallway.gif" width="134" alt="Doors Hallway 9:16 animated preview" /></a>
-  <a href="examples/crossroads-sword-duel/assets/crossroads_sword_duel.mp4"><img src="examples/crossroads-sword-duel/assets/crossroads_sword_duel.gif" width="134" alt="Sword Duel 9:16 animated preview" /></a>
-  <a href="examples/classroom-exam-panic/assets/classroom_exam_panic.mp4"><img src="examples/classroom-exam-panic/assets/classroom_exam_panic.gif" width="134" alt="Exam Panic 9:16 animated preview" /></a>
-  <a href="examples/red-light-freeze/assets/red_light_freeze.mp4"><img src="examples/red-light-freeze/assets/red_light_freeze.gif" width="134" alt="Red Light Freeze 9:16 animated preview" /></a>
+  <a href="examples/disaster-tower-tornado/assets/disaster_tower_tornado.mp4"><img src="examples/disaster-tower-tornado/assets/disaster_tower_tornado.gif" width="100" alt="Tornado Tower 9:16 animated preview" /></a>
+  <a href="examples/brookhaven-police-chase/assets/brookhaven_police_chase.mp4"><img src="examples/brookhaven-police-chase/assets/brookhaven_police_chase.gif" width="100" alt="Police Chase 9:16 animated preview" /></a>
+  <a href="examples/doors-flashlight-hallway/assets/doors_flashlight_hallway.mp4"><img src="examples/doors-flashlight-hallway/assets/doors_flashlight_hallway.gif" width="100" alt="Doors Hallway 9:16 animated preview" /></a>
+  <a href="examples/crossroads-sword-duel/assets/crossroads_sword_duel.mp4"><img src="examples/crossroads-sword-duel/assets/crossroads_sword_duel.gif" width="100" alt="Sword Duel 9:16 animated preview" /></a>
+  <a href="examples/classroom-exam-panic/assets/classroom_exam_panic.mp4"><img src="examples/classroom-exam-panic/assets/classroom_exam_panic.gif" width="100" alt="Exam Panic 9:16 animated preview" /></a>
+  <a href="examples/red-light-freeze/assets/red_light_freeze.mp4"><img src="examples/red-light-freeze/assets/red_light_freeze.gif" width="100" alt="Red Light Freeze 9:16 animated preview" /></a>
 </p>
 
 **1 to 2 minute director shorts** (`scripts/director.mjs` from a plain-text script; every frame animated): [The Last Subway Seat](examples/director-subway-seat-war/) (80 s, 33 shots) and [The Last Cake](examples/director-last-cake/) (45 s, free-form set, props and outfits). [Pick Your Quality](examples/promo-quality-select/) is a 57-second promo for `--quality` and `--style`, cut from the same shots rendered at every setting.
 
 <p align="center">
-  <a href="examples/director-subway-seat-war/assets/the_last_subway_seat.mp4"><img src="examples/director-subway-seat-war/assets/the_last_subway_seat.gif" width="180" alt="The Last Subway Seat 80-second director short" /></a>
-  <a href="examples/director-last-cake/assets/the_last_cake.mp4"><img src="examples/director-last-cake/assets/the_last_cake.gif" width="180" alt="The Last Cake 45-second free-form director short" /></a>
+  <a href="examples/director-subway-seat-war/assets/the_last_subway_seat.mp4"><img src="examples/director-subway-seat-war/assets/the_last_subway_seat.gif" width="120" alt="The Last Subway Seat 80-second director short" /></a>
+  <a href="examples/director-last-cake/assets/the_last_cake.mp4"><img src="examples/director-last-cake/assets/the_last_cake.gif" width="120" alt="The Last Cake 45-second free-form director short" /></a>
 </p>
 
 **Faces and characters**: 41 flat face decals and 55 extra blocky characters (doctor, firefighter, astronaut, ninja, knight, wizard, hanfu scholar, superhero, cat kid and more), each with an original outfit, a hat or back item and a default face. Use an id as a face or a cast theme; the full list with atlases is in [`references/face-and-cast-library.md`](references/face-and-cast-library.md).
 
 <p align="center">
-  <a href="references/face-and-cast-library.md"><img src="assets/library/face_library_atlas.png" width="100%" alt="Face library: 41 face decals with their ids" /></a>
-</p>
-
-<p align="center">
-  <a href="references/face-and-cast-library.md"><img src="assets/library/cast_library_atlas.png" width="100%" alt="Character library: 55 blocky characters with their ids" /></a>
+  <a href="assets/library/face_library_atlas.png"><img src="assets/library/face_library_atlas.png" width="172" alt="Face library: 41 face decals with their ids" /></a>
+  <a href="assets/library/cast_library_atlas.png"><img src="assets/library/cast_library_atlas.png" width="113" alt="Character library: 55 blocky characters with their ids" /></a>
 </p>
 
 ## Install as an Agent Skill
@@ -102,7 +99,7 @@ Chaining three or four actions inside a 4-5 second clip causes video models to m
 
 | Shot 01 · Hook (`0-3.5s`) | Shot 02 · Action (`3.5-7.5s`) | Shot 03 · Twist (`7.5-11.5s`) | Shot 04 · Loop (`11.5-15s`) |
 | :---: | :---: | :---: | :---: |
-| <img src="examples/monday-alarm-meltdown/assets/shot_01_hook.png" width="196" alt="Shot 01: alarm clock rings beside shocked R6 head" /> | <img src="examples/monday-alarm-meltdown/assets/shot_02_slam.png" width="196" alt="Shot 02: right block arm slams the red clock" /> | <img src="examples/monday-alarm-meltdown/assets/shot_03_tears.png" width="196" alt="Shot 03: waterfall tears before laptop screen" /> | <img src="examples/monday-alarm-meltdown/assets/shot_04_faceplant.png" width="196" alt="Shot 04: 90-degree rigid waist flop onto keyboard" /> |
+| <a href="examples/monday-alarm-meltdown/assets/shot_01_hook.png"><img src="examples/monday-alarm-meltdown/assets/shot_01_hook.png" width="163" alt="Shot 01: alarm clock rings beside shocked R6 head" /></a> | <a href="examples/monday-alarm-meltdown/assets/shot_02_slam.png"><img src="examples/monday-alarm-meltdown/assets/shot_02_slam.png" width="163" alt="Shot 02: right block arm slams the red clock" /></a> | <a href="examples/monday-alarm-meltdown/assets/shot_03_tears.png"><img src="examples/monday-alarm-meltdown/assets/shot_03_tears.png" width="163" alt="Shot 03: waterfall tears before laptop screen" /></a> | <a href="examples/monday-alarm-meltdown/assets/shot_04_faceplant.png"><img src="examples/monday-alarm-meltdown/assets/shot_04_faceplant.png" width="163" alt="Shot 04: 90-degree rigid waist flop onto keyboard" /></a> |
 
 <details>
 <summary>Browse 4-shot contact sheets across 6 game genres</summary>
@@ -138,7 +135,7 @@ Quality profiles: `draft` (720p), `standard`, `high` and `ultra` (1080×1920, 24
 **Bounce motion (optional).** With `"motion": "bounce"` in the episode or `--motion bounce`, performers move pose to pose: a joint holds, travels to its next pose in two or three frames, flies a little past it on a spring, swings back once and is still. Gestures stay on their words, slow moves stay slow, falls stop dead and walk cycles keep their swing. The default stays the eased motion. The director also measures the first second from the poses the renderer will draw, and says so when nothing in it moves. See [motion style](references/cinematography-and-editing.md#motion-style--动作风格).
 
 <p align="center">
-  <a href="examples/director-subway-seat-war/"><img src="examples/director-subway-seat-war/assets/story_arc.en.svg" width="820" alt="Story arc of The Last Subway Seat: tension curve, the fortunes of both leads, six numbered turns, one scene change and a note on the strongest moment" /></a>
+  <a href="examples/director-subway-seat-war/"><img src="examples/director-subway-seat-war/assets/story_arc.en.svg" width="480" alt="Story arc of The Last Subway Seat: tension curve, the fortunes of both leads, six numbered turns, one scene change and a note on the strongest moment" /></a>
 </p>
 
 **Ready to post.** Every render and every assembly also writes a `publish/` folder next to the video: a cover in 9:16 and 3:4 (plus one without text), the first 1.5 seconds as a strip, a contact sheet, and `publish.md` with title options, description, hashtags, a comment prompt, per-platform notes and a check of the finished file (format and colour tags, loudness, silence, black or frozen pictures, a readable face in the opening, captions over faces). Run it on any MP4 with `node scripts/publish_kit.mjs --video final.mp4 --spec episode.json`, or skip it with `--no-publish-kit`. See the [shareability guide](references/shareability.md).
@@ -159,14 +156,14 @@ See the [free-form example](examples/director-last-cake/) and [§8 of the guide]
 Before you spend paid video credits, the skill checks each prompt to prevent human fingers, Lego claws and floor studs, voxel cubes, or action overload, and verifies that expressions and props remain readable on a small phone screen.
 
 <p align="center">
-  <img src="assets/showcase/drift_rescue_comparison.en.png" width="760" alt="Geometry check comparing human fingers, Lego C-claws, and voxel heads against locked blocky R6 proportions" />
+  <a href="assets/showcase/drift_rescue_comparison.en.png"><img src="assets/showcase/drift_rescue_comparison.en.png" width="610" alt="Geometry check comparing human fingers, Lego C-claws, and voxel heads against locked blocky R6 proportions" /></a>
 </p>
 
 <details>
 <summary>Preview 6 built-in classic R6 avatars, 8 face decals, and the 5-step workflow</summary>
 
 <p align="center">
-  <img src="docs/pipeline.en.svg" width="820" alt="Five-step Roblox Style Video Skill workflow: Lock Avatar DNA, 3D Animatic and I2V, 9:16 Storyboard, Engine Prompts, and Anti-Drift Lint" />
+  <a href="docs/pipeline.en.svg"><img src="docs/pipeline.en.svg" width="610" alt="Five-step Roblox Style Video Skill workflow: Lock Avatar DNA, 3D Animatic and I2V, 9:16 Storyboard, Engine Prompts, and Anti-Drift Lint" /></a>
 </p>
 
 | Classic Roblox Avatars Lineup | Classic Roblox Face Decals Atlas |

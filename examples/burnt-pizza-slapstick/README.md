@@ -4,7 +4,7 @@
 
 | 9:16 Animated Preview | 4-Shot Storyboard Contact Sheet |
 | :---: | :---: |
-| <img src="assets/burnt_pizza_slapstick.gif" width="185" alt="Burnt Pizza R6 Slapstick 9:16 preview" /> | <img src="assets/pizza_storyboard_sheet.en.png" width="520" alt="Burnt Pizza R6 Slapstick 4-shot contact sheet" /> |
+| <img src="assets/burnt_pizza_slapstick.gif" width="138" alt="Burnt Pizza R6 Slapstick 9:16 preview" /> | <a href="assets/pizza_storyboard_sheet.en.png"><img src="assets/pizza_storyboard_sheet.en.png" width="450" alt="Burnt Pizza R6 Slapstick 4-shot contact sheet" /></a> |
 
 ## Package contents
 

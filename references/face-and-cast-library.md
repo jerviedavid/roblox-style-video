@@ -4,7 +4,7 @@ Every face is a flat 2D decal on the same barrel head, and every character is th
 
 所有表情都是同一个圆柱头上的纯平 2D 贴图，所有人物都是同一套方块身体（2x2x1 躯干、1x2x1 四肢、平头方块手）。人物之间的区别和经典换装商城一样：印在身上的衣服和裤子、一个头饰、一个背饰、发型、肤色和默认表情。不加手指、鼻子、乐高凸点或官方商标，所有图案都是原创。
 
-![Face library: 41 face decals with their ids](../assets/library/face_library_atlas.png)
+<a href="../assets/library/face_library_atlas.png"><img src="../assets/library/face_library_atlas.png" width="260" alt="Face library: 41 face decals with their ids" /></a>
 
 ## Faces / 表情 (41)
 
@@ -56,7 +56,7 @@ Use the id anywhere a face is accepted: `CAST: mo=commuter:Mo:heart_eyes`, `[rea
 | `yawn` | 打哈欠 | Yawn | 倒下 KO |
 | `sick` | 反胃想吐 | Queasy | 倒下 KO |
 
-![Character library: 55 blocky characters with their ids](../assets/library/cast_library_atlas.png)
+<a href="../assets/library/cast_library_atlas.png"><img src="../assets/library/cast_library_atlas.png" width="178" alt="Character library: 55 blocky characters with their ids" /></a>
 
 ## Characters / 人物 (55 new, plus the 13 built-in themes)
 

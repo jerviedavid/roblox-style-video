@@ -5,7 +5,7 @@ A ~57-second vertical (`9:16`, 1080×1920) promo for the selectable picture qual
 约 57 秒的竖屏宣传片，介绍「可选画质」：同一个剧本、同一组镜头，分别用 `--quality draft | standard | high | ultra` 和 `--style clear | fuzzy` 渲染后剪在一起。所有画面都由本地渲染器真实渲染，`compose_promo.mjs` 只负责挑选每个时刻显示哪一版并叠加字幕标签。
 
 <p align="center">
-  <img src="assets/pick_your_quality.gif" width="270" alt="Pick Your Quality promo teaser: one wide shot stepping from draft to ultra, then the same detail from all four tiers in a 2x2 grid" />
+  <img src="assets/pick_your_quality.gif" width="138" alt="Pick Your Quality promo teaser: one wide shot stepping from draft to ultra, then the same detail from all four tiers in a 2x2 grid" />
 </p>
 
 ## Structure / 结构

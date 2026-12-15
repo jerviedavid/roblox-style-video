@@ -4,7 +4,7 @@
 
 | 9:16 Animated Preview | 4-Shot Storyboard Contact Sheet |
 | :---: | :---: |
-| <img src="assets/duo_bestie_contrast.gif" width="185" alt="Y2K Streetwear vs. Classic Noob 9:16 preview" /> | <img src="assets/duo_storyboard_sheet.en.png" width="520" alt="Y2K Streetwear vs. Classic Noob 4-shot contact sheet" /> |
+| <img src="assets/duo_bestie_contrast.gif" width="138" alt="Y2K Streetwear vs. Classic Noob 9:16 preview" /> | <a href="assets/duo_storyboard_sheet.en.png"><img src="assets/duo_storyboard_sheet.en.png" width="450" alt="Y2K Streetwear vs. Classic Noob 4-shot contact sheet" /></a> |
 
 ## Package contents
 

@@ -4,7 +4,7 @@
 
 | 9:16 Animated Preview | 4-Shot Storyboard Contact Sheet |
 | :---: | :---: |
-| <img src="assets/monday_alarm_meltdown.gif" width="185" alt="Monday 8 AM Alarm Meltdown 9:16 preview" /> | <img src="assets/storyboard_contact_sheet.en.png" width="520" alt="Monday 8 AM Alarm Meltdown 4-shot contact sheet" /> |
+| <img src="assets/monday_alarm_meltdown.gif" width="138" alt="Monday 8 AM Alarm Meltdown 9:16 preview" /> | <a href="assets/storyboard_contact_sheet.en.png"><img src="assets/storyboard_contact_sheet.en.png" width="450" alt="Monday 8 AM Alarm Meltdown 4-shot contact sheet" /></a> |
 
 ## Package contents
 

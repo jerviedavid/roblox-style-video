@@ -5,7 +5,7 @@
 80 秒、33 个镜头、2 场戏的竖屏喜剧，由 [`script.txt`](script.txt) 纯文本剧本自动导演生成：镜头覆盖、景别与运镜、走位、防跳切、冷开场钩子、按目标时长分配节奏、转场、配乐与音效都由 `director.mjs` 决定。
 
 <p align="center">
-  <img src="assets/storyboard_sheet.en.png" width="760" alt="The Last Subway Seat storyboard: cold open, establishing wide, insert, standoff, seat steal and time skip" />
+  <img src="assets/storyboard_sheet.en.png" width="56" alt="The Last Subway Seat storyboard: cold open, establishing wide, insert, standoff, seat steal and time skip" />
 </p>
 
 ## What it shows / 演示内容
@@ -18,7 +18,7 @@
 ## Story arc / 故事起伏
 
 <p align="center">
-  <img src="assets/story_arc.en.svg" width="760" alt="Story arc of The Last Subway Seat: tension curve, Mo's and Noob's fortunes crossing, six numbered turns and the scene change" />
+  <a href="assets/story_arc.en.svg"><img src="assets/story_arc.en.svg" width="480" alt="Story arc of The Last Subway Seat: tension curve, Mo's and Noob's fortunes crossing, six numbered turns and the scene change" /></a>
 </p>
 
 - Six turns in 80 seconds, and Mo's fortune changes side three times: the face-plant (down), "now you have to give it up" (up), the seat going to Bacon (down). Noob's line runs the other way, so the two cross.

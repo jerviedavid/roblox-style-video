@@ -5,7 +5,7 @@
 45 秒、23 个镜头的竖屏喜剧。咖啡店场景、柜台、蛋糕、高脚凳、霓虹招牌、黑板、盆栽、墨镜、围裙全部在剧本里用 `PROP` / `SET` / `PLACE` 自由搭建，角色的衣服颜色和穿戴物用 `CAST` 扩展字段设置，没有套用任何预设模板。
 
 <p align="center">
-  <img src="assets/storyboard_sheet.en.png" width="760" alt="The Last Cake storyboard: custom café set, cake insert, prop hand-off and three-tier cake reveal" />
+  <img src="assets/storyboard_sheet.en.png" width="84" alt="The Last Cake storyboard: custom café set, cake insert, prop hand-off and three-tier cake reveal" />
 </p>
 
 ## What it shows / 演示内容
@@ -19,7 +19,7 @@
 ## Story arc / 故事起伏
 
 <p align="center">
-  <img src="assets/story_arc.en.svg" width="760" alt="Story arc of The Last Cake: tension curve, Mo's and Noob's fortunes crossing when the three-tier cake arrives, three numbered turns" />
+  <a href="assets/story_arc.en.svg"><img src="assets/story_arc.en.svg" width="480" alt="Story arc of The Last Cake: tension curve, Mo's and Noob's fortunes crossing when the three-tier cake arrives, three numbered turns" /></a>
 </p>
 
 - Mo wins early and loses late: the three-tier cake at 35 s turns his fortune down while Noob's goes up, and the film ends 3 s after its last turn.

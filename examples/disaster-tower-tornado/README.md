@@ -4,7 +4,7 @@
 
 | 9:16 Animated Preview | 4-Shot Storyboard Contact Sheet |
 | :---: | :---: |
-| <img src="assets/disaster_tower_tornado.gif" width="185" alt="Natural Disaster Tornado Tower 9:16 preview" /> | <img src="assets/tornado_storyboard_sheet.en.png" width="520" alt="Natural Disaster Tornado Tower 4-shot contact sheet" /> |
+| <img src="assets/disaster_tower_tornado.gif" width="138" alt="Natural Disaster Tornado Tower 9:16 preview" /> | <a href="assets/tornado_storyboard_sheet.en.png"><img src="assets/tornado_storyboard_sheet.en.png" width="450" alt="Natural Disaster Tornado Tower 4-shot contact sheet" /></a> |
 
 ## Package contents
 

@@ -4,7 +4,7 @@ All visual assets in this catalog are pre-rendered in [`assets/library/`](../ass
 
 ## 1. Six Iconic Roblox Character Archetypes (`classic_avatars_lineup.en.png`)
 
-![Classic Roblox Avatars Lineup](../assets/showcase/classic_avatars_lineup.en.png)
+<a href="../assets/showcase/classic_avatars_lineup.en.png"><img src="../assets/showcase/classic_avatars_lineup.en.png" width="529" alt="Classic Roblox Avatars Lineup" /></a>
 
 | Preset ID | Era & Name | Official BrickColors & Outfit Details | Individual Asset |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ All visual assets in this catalog are pre-rendered in [`assets/library/`](../ass
 
 ## 2. Classic Roblox 2D Face Decals (`classic_faces_atlas.en.png`)
 
-![Classic Roblox Face Decal Atlas](../assets/showcase/classic_faces_atlas.en.png)
+<a href="../assets/showcase/classic_faces_atlas.en.png"><img src="../assets/showcase/classic_faces_atlas.en.png" width="610" alt="Classic Roblox Face Decal Atlas" /></a>
 
 Classic Roblox eyes are close-set tall black pills near the bridge with wide clean cheeks (wide-spaced round dots read as Lego); mouths are filled crescents or a deep narrow U, never a thin uniform tube. The renderer animates them the Roblox way, by swapping decals: blinks swap in a closed lid, talking swaps in a half-open / open mouth per syllable.
 

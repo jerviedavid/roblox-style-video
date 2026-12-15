@@ -4,7 +4,7 @@
 
 | 9:16 Animated Preview | 4-Shot Storyboard Contact Sheet |
 | :---: | :---: |
-| <img src="assets/red_light_freeze.gif" width="185" alt="Red Light Green Light Freeze 9:16 preview" /> | <img src="assets/redlight_storyboard_sheet.en.png" width="520" alt="Red Light Green Light Freeze 4-shot contact sheet" /> |
+| <img src="assets/red_light_freeze.gif" width="138" alt="Red Light Green Light Freeze 9:16 preview" /> | <a href="assets/redlight_storyboard_sheet.en.png"><img src="assets/redlight_storyboard_sheet.en.png" width="450" alt="Red Light Green Light Freeze 4-shot contact sheet" /></a> |
 
 ## Package contents
 

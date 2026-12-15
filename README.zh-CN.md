@@ -38,36 +38,33 @@
 项目内置 12 套高频方块人短剧题材，涵盖天空跑酷、小镇警匪追逐、酒店恐怖走廊、咖啡店经营与日常搞笑。下面每段 4 秒动图均由本地 3D 引擎离线渲染（点击动图可播放 MP4），方便你在投进外部视频模型前先看一遍角色比例、运镜和头顶气泡。
 
 <p align="center">
-  <a href="examples/monday-alarm-meltdown/assets/monday_alarm_meltdown.mp4"><img src="examples/monday-alarm-meltdown/assets/monday_alarm_meltdown.gif" width="134" alt="Monday Alarm 9:16 animated preview" /></a>
-  <a href="examples/obby-sky-run/assets/obby_sky_run.mp4"><img src="examples/obby-sky-run/assets/obby_sky_run.gif" width="134" alt="Sky Obby 9:16 animated preview" /></a>
-  <a href="examples/duo-bestie-contrast/assets/duo_bestie_contrast.mp4"><img src="examples/duo-bestie-contrast/assets/duo_bestie_contrast.gif" width="134" alt="Y2K vs. Noob 9:16 animated preview" /></a>
-  <a href="examples/cozy-cafe-tycoon/assets/cozy_cafe_tycoon.mp4"><img src="examples/cozy-cafe-tycoon/assets/cozy_cafe_tycoon.gif" width="134" alt="Cozy Cafe 9:16 animated preview" /></a>
-  <a href="examples/runway-outfit-drop/assets/runway_outfit_drop.mp4"><img src="examples/runway-outfit-drop/assets/runway_outfit_drop.gif" width="134" alt="Runway Drop 9:16 animated preview" /></a>
-  <a href="examples/burnt-pizza-slapstick/assets/burnt_pizza_slapstick.mp4"><img src="examples/burnt-pizza-slapstick/assets/burnt_pizza_slapstick.gif" width="134" alt="Burnt Pizza 9:16 animated preview" /></a>
+  <a href="examples/monday-alarm-meltdown/assets/monday_alarm_meltdown.mp4"><img src="examples/monday-alarm-meltdown/assets/monday_alarm_meltdown.gif" width="100" alt="Monday Alarm 9:16 animated preview" /></a>
+  <a href="examples/obby-sky-run/assets/obby_sky_run.mp4"><img src="examples/obby-sky-run/assets/obby_sky_run.gif" width="100" alt="Sky Obby 9:16 animated preview" /></a>
+  <a href="examples/duo-bestie-contrast/assets/duo_bestie_contrast.mp4"><img src="examples/duo-bestie-contrast/assets/duo_bestie_contrast.gif" width="100" alt="Y2K vs. Noob 9:16 animated preview" /></a>
+  <a href="examples/cozy-cafe-tycoon/assets/cozy_cafe_tycoon.mp4"><img src="examples/cozy-cafe-tycoon/assets/cozy_cafe_tycoon.gif" width="100" alt="Cozy Cafe 9:16 animated preview" /></a>
+  <a href="examples/runway-outfit-drop/assets/runway_outfit_drop.mp4"><img src="examples/runway-outfit-drop/assets/runway_outfit_drop.gif" width="100" alt="Runway Drop 9:16 animated preview" /></a>
+  <a href="examples/burnt-pizza-slapstick/assets/burnt_pizza_slapstick.mp4"><img src="examples/burnt-pizza-slapstick/assets/burnt_pizza_slapstick.gif" width="100" alt="Burnt Pizza 9:16 animated preview" /></a>
   <br />
-  <a href="examples/disaster-tower-tornado/assets/disaster_tower_tornado.mp4"><img src="examples/disaster-tower-tornado/assets/disaster_tower_tornado.gif" width="134" alt="Tornado Tower 9:16 animated preview" /></a>
-  <a href="examples/brookhaven-police-chase/assets/brookhaven_police_chase.mp4"><img src="examples/brookhaven-police-chase/assets/brookhaven_police_chase.gif" width="134" alt="Police Chase 9:16 animated preview" /></a>
-  <a href="examples/doors-flashlight-hallway/assets/doors_flashlight_hallway.mp4"><img src="examples/doors-flashlight-hallway/assets/doors_flashlight_hallway.gif" width="134" alt="Doors Hallway 9:16 animated preview" /></a>
-  <a href="examples/crossroads-sword-duel/assets/crossroads_sword_duel.mp4"><img src="examples/crossroads-sword-duel/assets/crossroads_sword_duel.gif" width="134" alt="Sword Duel 9:16 animated preview" /></a>
-  <a href="examples/classroom-exam-panic/assets/classroom_exam_panic.mp4"><img src="examples/classroom-exam-panic/assets/classroom_exam_panic.gif" width="134" alt="Exam Panic 9:16 animated preview" /></a>
-  <a href="examples/red-light-freeze/assets/red_light_freeze.mp4"><img src="examples/red-light-freeze/assets/red_light_freeze.gif" width="134" alt="Red Light Freeze 9:16 animated preview" /></a>
+  <a href="examples/disaster-tower-tornado/assets/disaster_tower_tornado.mp4"><img src="examples/disaster-tower-tornado/assets/disaster_tower_tornado.gif" width="100" alt="Tornado Tower 9:16 animated preview" /></a>
+  <a href="examples/brookhaven-police-chase/assets/brookhaven_police_chase.mp4"><img src="examples/brookhaven-police-chase/assets/brookhaven_police_chase.gif" width="100" alt="Police Chase 9:16 animated preview" /></a>
+  <a href="examples/doors-flashlight-hallway/assets/doors_flashlight_hallway.mp4"><img src="examples/doors-flashlight-hallway/assets/doors_flashlight_hallway.gif" width="100" alt="Doors Hallway 9:16 animated preview" /></a>
+  <a href="examples/crossroads-sword-duel/assets/crossroads_sword_duel.mp4"><img src="examples/crossroads-sword-duel/assets/crossroads_sword_duel.gif" width="100" alt="Sword Duel 9:16 animated preview" /></a>
+  <a href="examples/classroom-exam-panic/assets/classroom_exam_panic.mp4"><img src="examples/classroom-exam-panic/assets/classroom_exam_panic.gif" width="100" alt="Exam Panic 9:16 animated preview" /></a>
+  <a href="examples/red-light-freeze/assets/red_light_freeze.mp4"><img src="examples/red-light-freeze/assets/red_light_freeze.gif" width="100" alt="Red Light Freeze 9:16 animated preview" /></a>
 </p>
 
 **1 到 2 分钟导演短片**（`scripts/director.mjs` 读纯文本剧本自动导演，逐帧动画）：[地铁最后一个座位](examples/director-subway-seat-war/)（80 秒、33 镜）与[最后一块蛋糕](examples/director-last-cake/)（45 秒，场景、道具、造型全部自由搭建）。[画质，你来选](examples/promo-quality-select/)是一支 57 秒的可选画质宣传片：同一组镜头按每档 `--quality` 和 `--style` 渲染后剪在一起。
 
 <p align="center">
-  <a href="examples/director-subway-seat-war/assets/the_last_subway_seat.mp4"><img src="examples/director-subway-seat-war/assets/the_last_subway_seat.gif" width="180" alt="地铁最后一个座位 80 秒导演短片" /></a>
-  <a href="examples/director-last-cake/assets/the_last_cake.mp4"><img src="examples/director-last-cake/assets/the_last_cake.gif" width="180" alt="最后一块蛋糕 45 秒自由道具导演短片" /></a>
+  <a href="examples/director-subway-seat-war/assets/the_last_subway_seat.mp4"><img src="examples/director-subway-seat-war/assets/the_last_subway_seat.gif" width="120" alt="地铁最后一个座位 80 秒导演短片" /></a>
+  <a href="examples/director-last-cake/assets/the_last_cake.mp4"><img src="examples/director-last-cake/assets/the_last_cake.gif" width="120" alt="最后一块蛋糕 45 秒自由道具导演短片" /></a>
 </p>
 
 **表情和人物库**：41 种纯平表情贴图，外加 55 个方块人物（医生、消防员、宇航员、忍者、骑士、巫师、汉服书生、超级英雄、猫耳小孩等），每个都有原创服装、头饰或背饰和默认表情。把 id 写成表情或角色主题即可，完整清单和总览图见 [`references/face-and-cast-library.md`](references/face-and-cast-library.md)。
 
 <p align="center">
-  <a href="references/face-and-cast-library.md"><img src="assets/library/face_library_atlas.png" width="100%" alt="表情库：41 种表情及其 id" /></a>
-</p>
-
-<p align="center">
-  <a href="references/face-and-cast-library.md"><img src="assets/library/cast_library_atlas.png" width="100%" alt="人物库：55 个人物及其 id" /></a>
+  <a href="assets/library/face_library_atlas.png"><img src="assets/library/face_library_atlas.png" width="172" alt="表情库：41 种表情及其 id" /></a>
+  <a href="assets/library/cast_library_atlas.png"><img src="assets/library/cast_library_atlas.png" width="113" alt="人物库：55 个人物及其 id" /></a>
 </p>
 
 ## 作为 Agent Skill 安装调用
@@ -102,7 +99,7 @@ npx skills add https://github.com/yuzhang-zhong/roblox-style-video --skill roblo
 
 | 镜头 01 · 开场钩子 (`0-3.5s`) | 镜头 02 · 动作推进 (`3.5-7.5s`) | 镜头 03 · 情绪升级 (`7.5-11.5s`) | 镜头 04 · 循环收尾 (`11.5-15s`) |
 | :---: | :---: | :---: | :---: |
-| <img src="examples/monday-alarm-meltdown/assets/shot_01_hook.png" width="196" alt="镜头 01：红闹钟狂响与惊醒特写" /> | <img src="examples/monday-alarm-meltdown/assets/shot_02_slam.png" width="196" alt="镜头 02：右侧实心方臂挥落拍停闹钟" /> | <img src="examples/monday-alarm-meltdown/assets/shot_03_tears.png" width="196" alt="镜头 03：电脑前瀑布流泪贴图" /> | <img src="examples/monday-alarm-meltdown/assets/shot_04_faceplant.png" width="196" alt="镜头 04：90度腰部刚体折弯扑倒键盘" /> |
+| <a href="examples/monday-alarm-meltdown/assets/shot_01_hook.png"><img src="examples/monday-alarm-meltdown/assets/shot_01_hook.png" width="163" alt="镜头 01：红闹钟狂响与惊醒特写" /></a> | <a href="examples/monday-alarm-meltdown/assets/shot_02_slam.png"><img src="examples/monday-alarm-meltdown/assets/shot_02_slam.png" width="163" alt="镜头 02：右侧实心方臂挥落拍停闹钟" /></a> | <a href="examples/monday-alarm-meltdown/assets/shot_03_tears.png"><img src="examples/monday-alarm-meltdown/assets/shot_03_tears.png" width="163" alt="镜头 03：电脑前瀑布流泪贴图" /></a> | <a href="examples/monday-alarm-meltdown/assets/shot_04_faceplant.png"><img src="examples/monday-alarm-meltdown/assets/shot_04_faceplant.png" width="163" alt="镜头 04：90度腰部刚体折弯扑倒键盘" /></a> |
 
 <details>
 <summary>展开 6 种常见 Roblox 短剧题材的四格分镜联系表</summary>
@@ -138,7 +135,7 @@ node scripts/assemble_clips.mjs --spec out/seat-war/episode.json --clips out/sea
 **弹性动作（可选）。** 在分镜里写 `"motion": "bounce"` 或加 `--motion bounce` 后，角色按“姿态到姿态”来演：关节先停住，两三帧内冲到下一个姿态，借弹簧略微过冲、回弹一次后静止。手势仍然落在台词上，慢动作仍然慢，摔倒会直接停住，走路循环保持原样。默认仍是缓动。导演还会按渲染器实际要画的姿态量出第一秒的运动量，第一秒没有东西在动时会提醒你。详见[动作风格](references/cinematography-and-editing.md#motion-style--动作风格)。
 
 <p align="center">
-  <a href="examples/director-subway-seat-war/"><img src="examples/director-subway-seat-war/assets/story_arc.zh.svg" width="820" alt="《地铁最后一个座位》的故事起伏：张力曲线、两位主角的处境、六次转折、一次换场，以及关于最强一刻的提示" /></a>
+  <a href="examples/director-subway-seat-war/"><img src="examples/director-subway-seat-war/assets/story_arc.zh.svg" width="480" alt="《地铁最后一个座位》的故事起伏：张力曲线、两位主角的处境、六次转折、一次换场，以及关于最强一刻的提示" /></a>
 </p>
 
 **出片即可发布。** 每次渲染或组装都会在视频旁生成 `publish/` 文件夹：9:16 与 3:4 封面（另有一张无字版）、开头 1.5 秒截图条、全片镜头总览，以及 `publish.md`（标题备选、简介、话题、评论区引导、各平台提示和成片质检：格式与色彩标记、响度、静音、黑帧与静帧、开头能否看清脸、字幕是否压脸）。也可以对任意 MP4 单独运行 `node scripts/publish_kit.mjs --video final.mp4 --spec episode.json`，不需要时加 `--no-publish-kit`。详见[传播度指南](references/shareability.md)。
@@ -159,14 +156,14 @@ CAST: mo=commuter:Mo:grin:shirt=#14b8a6:pants=navy:hair=brown
 在把提示词送去外部模型之前，内置检查脚本会自动执行防五指（排查真人五根手指）、防乐高圆粒与 C 型爪、防像素体素混入、防单镜动作超载，以及手机小屏上看不清表情和道具的问题。
 
 <p align="center">
-  <img src="assets/showcase/drift_rescue_comparison.zh.png" width="760" alt="真人五指、乐高圆粒与C型爪、MC像素方头与标准 R6 方块比例几何对比图" />
+  <a href="assets/showcase/drift_rescue_comparison.zh.png"><img src="assets/showcase/drift_rescue_comparison.zh.png" width="610" alt="真人五指、乐高圆粒与C型爪、MC像素方头与标准 R6 方块比例几何对比图" /></a>
 </p>
 
 <details>
 <summary>查看内置 6 位经典 R6 角色、8 款表情图集与五步流程图</summary>
 
 <p align="center">
-  <img src="docs/pipeline.zh.svg" width="820" alt="Roblox Style Video Skill 五步工作流：锁定角色比例、三视图与本地预演、9:16 竖屏分镜、多模型提示词、防串味检查" />
+  <a href="docs/pipeline.zh.svg"><img src="docs/pipeline.zh.svg" width="610" alt="Roblox Style Video Skill 五步工作流：锁定角色比例、三视图与本地预演、9:16 竖屏分镜、多模型提示词、防串味检查" /></a>
 </p>
 
 | 经典 Roblox R6 角色阵容 | 经典 Roblox 2D 表情图集 |

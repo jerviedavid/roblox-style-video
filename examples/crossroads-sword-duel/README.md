@@ -4,7 +4,7 @@
 
 | 9:16 Animated Preview | 4-Shot Storyboard Contact Sheet |
 | :---: | :---: |
-| <img src="assets/crossroads_sword_duel.gif" width="185" alt="Crossroads Linked Sword 1v1 9:16 preview" /> | <img src="assets/sword_storyboard_sheet.en.png" width="520" alt="Crossroads Linked Sword 1v1 4-shot contact sheet" /> |
+| <img src="assets/crossroads_sword_duel.gif" width="138" alt="Crossroads Linked Sword 1v1 9:16 preview" /> | <a href="assets/sword_storyboard_sheet.en.png"><img src="assets/sword_storyboard_sheet.en.png" width="450" alt="Crossroads Linked Sword 1v1 4-shot contact sheet" /></a> |
 
 ## Package contents
 

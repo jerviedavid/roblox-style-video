@@ -4,7 +4,7 @@
 
 | 9:16 Animated Preview | 4-Shot Storyboard Contact Sheet |
 | :---: | :---: |
-| <img src="assets/obby_sky_run.gif" width="185" alt="Pastel Sky Obby Speedrun 9:16 preview" /> | <img src="assets/obby_storyboard_sheet.en.png" width="520" alt="Pastel Sky Obby Speedrun 4-shot contact sheet" /> |
+| <img src="assets/obby_sky_run.gif" width="138" alt="Pastel Sky Obby Speedrun 9:16 preview" /> | <a href="assets/obby_storyboard_sheet.en.png"><img src="assets/obby_storyboard_sheet.en.png" width="450" alt="Pastel Sky Obby Speedrun 4-shot contact sheet" /></a> |
 
 ## Package contents
 

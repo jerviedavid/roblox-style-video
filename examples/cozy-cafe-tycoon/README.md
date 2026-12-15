@@ -4,7 +4,7 @@
 
 | 9:16 Animated Preview | 4-Shot Storyboard Contact Sheet |
 | :---: | :---: |
-| <img src="assets/cozy_cafe_tycoon.gif" width="185" alt="Cozy Miniature Cafe Tycoon 9:16 preview" /> | <img src="assets/cafe_storyboard_sheet.en.png" width="520" alt="Cozy Miniature Cafe Tycoon 4-shot contact sheet" /> |
+| <img src="assets/cozy_cafe_tycoon.gif" width="138" alt="Cozy Miniature Cafe Tycoon 9:16 preview" /> | <a href="assets/cafe_storyboard_sheet.en.png"><img src="assets/cafe_storyboard_sheet.en.png" width="450" alt="Cozy Miniature Cafe Tycoon 4-shot contact sheet" /></a> |
 
 ## Package contents
 
