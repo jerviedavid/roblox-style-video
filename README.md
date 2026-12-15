@@ -15,6 +15,8 @@ An Agent Skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a s
 
 </div>
 
+<p align="center"><a href="https://yuzhang-zhong.github.io/roblox-style-video/">How do you make a blocky avatar’s gesture readable without sound?</a></p>
+
 ## Why this exists
 
 Asking an AI video model for "a Roblox short" usually runs into two problems. First, the style drifts: blocky hands sprout five human fingers, avatars pick up Lego C-claws or floor studs, heads turn into Minecraft cubes, and limbs bend like rubber whenever a single clip tries to pack in too many actions. Second, even when the proportions stay intact, blocky characters stare straight ahead and look lifeless.
@@ -240,6 +242,5 @@ More AI video and Agent Skill projects by [Yuzhang Zhong](https://github.com/yuz
 
 - [lego-style-video](https://github.com/yuzhang-zhong/lego-style-video): 9:16 LEGO-style brickfilm stop-motion short-video Agent Skill and local 3D previewer.
 - [minecraft-style-video](https://github.com/yuzhang-zhong/minecraft-style-video): 9:16 Minecraft voxel character, mob, and block short-video Agent Skill and local 3D animatic CLI.
-- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video): 9:16 streamer POV camera rigs, clean-plate I2V/T2V prompts, and detachable Douyin/TikTok/Instagram Live HUDs.
 - [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding): Post-install read-only Agent Skill probe that builds a one-page cheat sheet of hidden commands and prompts.
 - [API-Guard](https://github.com/yuzhang-zhong/API-Guard): Zero-dependency OS keychain API key vault CLI and Skill to keep `.env` secrets away from coding agents.

@@ -15,6 +15,8 @@
 
 </div>
 
+<p align="center"><a href="https://yuzhang-zhong.github.io/roblox-style-video/zh/">方块人竖屏短片静音后，怎样让观众看懂角色在指什么？</a></p>
+
 ## 这个项目解决什么问题
 
 直接让 AI 视频模型生成「Roblox 小人短片」，通常会遇到两个麻烦。一是画风容易串味：方块手长出五根人类手指、身体变成乐高圆粒或 C 型爪、脑袋跑偏成《我的世界》像素方头，或者一镜里塞太多动作导致僵硬四肢软化穿模。二是哪怕比例对了，角色也经常直勾勾盯着前方，眼神呆滞，完全看不出剧情笑点。
@@ -240,6 +242,5 @@ Agent Skill 回复与命令行 `--lang` 支持 `en`、`zh`、`zh-tw`、`ja`、`k
 
 - [lego-style-video](https://github.com/yuzhang-zhong/lego-style-video)：9:16 乐高风格定格积木短视频 Agent Skill 与本地 3D 预演工具。
 - [minecraft-style-video](https://github.com/yuzhang-zhong/minecraft-style-video)：9:16 Minecraft 体素短视频 Agent Skill 与本地 3D 预演引擎。
-- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video)：9:16 直播间视角镜头编排、纯净底片提示词与抖音/TikTok 可拆卸界面叠加 Skill。
 - [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding)：新装 Agent Skill 安全只读探测与一页式速查卡生成工具。
 - [API-Guard](https://github.com/yuzhang-zhong/API-Guard)：用系统钥匙串替代明文 `.env` 的 API Key 隔离 CLI 与 Agent Skill。
