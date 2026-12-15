@@ -15,7 +15,7 @@ An Agent Skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a s
 
 </div>
 
-<p align="center"><a href="https://yuzhang-zhong.github.io/roblox-style-video/">How do you make a blocky avatar’s gesture readable without sound?</a> · <a href="https://yuzhang-zhong.github.io/roblox-style-video/#shape">Why does my block avatar start looking like a toy brick?</a></p>
+<p align="center"><a href="https://yuzhang-zhong.github.io/roblox-style-video/">How do you make a blocky avatar’s gesture readable without sound?</a> · <a href="https://yuzhang-zhong.github.io/roblox-style-video/#shape">How do I keep the same block avatar through a hand gesture?</a></p>
 
 ## Why this exists
 
