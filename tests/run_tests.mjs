@@ -19,6 +19,7 @@ import { wrapText, planShotDurations, buildEditTimeline, buildAssSubtitles, reso
 import { planEngineClips } from "../scripts/shot_compiler.mjs";
 import { planAssembly, buildAssemblyCommand } from "../scripts/assemble_clips.mjs";
 import { inspectCinematicGrammar } from "../scripts/drift_check.mjs";
+import { buildEnvironmentKit, ENVIRONMENT_KITS, inferEnvironmentKit } from "../scripts/environment_kit.mjs";
 import {
   parseColor,
   compileAsset,
@@ -37,6 +38,27 @@ import { loadNarrationProject, validateNarrationTimeline } from "../scripts/narr
 import { buildDeclarativeEpisodeBuilder, render3DViewport, buildAvatarRig, evalAvatarSDF, AVATAR_HEAD_Y } from "../scripts/render_preview.mjs";
 import { GESTURES, speakingWindows } from "../scripts/acting.mjs";
 import { flattenShotScene, evalFlatDistance } from "../scripts/gpu_scene.mjs";
+
+test("procedural environment kits build deterministic, fully assembled set geometry", () => {
+  assert.ok(ENVIRONMENT_KITS.includes("cozy_cafe"));
+  assert.ok(ENVIRONMENT_KITS.includes("classroom"));
+  assert.equal(inferEnvironmentKit("The friends run through a quiet forest trail"), "forest");
+  assert.equal(inferEnvironmentKit("They meet at a cosy coffee shop"), "cozy_cafe");
+  assert.equal(inferEnvironmentKit("A student enters the classroom"), "classroom");
+  const a = buildEnvironmentKit("cozy_cafe", { seed: "episode-one" });
+  const b = buildEnvironmentKit("cozy_cafe", { seed: "episode-one" });
+  const c = buildEnvironmentKit("cozy_cafe", { seed: "episode-two" });
+  assert.deepEqual(a.backdrop, b.backdrop, "same seed gives exactly the same authored set");
+  assert.notDeepEqual(a.backdrop.parts, c.backdrop.parts, "different seeds vary natural dressing");
+  assert.ok(a.backdrop.parts.length >= 1);
+  assert.ok(a.backdrop.parts.some((p) => Array.isArray(p.parts) && p.parts.length >= 8), "sets use multi-part 3D assemblies");
+  assert.equal(a.backdrop.base, "none");
+  assert.ok(a.backdrop.sky && a.backdrop.floor);
+  for (const kind of ENVIRONMENT_KITS) {
+    const kit = buildEnvironmentKit(kind, { seed: "smoke" });
+    assert.ok(kit.backdrop.parts.length > 0, `${kind} has actual renderable geometry`);
+  }
+});
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
