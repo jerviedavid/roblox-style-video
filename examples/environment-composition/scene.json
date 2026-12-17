@@ -1,0 +1,157 @@
+{
+  "slug": "multi-glb-neighborhood",
+  "durationSeconds": 6,
+  "quality": "draft",
+  "cast": [
+    {
+      "id": "hero",
+      "name": "Hero",
+      "archetype": "chibi-plush",
+      "theme3d": "theo"
+    }
+  ],
+  "environment": {
+    "assets": [
+      {
+        "id": "house",
+        "glb": "assets/environments/suburban_house_environment.glb",
+        "position": [
+          0,
+          -0.86,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      {
+        "id": "car",
+        "glb": "assets/vehicles/sports_car.glb",
+        "position": [
+          3,
+          -0.86,
+          1.2
+        ],
+        "rotation": [
+          0,
+          -25,
+          0
+        ],
+        "scale": 1
+      },
+      {
+        "id": "tree-left",
+        "glb": "assets/props/oak_tree.glb",
+        "position": [
+          -7,
+          -0.86,
+          -2
+        ],
+        "rotation": [
+          0,
+          15,
+          0
+        ],
+        "scale": [
+          1.2,
+          1.2,
+          1.2
+        ]
+      },
+      {
+        "id": "tree-right",
+        "glb": "assets/props/oak_tree.glb",
+        "position": [
+          7,
+          -0.86,
+          -2
+        ],
+        "rotation": [
+          0,
+          -10,
+          0
+        ],
+        "scale": 1.1
+      }
+    ],
+    "camera": {
+      "position": [
+        0,
+        4,
+        10.5
+      ],
+      "target": [
+        0,
+        2,
+        -1.4
+      ],
+      "fovFactor": 2
+    }
+  },
+  "shots": [
+    {
+      "durationSec": 3,
+      "role": "Establish the neighborhood",
+      "camera": {},
+      "actors": [
+        {
+          "castId": "hero",
+          "pos": [
+            0,
+            0,
+            2.2
+          ],
+          "yaw": 0,
+          "pose": "idle"
+        }
+      ]
+    },
+    {
+      "durationSec": 3,
+      "role": "Move closer to the driveway",
+      "camera": {},
+      "environment": {
+        "assets": [
+          {
+            "id": "car",
+            "glb": "assets/vehicles/sports_car.glb",
+            "position": [
+              1.5,
+              -0.86,
+              0.8
+            ],
+            "rotation": [
+              0,
+              -10,
+              0
+            ],
+            "scale": 1.05
+          }
+        ],
+        "removeAssets": [
+          "tree-right"
+        ]
+      },
+      "actors": [
+        {
+          "castId": "hero",
+          "fromPos": [
+            0,
+            0,
+            2.2
+          ],
+          "toPos": [
+            1.2,
+            0,
+            1.8
+          ],
+          "yaw": 0,
+          "pose": "walk"
+        }
+      ]
+    }
+  ]
+}
