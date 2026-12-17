@@ -172,10 +172,10 @@ function classroomSet() {
 }
 function streetSet(r) {
   const parts=[
-    box([10,0.12,7],[0,0.0,-2.5],"#4b5357","stone"),
+    // The asphalt and sidewalk are shaded analytically by the renderer's floor material.
+    // Keep geometry clear of that plane so it does not cover the road texture.
     box([10,0.2,0.72],[0,0.1,0.55],"#c8c2ae","stone"),
-    ...[-3.6,-1.2,1.2,3.6].map(x=>box([0.82,0.035,0.08],[x,0.19,-2.2],"#f1d16e","matte")),
-    ...[-4.2,4.2].map(x=>asset("street_lamp",streetLamp(),[x,0,-1.7])),
+    ...[-3.7,3.7].map(x=>asset("street_lamp",streetLamp(),[x,0,-1.7])),
     ...[-3.4,3.4].map((x,i)=>asset("street_tree_"+i,treeParts(),[x,0,-3.0])),
     asset("street_storefront",[
       ...facade({width:3.1,height:2.8,wall:"#d9c8b1",roof:"#536b71",trim:"#f2eadb",door:"#526d61"}),
