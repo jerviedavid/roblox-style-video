@@ -165,7 +165,7 @@ export function loadNarrationProject(spec, baseDir = process.cwd(), options = {}
   if (config.enabled === false) return spec;
 
   if (typeof config.timeline !== "string" || !config.timeline.trim()) {
-    throw new Error('Narration is enabled but narration.timeline is missing; provide a timeline JSON file.');
+    throw new Error('Narration is enabled but narration.timeline is missing; generate audio and a timeline with scripts/generate_narration.py, or provide an existing timeline JSON file.');
   }
   const timelinePath = path.resolve(baseDir, config.timeline);
   if (!fs.existsSync(timelinePath)) {

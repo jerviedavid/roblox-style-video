@@ -127,8 +127,8 @@ PLACE cake counter      [action mo run -> counter]      [give mo cake]      [act
 ## Narration-Led Stories / 旁白驱动故事
 
 Use the narration path when the story is told by a voice-over rather than character dialogue.
-Keep narration audio and events in the separate `narration` config and timeline; do not put
-narrator text in `shots[].dialogue[]`, because dialogue drives actor lip-sync and chat bubbles.
+Author generated narration in `narration.segments` in the episode JSON, not in
+`shots[].dialogue[]`, because dialogue drives actor lip-sync and chat bubbles.
 The supplied audio duration is authoritative, and its phrase timestamps drive both captions and
 music ducking.
 
@@ -136,23 +136,32 @@ music ducking.
 {
   "narration": {
     "enabled": true,
-    "audio": "audio/narration.wav",
-    "timeline": "narration.timeline.json",
-    "trimToTimeline": false,
-    "language": "en"
+    "provider": "chatterbox",
+    "voiceId": "chipmunk",
+    "language": "en",
+    "speed": 1.0,
+    "segments": [
+      { "id": "narration_001", "sceneId": "village",
+        "text": "The boy found a map.", "pauseAfterMs": 250 }
+    ]
   }
 }
 ```
 
-Use `examples/narration/poor-boy-treasure/` as the starting point. The timeline is versioned,
-uses absolute seconds, and has `timingSource: "manual"` for the supplied-audio workflow. Record
-or provide the audio yourself, then update the timeline duration and segment timestamps to match.
+Use `examples/narration/poor-boy-treasure/` as the starting point. Run `scripts/generate_narration.py`
+with `--spec` and a new `--out-dir` before rendering the generated episode. The generated timeline
+uses actual audio frame offsets, including `pauseAfterMs` silence. `speed` from 0.5 to 2 uses
+pitch-preserving FFmpeg `atempo`. `emotion` is metadata, not a named speech control.
+For a voice preview add `--preview`; to regenerate one cached phrase add `--segment ID`.
+See the [sample guide](examples/narration/poor-boy-treasure/README.md) for settings, caching
+and limitations. `assets/library/narration_voice/chipmunk.wav` is conditioning only.
+
+Alternatively, record or provide audio and a versioned timeline with absolute seconds and
+`timingSource: "manual"`; set `narration.audio` and `narration.timeline` and update their
+durations and timestamps to match. Existing timeline-input generation remains supported.
 Narration phrases may span multiple shots; the sample uses matching shot and segment boundaries
 for clarity. Without trustworthy word timestamps, render phrase captions rather than fabricated
-word-by-word timing. For local English Chatterbox generation, follow the
-[sample guide](examples/narration/poor-boy-treasure/README.md). Run `scripts/generate_narration.py`
-with `--spec` and a new `--out-dir` before rendering the **generated** episode.
-Use `assets/library/narration_voice/chipmunk.wav` for conditioning only. `synthesized-clips`
+word-by-word timing. `synthesized-clips`
 measures phrase boundaries, not words. For fast cuts set `narration.pacing` to `fast`
 and map each segment's `sceneId` to a shot id. To deliberately use only the first `timeline.duration` seconds of a longer
 recording, set `trimToTimeline: true`; the source audio file is not modified.

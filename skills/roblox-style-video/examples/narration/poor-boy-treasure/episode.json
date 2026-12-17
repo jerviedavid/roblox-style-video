@@ -22,6 +22,17 @@
   },
   "narration": {
     "enabled": true,
+    "provider": "chatterbox",
+    "voiceId": "chipmunk",
+    "speed": 1.0,
+    "segments": [
+      { "id": "village", "sceneId": "village", "text": "In a village that forgot him, Benny had nothing.", "emotion": "dramatic", "pauseAfterMs": 250, "emphasis": ["nothing"] },
+      { "id": "map", "sceneId": "map", "text": "Then a torn map pointed past the old well.", "pauseAfterMs": 200, "emphasis": ["map"] },
+      { "id": "dig", "sceneId": "dig", "text": "He dug beneath the hill—and found a golden chest.", "pauseAfterMs": 250, "emphasis": ["golden chest"] },
+      { "id": "fortune", "sceneId": "fortune", "text": "Inside was a fortune, enough to escape forever.", "pauseAfterMs": 200, "emphasis": ["fortune"] },
+      { "id": "winter", "sceneId": "winter", "text": "But the village was hungry, and winter was coming.", "pauseAfterMs": 250, "emphasis": ["winter"] },
+      { "id": "sharing", "sceneId": "sharing", "text": "Benny shared every coin. By dusk, no one was poor alone.", "emphasis": ["every coin"] }
+    ],
     "audio": "audio/narration.wav",
     "timeline": "narration.timeline.json",
     "trimToTimeline": true,

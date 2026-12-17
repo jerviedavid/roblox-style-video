@@ -97,17 +97,36 @@ Produce the local MP4/GIF animatic, character sheet, 4-shot storyboard, and opti
 
 ## Narration-led videos
 
-For English speech from JSON, use an environment with `chatterbox-tts` and SoundFile.
+For English speech from JSON, use an environment with `chatterbox-tts`, SoundFile and FFmpeg.
 The optional generator uses `assets/library/narration_voice/chipmunk.wav` as a voice
-reference, not as the soundtrack. Choose a **new** output directory for each take:
+reference, not as the soundtrack. Author text directly in the episode:
+
+```json
+{
+  "narration": {
+    "enabled": true, "provider": "chatterbox", "voiceId": "chipmunk",
+    "language": "en", "speed": 1.0,
+    "segments": [
+      { "id": "narration_001", "sceneId": "village",
+        "text": "Nobody believed this poor boy would ever become rich.",
+        "emotion": "dramatic", "pauseAfterMs": 250, "emphasis": ["poor boy", "rich"] }
+    ]
+  }
+}
+```
+
+Choose a **new** output directory for each take:
 
 ```powershell
 python scripts\generate_narration.py --spec examples\narration\poor-boy-treasure\episode.json --out-dir out\take1
 node scripts\render_preview.mjs --spec out\take1\episode.json --out-dir out\take1\video --quality draft
+python scripts\generate_narration.py --spec examples\narration\poor-boy-treasure\episode.json --out-dir out\voice-preview --preview
+python scripts\generate_narration.py --spec examples\narration\poor-boy-treasure\episode.json --out-dir out\take2 --segment village
 ```
 
-See the [sample guide](examples/narration/poor-boy-treasure/README.md) for JSON controls,
-phrase timing, and optional scene cuts. Rendering a prepared take needs no Python model.
+The last command regenerates only `village`; other segments must already be cached. See the
+[sample guide](examples/narration/poor-boy-treasure/README.md) for cache, pitch-preserving speed,
+pauses, Chatterbox controls, and timing. Rendering a prepared take needs no Python model.
 
 The renderer can use a supplied narration recording as the master duration, mix it separately
 from character dialogue, duck the score under it, and burn captions from explicit phrase
@@ -132,8 +151,9 @@ Add a recording at the configured path and adjust its timeline to the recording 
 
 The timeline records absolute audio timestamps for each narration phrase. For a longer file, set
 `trimToTimeline: true` to intentionally use just its first `duration` seconds. If word timestamps
-aren't provided, captions stay phrase-timed; the system does not estimate karaoke timing. TTS
-and forced-alignment providers are not bundled or claimed as supported yet.
+aren't provided, captions stay phrase-timed; the system does not estimate karaoke timing. The
+optional local Chatterbox generator is supported; model weights and forced-alignment providers
+are not bundled.
 
 ## How a short comes together
 

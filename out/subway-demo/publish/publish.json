@@ -1,0 +1,285 @@
+{
+  "kitVersion": 1,
+  "title": "早高峰地铁抢座大战",
+  "lang": "zh",
+  "video": "C:\\Users\\jmonteja\\roblox-style-video\\out\\subway-demo\\subway_seat_scramble.mp4",
+  "cover": {
+    "shotId": "shot_01",
+    "tSec": 1.925,
+    "reasonEn": "a strong expression, the face turned to the lens",
+    "reasonZh": "表情有戏、脸正对镜头",
+    "native": true,
+    "title": "早高峰地铁抢座大战",
+    "titlePosition": "bottom",
+    "width": 1080,
+    "height": 1920,
+    "explicit": false
+  },
+  "delivery": {
+    "status": "PASS",
+    "checks": [
+      {
+        "id": "format",
+        "gate": "Format / 画面格式",
+        "status": "INFO",
+        "reasonEn": "720p delivery: fine for a draft, post the 1080p render.",
+        "reasonZh": "720p 成片：打样可以，正式发布请用 1080p。",
+        "at": []
+      },
+      {
+        "id": "colour",
+        "gate": "Colour / 色彩标记",
+        "status": "PASS",
+        "reasonEn": "Tagged BT.709, limited range.",
+        "reasonZh": "已标记 BT.709（有限范围）。",
+        "at": []
+      },
+      {
+        "id": "faststart",
+        "gate": "Fast Start / 快速起播",
+        "status": "PASS",
+        "reasonEn": "The index is at the front of the file: it plays while it loads.",
+        "reasonZh": "索引在文件开头，边下边播。",
+        "at": []
+      },
+      {
+        "id": "audio",
+        "gate": "Audio Format / 音频格式",
+        "status": "PASS",
+        "reasonEn": "aac, 2 channels, 48000 Hz.",
+        "reasonZh": "aac，2 声道，48000 Hz。",
+        "at": []
+      },
+      {
+        "id": "loudness",
+        "gate": "Loudness / 响度",
+        "status": "PASS",
+        "reasonEn": "-14.2 LUFS integrated, true peak -1.8 dBFS.",
+        "reasonZh": "响度 -14.2 LUFS，真峰值 -1.8 dBFS。",
+        "at": []
+      },
+      {
+        "id": "silence",
+        "gate": "Silence / 静音段",
+        "status": "PASS",
+        "reasonEn": "No silent stretch: there is sound under the whole cut.",
+        "reasonZh": "没有静音段，全程有声音。",
+        "at": []
+      },
+      {
+        "id": "black",
+        "gate": "Black Frames / 黑帧",
+        "status": "PASS",
+        "reasonEn": "No unplanned black frames.",
+        "reasonZh": "没有计划外的黑帧。",
+        "at": []
+      },
+      {
+        "id": "frozen",
+        "gate": "Frozen Picture / 画面静止",
+        "status": "PASS",
+        "reasonEn": "The picture keeps moving.",
+        "reasonZh": "画面一直在动。",
+        "at": []
+      },
+      {
+        "id": "exposure",
+        "gate": "Brightness / 明暗",
+        "status": "PASS",
+        "reasonEn": "Mean brightness 0.54, saturation 0.34.",
+        "reasonZh": "平均亮度 0.54，饱和度 0.34。",
+        "at": []
+      },
+      {
+        "id": "opening",
+        "gate": "Opening 1.5 s / 开场 1.5 秒",
+        "status": "PASS",
+        "reasonEn": "A face reads from 0.0s (head 14% of the frame height).",
+        "reasonZh": "0.0s 起就能看清脸（头占画面高度 14%）。",
+        "at": []
+      },
+      {
+        "id": "captionFace",
+        "gate": "Captions on Faces / 字幕压脸",
+        "status": "PASS",
+        "reasonEn": "No caption covers a face.",
+        "reasonZh": "没有字幕压到脸。",
+        "at": []
+      }
+    ],
+    "metrics": {
+      "width": 720,
+      "height": 1280,
+      "fps": 24,
+      "durationSec": 15,
+      "sizeMB": 2.23,
+      "bitrateKbps": 1248,
+      "loudnessLufs": -14.2,
+      "loudnessRange": 3.9,
+      "truePeakDb": -1.8,
+      "silentSec": 0,
+      "brightness": 0.54,
+      "saturation": 0.344,
+      "openingBrightness": 0.54,
+      "openingHeadShare": 0.142,
+      "openingFaceReadsAtSec": 0
+    }
+  },
+  "shareability": {
+    "status": "WARN",
+    "checks": [
+      {
+        "gate": "Opening Frame / 开场画面",
+        "status": "PASS",
+        "reasonEn": "A character is on screen in the opening shot.",
+        "reasonZh": "开场镜头里就有角色。",
+        "shots": []
+      },
+      {
+        "gate": "Hook Text / 钩子文字",
+        "status": "WARN",
+        "reasonEn": "No hookText. One line on screen in the first seconds tells a muted viewer what the video is about.",
+        "reasonZh": "没有 hookText。前几秒用一行字说清楚看点，静音刷到也能懂。",
+        "shots": []
+      },
+      {
+        "gate": "Captions / 字幕",
+        "status": "PASS",
+        "reasonEn": "Captions are on.",
+        "reasonZh": "字幕已开启。",
+        "shots": []
+      },
+      {
+        "gate": "Sound / 声音",
+        "status": "PASS",
+        "reasonEn": "The cut is never silent (score, effects or voice).",
+        "reasonZh": "全程有声音（配乐、音效或语音）。",
+        "shots": []
+      },
+      {
+        "gate": "Pacing / 换画面频率",
+        "status": "WARN",
+        "reasonEn": "Median shot length is 4.0s. Hits changed the picture every 1.4-2.6 s; split long shots into coverage.",
+        "reasonZh": "镜头时长中位数 4.0 秒。爆款约 1.4-2.6 秒换一次画面；请把长镜头拆成多个机位。",
+        "shots": []
+      },
+      {
+        "gate": "Places / 场景集中度",
+        "status": "PASS",
+        "reasonEn": "1 place(s); 100% of cuts stay in the same place.",
+        "reasonZh": "1 个场景，100% 的剪辑留在同一场景。",
+        "shots": []
+      },
+      {
+        "gate": "Cast / 角色数量",
+        "status": "PASS",
+        "reasonEn": "2 cast member(s).",
+        "reasonZh": "2 个角色。",
+        "shots": []
+      },
+      {
+        "gate": "Ending / 结尾互动",
+        "status": "INFO",
+        "reasonEn": "The ending does not invite a reply. End on a question that fits the story, or a reason to wait for part 2.",
+        "reasonZh": "结尾没有互动点。建议用一个贴合剧情的提问收尾，或留一个等下集的理由。",
+        "shots": []
+      }
+    ],
+    "metrics": {
+      "shots": 4,
+      "totalSec": 15,
+      "medianShotSec": 4,
+      "places": 1,
+      "samePlaceCutShare": 1,
+      "closeUpShare": 0,
+      "togetherShare": 0,
+      "cast": 2
+    }
+  },
+  "copy": {
+    "lang": "zh",
+    "titles": [
+      "早高峰地铁抢座大战"
+    ],
+    "description": "",
+    "hashtags": [
+      "#roblox",
+      "#罗布乐思",
+      "#roblox剧情",
+      "#方块人",
+      "#动画短片"
+    ],
+    "commentPrompt": "",
+    "pinnedComment": "",
+    "platforms": [
+      {
+        "id": "douyin",
+        "label": "抖音",
+        "title": "早高峰地铁抢座大战",
+        "titleMax": null,
+        "titleTooLong": false,
+        "cover": "cover.jpg",
+        "note": "在「选封面」里上传 cover.jpg；主页网格会裁成中间的 3:4。"
+      },
+      {
+        "id": "xiaohongshu",
+        "label": "小红书",
+        "title": "早高峰地铁抢座大战",
+        "titleMax": 20,
+        "titleTooLong": false,
+        "cover": "cover_3x4.jpg",
+        "note": "双列信息流按 3:4 显示封面：请用 cover_3x4.jpg。"
+      },
+      {
+        "id": "kuaishou",
+        "label": "快手",
+        "title": "早高峰地铁抢座大战",
+        "titleMax": null,
+        "titleTooLong": false,
+        "cover": "cover.jpg",
+        "note": "上传 cover.jpg 作为封面。"
+      },
+      {
+        "id": "wechat",
+        "label": "视频号",
+        "title": "早高峰地铁抢座大战",
+        "titleMax": null,
+        "titleTooLong": false,
+        "cover": "cover.jpg",
+        "note": "上传 cover.jpg 作为封面。"
+      },
+      {
+        "id": "bilibili",
+        "label": "哔哩哔哩",
+        "title": "早高峰地铁抢座大战",
+        "titleMax": 80,
+        "titleTooLong": false,
+        "cover": "cover.jpg",
+        "note": "选对分区（动画或游戏），并补上标签。"
+      }
+    ],
+    "other": {
+      "lang": "en",
+      "titles": [
+        "Morning Rush-Hour Subway Seat Scramble"
+      ],
+      "hashtags": [
+        "#roblox",
+        "#robloxstory",
+        "#robloxanimation",
+        "#robloxedit",
+        "#shorts"
+      ]
+    }
+  },
+  "files": {
+    "cover": "C:\\Users\\jmonteja\\roblox-style-video\\out\\subway-demo\\publish\\cover.jpg",
+    "cover3x4": "C:\\Users\\jmonteja\\roblox-style-video\\out\\subway-demo\\publish\\cover_3x4.jpg",
+    "coverClean": "C:\\Users\\jmonteja\\roblox-style-video\\out\\subway-demo\\publish\\cover_clean.jpg",
+    "openingStrip": "C:\\Users\\jmonteja\\roblox-style-video\\out\\subway-demo\\publish\\opening_strip.jpg",
+    "contactSheet": "C:\\Users\\jmonteja\\roblox-style-video\\out\\subway-demo\\publish\\contact_sheet.jpg",
+    "markdown": "C:\\Users\\jmonteja\\roblox-style-video\\out\\subway-demo\\publish\\publish.md",
+    "json": "C:\\Users\\jmonteja\\roblox-style-video\\out\\subway-demo\\publish\\publish.json"
+  },
+  "status": "WARN"
+}

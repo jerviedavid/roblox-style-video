@@ -1,0 +1,76 @@
+{
+  "title": "早高峰地铁抢座大战",
+  "durationSec": 15,
+  "fps": 24,
+  "render": {
+    "quality": "draft",
+    "plates": "270x480@24fps",
+    "delivery": "720x1280@24fps"
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0,
+      "end": 3.5,
+      "duration": 3.5,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Hook / 黄金前3秒",
+      "camera": "Medium two-plane framing keeping the teal seat unoccluded on screen right, crisp push-in",
+      "cameraZh": "保证右侧青绿空座完全无遮挡的中景双层构图，轻快推镜",
+      "grade": "",
+      "dialogue": [],
+      "plates": 84
+    },
+    {
+      "shot": 2,
+      "start": 3.5,
+      "end": 7.5,
+      "duration": 4,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Escalation 1 / 动作推进",
+      "camera": "Static carriage-relative medium-full shot across the aisle",
+      "cameraZh": "横跨过道的车厢内固定中全景机位",
+      "grade": "",
+      "dialogue": [],
+      "plates": 96
+    },
+    {
+      "shot": 3,
+      "start": 7.5,
+      "end": 11.5,
+      "duration": 4,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Escalation 2 / 反转截胡",
+      "camera": "Locked-off medium shot centered between recoiling Mo and seated Noob",
+      "cameraZh": "聚焦后仰Mo与端坐Noob之间的固定中景机位",
+      "grade": "",
+      "dialogue": [],
+      "plates": 96
+    },
+    {
+      "shot": 4,
+      "start": 11.5,
+      "end": 15,
+      "duration": 3.5,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Payoff / 挂件收尾",
+      "camera": "Locked-off medium-full two-shot showing overhead strap rail, flush hand-strap contact, and gap under Mo's feet",
+      "cameraZh": "收入车顶吊环横杆、方手贴合点与Mo脚下悬空缝隙的固定双人中全景",
+      "grade": "",
+      "dialogue": [],
+      "plates": 84
+    }
+  ]
+}

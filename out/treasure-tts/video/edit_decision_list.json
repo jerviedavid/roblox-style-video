@@ -1,0 +1,188 @@
+{
+  "title": "Poor Boy's Treasure",
+  "durationSec": 17.04,
+  "fps": 30,
+  "render": {
+    "quality": "draft",
+    "plates": "270x480@5fps",
+    "delivery": "720x1280@30fps"
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0,
+      "end": 1.536,
+      "duration": 1.536,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "",
+      "camera": "medium wide (cowboy) shot, eye-level, 32mm lens, slow dolly push-in",
+      "cameraZh": "中远景，平视，32mm，缓慢推近",
+      "grade": "pop",
+      "dialogue": [],
+      "plates": 9
+    },
+    {
+      "shot": 2,
+      "start": 1.536,
+      "end": 2.56,
+      "duration": 1.024,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "",
+      "camera": "medium close-up, eye-level, 45mm lens, slow dolly push-in",
+      "cameraZh": "中近景，平视，45mm，缓慢推近",
+      "grade": "pop",
+      "dialogue": [],
+      "plates": 6
+    },
+    {
+      "shot": 3,
+      "start": 2.56,
+      "end": 4.096,
+      "duration": 1.536,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "",
+      "camera": "medium close-up, eye-level, 45mm lens, lateral truck right",
+      "cameraZh": "中近景，平视，45mm，横移向右",
+      "grade": "pop",
+      "dialogue": [],
+      "plates": 9
+    },
+    {
+      "shot": 4,
+      "start": 4.096,
+      "end": 5.12,
+      "duration": 1.024,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "",
+      "camera": "medium shot, eye-level, 35mm lens, slow dolly push-in",
+      "cameraZh": "中景，平视，35mm，缓慢推近",
+      "grade": "pop",
+      "dialogue": [],
+      "plates": 6
+    },
+    {
+      "shot": 5,
+      "start": 5.12,
+      "end": 6.728,
+      "duration": 1.608,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "",
+      "camera": "medium shot, eye-level, 35mm lens, tilt down to the subject",
+      "cameraZh": "中景，平视，35mm，下摇至主体",
+      "grade": "pop",
+      "dialogue": [],
+      "plates": 9
+    },
+    {
+      "shot": 6,
+      "start": 6.728,
+      "end": 7.8,
+      "duration": 1.072,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "",
+      "camera": "medium close-up, eye-level, 45mm lens, slow dolly push-in",
+      "cameraZh": "中近景，平视，45mm，缓慢推近",
+      "grade": "pop",
+      "dialogue": [],
+      "plates": 7
+    },
+    {
+      "shot": 7,
+      "start": 7.8,
+      "end": 9.648,
+      "duration": 1.848,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "",
+      "camera": "close-up, eye-level, 60mm lens, slow dolly push-in",
+      "cameraZh": "近景特写，平视，60mm，缓慢推近",
+      "grade": "pop",
+      "dialogue": [],
+      "plates": 11
+    },
+    {
+      "shot": 8,
+      "start": 9.648,
+      "end": 10.88,
+      "duration": 1.232,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "",
+      "camera": "medium shot, eye-level, 35mm lens, slow dolly push-in",
+      "cameraZh": "中景，平视，35mm，缓慢推近",
+      "grade": "pop",
+      "dialogue": [],
+      "plates": 7
+    },
+    {
+      "shot": 9,
+      "start": 10.88,
+      "end": 13.16,
+      "duration": 2.28,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "",
+      "camera": "medium wide (cowboy) shot, eye-level, 32mm lens, lateral truck left",
+      "cameraZh": "中远景，平视，32mm，横移向左",
+      "grade": "pop",
+      "dialogue": [],
+      "plates": 13
+    },
+    {
+      "shot": 10,
+      "start": 13.16,
+      "end": 15.488,
+      "duration": 2.328,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "",
+      "camera": "medium wide (cowboy) shot, eye-level, 32mm lens, crane up and over",
+      "cameraZh": "中远景，平视，32mm，升降机上升",
+      "grade": "pop",
+      "dialogue": [],
+      "plates": 13
+    },
+    {
+      "shot": 11,
+      "start": 15.488,
+      "end": 17.04,
+      "duration": 1.552,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "",
+      "camera": "medium close-up, eye-level, 45mm lens, slow dolly push-in",
+      "cameraZh": "中近景，平视，45mm，缓慢推近",
+      "grade": "pop",
+      "dialogue": [],
+      "plates": 9
+    }
+  ]
+}
