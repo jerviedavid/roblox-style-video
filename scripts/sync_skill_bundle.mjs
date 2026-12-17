@@ -41,6 +41,7 @@ export const BUNDLE_FILES = [
   "scripts/avatar_spec.mjs",
   "scripts/shot_compiler.mjs",
   "scripts/scene_kit.mjs",
+  "scripts/environment_kit.mjs",
   "scripts/drift_check.mjs",
   "scripts/render_preview.mjs",
   "scripts/face_library.mjs",
