@@ -4828,7 +4828,7 @@ export function buildDeclarativeEpisodeBuilder(specData = {}) {
     const customSet = resolveCustomBackdrop(backdrop, specData);
     // A named or naturally described location can resolve to a complete deterministic set.
     // Explicit spec.backdrops always wins, so existing authored sets remain unchanged.
-    const environmentHint = [shot.environment, shot.location, shot.setting, shot.description, shot.action, backdrop]
+    const environmentHint = [shot.environment, shot.location, shot.place, shot.destination, shot.set, shot.setting, shot.environmentDescription, shot.sceneDescription, shot.description, shot.action, backdrop]
       .filter((v) => typeof v === "string" && v.trim()).join(" ");
     const directEnvironment = String(shot.environment || shot.location || backdrop).toLowerCase().replace(/[\s-]+/g, "_");
     const environmentId = ENVIRONMENT_KITS.includes(directEnvironment) ? directEnvironment : inferEnvironmentKit(environmentHint);
