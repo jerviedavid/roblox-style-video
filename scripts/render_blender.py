@@ -1596,7 +1596,7 @@ def resolve_cam_for_shot(shot, phase=0.5, environment_cfg=None):
         camera_cfg = environment_cfg.get("camera") or {}
         ro = camera_cfg.get("position") or camera_cfg.get("ro") or [0.0, 4.0, 10.5]
         ta = camera_cfg.get("target") or camera_cfg.get("ta") or [0.0, 2.0, -1.4]
-        fov = float(camera_cfg.get("fovFactor", 2.0))
+        fov = float(camera_cfg.get("fovFactor", float(camera_cfg.get("lensMm", 24.0)) / 12.0))
     else:
         ro, ta, fov = [0.0, 0.38, 3.42], [0.0, 0.12, 0.0], float(cam.get("fov", 1.9))
         preset = preset or "medium"
@@ -1715,7 +1715,9 @@ def render_episode_spec(spec_path, raw_dir, out_dir, shots_only=False, samples=1
                 ((148, 156, 170), (138, 146, 160)) if not env_cfg.get("path") and shot_backdrop == "subway_car" else ((182, 194, 210), (168, 182, 198)),
             )
             if env_cfg.get("path"):
-                import_glb_environment(env_cfg)
+                if not import_glb_environment(env_cfg):
+                    print("WARN: Using studio floor fallback because the GLB could not be imported.")
+                    build_studio_floor(-0.86, (182, 194, 210), (168, 182, 198))
             elif shot_backdrop == "subway_car":
                 build_subway_backdrop()
             active_stage_key = stage_key
