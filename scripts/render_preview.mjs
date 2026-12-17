@@ -5213,6 +5213,70 @@ function profileOverridesFromArgv(argv) {
 function plateName(prefix, s, k) {
   return `${prefix}_s${String(s).padStart(3, "0")}_p${String(k).padStart(4, "0")}.png`;
 }
+/**
+ * Validate the public multi-GLB scene-composition schema before launching Blender.
+ * The Blender resolver performs path resolution and placement; this catches malformed JSON early.
+ */
+export function validateBlenderEnvironmentComposition(specData = {}) {
+  const errors = [];
+  const checkVector = (value, field, label) => {
+    if (value === undefined) return;
+    if (!Array.isArray(value) || value.length !== 3 || value.some((v) => !Number.isFinite(Number(v)))) {
+      errors.push(label + "." + field + " must be an array of three finite numbers");
+    }
+  };
+  const checkScale = (value, label) => {
+    if (value === undefined) return;
+    const validScalar = Number.isFinite(Number(value)) && Number(value) > 0;
+    const validVector = Array.isArray(value) && value.length === 3 && value.every((v) => Number.isFinite(Number(v)) && Number(v) > 0);
+    if (!validScalar && !validVector) errors.push(label + ".scale must be a positive number or a three-number positive array");
+  };
+  const checkLayer = (layer, label) => {
+    if (layer === undefined || layer === null || typeof layer === "string") return;
+    if (typeof layer !== "object" || Array.isArray(layer)) {
+      errors.push(label + " must be a GLB path or an environment object");
+      return;
+    }
+    if (layer.assets !== undefined && !Array.isArray(layer.assets)) {
+      errors.push(label + ".assets must be an array");
+      return;
+    }
+    const entries = Array.isArray(layer.assets) ? layer.assets : (layer.glb || layer.path || layer.asset ? [layer] : []);
+    const ids = new Set();
+    entries.forEach((entry, index) => {
+      const itemLabel = label + ".assets[" + index + "]";
+      if (typeof entry === "string") return;
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+        errors.push(itemLabel + " must be a path or an asset object");
+        return;
+      }
+      if (![entry.glb, entry.path, entry.asset].some((v) => typeof v === "string" && v.trim())) {
+        errors.push(itemLabel + " requires a non-empty glb, path, or asset field");
+      }
+      if (entry.id !== undefined) {
+        const id = String(entry.id);
+        if (ids.has(id)) errors.push(label + " contains duplicate asset id: " + id);
+        ids.add(id);
+      }
+      checkVector(entry.position ?? entry.pos ?? entry.offset, "position", itemLabel);
+      checkVector(entry.rotation ?? entry.rotationEuler, "rotation", itemLabel);
+      checkScale(entry.scale, itemLabel);
+    });
+    checkVector(layer.offset, "offset", label);
+    checkVector(layer.position, "position", label);
+    checkVector(layer.rotation, "rotation", label);
+    checkScale(layer.scale, label);
+    if (layer.removeAssets !== undefined && !(Array.isArray(layer.removeAssets) || typeof layer.removeAssets === "string")) {
+      errors.push(label + ".removeAssets must be an array of asset ids or one asset id");
+    }
+  };
+  checkLayer(specData.environment, "environment");
+  (specData.shots || []).forEach((shot, index) => {
+    if (shot && shot.environment !== undefined) checkLayer(shot.environment, "shots[" + index + "].environment");
+  });
+  return errors;
+}
+
 /** Convert the existing edit timeline into the exact PNG frames that Blender must render. */
 export function buildBlenderPlatePlan(prefix, timeline, profile) {
   const frames = [];
@@ -5586,6 +5650,13 @@ Backends (--backend):
     if (!Array.isArray(specData.shots) || specData.shots.length === 0) {
       console.error(`ERROR: Spec file must contain a non-empty shots[] array`);
       process.exit(1);
+    }
+    if (activeBackend === "blender") {
+      const environmentErrors = validateBlenderEnvironmentComposition(specData);
+      if (environmentErrors.length) {
+        console.error("ERROR: Invalid Blender environment composition:\\n- " + environmentErrors.join("\\n- "));
+        process.exit(1);
+      }
     }
 
     const outDir = outDirArg ? path.resolve(outDirArg) : path.join(path.dirname(absSpec), "assets");
