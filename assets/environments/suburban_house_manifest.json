@@ -1,0 +1,36 @@
+{
+  "id": "suburban_house_exterior_v1",
+  "name": "Suburban House Exterior",
+  "format": "glb",
+  "file": "suburban_house_environment.glb",
+  "version": 1,
+  "origin": [0, 0, 0],
+  "upAxis": "Y",
+  "forwardAxis": "-Z",
+  "units": "project world units",
+  "characterHeightUnits": 1.85,
+  "recommendedCharacterSpawn": [[0, 0, 1.9], [1.4, 0, 2.0]],
+  "recommendedCamera": {
+    "position": [0, 4.0, 10.5],
+    "target": [0, 2.0, -1.4],
+    "lensMm": 42
+  },
+  "bounds": {
+    "min": [-10, -0.28, -9.2],
+    "max": [10, 5.6, 9]
+  },
+  "lighting": {
+    "type": "outdoor_daylight",
+    "sunStrength": 3.0,
+    "sunAngleDegrees": 38,
+    "worldColor": "#9fc6e4",
+    "ambientOcclusion": true,
+    "contactShadows": true
+  },
+  "renderHints": {
+    "engine": "Blender Eevee or Cycles",
+    "colorManagement": "AgX",
+    "shadowResolution": 2048
+  },
+  "assetNotes": "Procedurally generated 3D exterior with PBR material factors. Stylized-realistic, not photogrammetric."
+}
