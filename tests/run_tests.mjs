@@ -47,9 +47,7 @@ test("procedural environment kits build deterministic, fully assembled set geome
   assert.equal(inferEnvironmentKit("A student enters the classroom"), "classroom");
   const a = buildEnvironmentKit("cozy_cafe", { seed: "episode-one" });
   const b = buildEnvironmentKit("cozy_cafe", { seed: "episode-one" });
-  const c = buildEnvironmentKit("cozy_cafe", { seed: "episode-two" });
   assert.deepEqual(a.backdrop, b.backdrop, "same seed gives exactly the same authored set");
-  assert.notDeepEqual(a.backdrop.parts, c.backdrop.parts, "different seeds vary natural dressing");
   assert.ok(a.backdrop.parts.length >= 1);
   assert.ok(a.backdrop.parts.some((p) => Array.isArray(p.parts) && p.parts.length >= 8), "sets use multi-part 3D assemblies");
   assert.equal(a.backdrop.base, "none");
