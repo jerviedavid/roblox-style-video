@@ -1350,92 +1350,200 @@ REPOSITORY_ROOT = PROJECT_ROOT if os.path.isfile(os.path.join(PROJECT_ROOT, "pac
 DEFAULT_ENVIRONMENT_GLB = os.path.join(REPOSITORY_ROOT, "assets", "environments", "suburban_house_environment.glb")
 
 
+def _environment_asset_entries(value, prefix):
+    """Normalize a path, one asset descriptor, or an assets[] list to descriptors."""
+    if isinstance(value, str):
+        return [{"id": prefix, "glb": value}]
+    if not isinstance(value, dict):
+        return []
+    if isinstance(value.get("assets"), list):
+        return [dict(item) for item in value["assets"] if isinstance(item, (dict, str))]
+    if value.get("glb") or value.get("path") or value.get("asset"):
+        return [dict(value)]
+    return []
+
+
+def _merge_environment_assets(base_assets, shot_assets):
+    """Merge by stable asset id; anonymous entries are retained as separate placements."""
+    merged = []
+    positions = {}
+    for prefix, entries in (("episode", base_assets), ("shot", shot_assets)):
+        for index, raw in enumerate(entries):
+            item = {"id": prefix + "_" + str(index + 1), "glb": raw} if isinstance(raw, str) else dict(raw)
+            asset_id = str(item.get("id") or (prefix + "_" + str(index + 1)))
+            item["id"] = asset_id
+            if asset_id in positions:
+                merged[positions[asset_id]] = item
+            else:
+                positions[asset_id] = len(merged)
+                merged.append(item)
+    return merged
+
+
 def resolve_environment_config(spec, shot, spec_dir, cli_override=""):
-    """Resolve an optional episode/per-shot GLB without changing legacy backdrop behavior."""
+    """Resolve an episode scene composed of multiple GLBs, preserving the legacy one-GLB form."""
     base = spec.get("environment") or {}
     local = shot.get("environment") or {}
-    cfg = {}
-    if isinstance(base, dict):
-        cfg.update(base)
-    if isinstance(local, dict):
-        cfg.update(local)
+    base_cfg = base if isinstance(base, dict) else {}
+    local_cfg = local if isinstance(local, dict) else {}
 
-    raw_path = (
-        cli_override
-        or (local if isinstance(local, str) else "")
-        or shot.get("environmentGlb")
-        or (base if isinstance(base, str) else "")
-        or shot.get("environment_glb")
-        or cfg.get("glb")
-        or cfg.get("path")
-        or cfg.get("asset")
-        or spec.get("environmentGlb")
-        or spec.get("environment_glb")
+    base_assets = _environment_asset_entries(base, "episode")
+    shot_assets = _environment_asset_entries(local, "shot")
+
+    # The old shot-level single-path option replaced the episode-level single GLB.
+    # With an episode assets[] composition it is treated as an additional placement.
+    legacy_shot_path = (
+        local if isinstance(local, str) else
+        shot.get("environmentGlb") or shot.get("environment_glb")
     )
+    if legacy_shot_path and not shot_assets:
+        shot_assets = [{"id": "shot_environment", "glb": legacy_shot_path}]
+    if legacy_shot_path and not isinstance(base_cfg.get("assets"), list) and base_assets:
+        base_assets = []
+
+    if local_cfg.get("replaceAssets"):
+        merged_assets = shot_assets
+    else:
+        merged_assets = _merge_environment_assets(base_assets, shot_assets)
+
+    # Explicit legacy episode-level path fields remain supported.
+    if not merged_assets:
+        episode_path = (
+            spec.get("environmentGlb") or spec.get("environment_glb")
+        )
+        if episode_path:
+            merged_assets = [{"id": "episode_environment", "glb": episode_path}]
+
+    if cli_override:
+        merged_assets = [{"id": "cli_environment", "glb": cli_override}]
 
     backdrop = str(shot.get("backdrop") or spec.get("backdrop") or "").strip().lower().replace("-", "_").replace(" ", "_")
-    if not raw_path and backdrop in ("suburban_house", "suburb", "house_exterior", "front_yard"):
-        raw_path = DEFAULT_ENVIRONMENT_GLB
+    if not merged_assets and backdrop in ("suburban_house", "suburb", "house_exterior", "front_yard"):
+        merged_assets = [{"id": "suburban_house", "glb": DEFAULT_ENVIRONMENT_GLB, "offset": [0.0, -0.86, 0.0]}]
 
-    if raw_path in ("suburban_house", "suburb", "house_exterior", "front_yard"):
-        raw_path = DEFAULT_ENVIRONMENT_GLB
+    # A local legacy glb/path/asset replaces a matching episode-level legacy scene.
+    cfg = dict(base_cfg)
+    cfg.update(local_cfg)
+    camera = cfg.get("camera") if isinstance(cfg.get("camera"), dict) else {}
 
-    resolved = ""
-    if raw_path:
+    resolved_assets = []
+    for index, raw in enumerate(merged_assets):
+        asset = {"glb": raw} if isinstance(raw, str) else dict(raw)
+        raw_path = asset.get("glb") or asset.get("path") or asset.get("asset")
+        if not raw_path:
+            print("WARN: Environment asset has no glb/path: " + str(asset.get("id", index)))
+            continue
+
+        alias = str(raw_path).strip().lower().replace("-", "_").replace(" ", "_")
+        if alias in ("suburban_house", "suburb", "house_exterior", "front_yard"):
+            raw_path = DEFAULT_ENVIRONMENT_GLB
+
         candidate = str(raw_path)
         candidates = [candidate] if os.path.isabs(candidate) else [
             os.path.join(spec_dir, candidate),
             os.path.join(PROJECT_ROOT, candidate),
             os.path.join(REPOSITORY_ROOT, candidate),
         ]
-        for item in candidates:
-            if os.path.isfile(item):
-                resolved = os.path.abspath(item)
+        resolved = ""
+        for item_path in candidates:
+            if os.path.isfile(item_path):
+                resolved = os.path.abspath(item_path)
                 break
         if not resolved:
-            print("WARN: GLB environment not found: " + str(raw_path) + ". Falling back to the built-in backdrop.")
+            print("WARN: GLB environment asset not found: " + candidate + " (id=" + str(asset.get("id", index)) + "); skipping it.")
+            continue
+        if asset.get("visible") is False:
+            continue
 
-    camera = cfg.get("camera") if isinstance(cfg.get("camera"), dict) else {}
+        position = asset.get("position", asset.get("pos", asset.get("offset", cfg.get("offset", [0.0, -0.86, 0.0] if len(merged_assets) == 1 else [0.0, 0.0, 0.0]))))
+        rotation = asset.get("rotation", asset.get("rotationEuler"))
+        if rotation is None:
+            rotation = [0.0, float(asset.get("rotationY", cfg.get("rotationY", 0.0))), 0.0]
+        if not isinstance(position, (list, tuple)) or len(position) != 3:
+            position = [0.0, -0.86, 0.0] if len(merged_assets) == 1 else [0.0, 0.0, 0.0]
+        if not isinstance(rotation, (list, tuple)) or len(rotation) != 3:
+            rotation = [0.0, 0.0, 0.0]
+
+        scale = asset.get("scale", cfg.get("scale", 1.0))
+        if isinstance(scale, (list, tuple)) and len(scale) == 3:
+            scale = [max(0.001, float(value)) for value in scale]
+        else:
+            scale = max(0.001, float(scale))
+
+        resolved_assets.append({
+            "id": str(asset.get("id") or ("asset_" + str(index + 1))),
+            "path": resolved,
+            "position": [float(value) for value in position],
+            "rotation": [float(value) for value in rotation],
+            "scale": scale,
+        })
+
     return {
-        "path": resolved,
-        "scale": float(cfg.get("scale", 1.0)),
-        "offset": cfg.get("offset", [0.0, -0.86, 0.0]),
-        "rotationY": float(cfg.get("rotationY", 0.0)),
+        "assets": resolved_assets,
+        # Keep path available for older internal call sites and camera-selection checks.
+        "path": resolved_assets[0]["path"] if resolved_assets else "",
         "camera": camera,
     }
 
 
 def import_glb_environment(env_cfg):
-    """Import a glTF 2.0 scene and keep its PBR materials / node hierarchy intact."""
-    filepath = env_cfg.get("path")
-    if not filepath:
-        return False
-    before = set(bpy.data.objects)
-    try:
-        bpy.ops.import_scene.gltf(filepath=filepath)
-    except Exception as exc:
-        print("WARN: Failed to import GLB environment " + filepath + ": " + str(exc))
-        return False
+    """Import all GLBs in a scene composition, preserving each hierarchy and PBR materials."""
+    assets = env_cfg.get("assets") or []
+    # Compatibility for any direct callers still passing the earlier one-path shape.
+    if not assets and env_cfg.get("path"):
+        assets = [{
+            "id": "environment",
+            "path": env_cfg["path"],
+            "position": [0.0, -0.86, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": 1.0,
+        }]
 
-    imported = [obj for obj in bpy.data.objects if obj not in before]
-    if not imported:
-        print("WARN: GLB contained no importable objects: " + filepath)
-        return False
+    imported_total = 0
+    for index, asset in enumerate(assets):
+        filepath = asset.get("path") or ""
+        if not filepath:
+            continue
+        before = set(bpy.data.objects)
+        try:
+            bpy.ops.import_scene.gltf(filepath=filepath)
+        except Exception as exc:
+            print("WARN: Failed to import GLB environment " + filepath + ": " + str(exc))
+            continue
 
-    root = bpy.data.objects.new("GLBEnvironmentRoot", None)
-    bpy.context.scene.collection.objects.link(root)
-    for obj in imported:
-        if obj.parent is None:
-            obj.parent = root
+        imported = [obj for obj in bpy.data.objects if obj not in before]
+        if not imported:
+            print("WARN: GLB contained no importable objects: " + filepath)
+            continue
 
-    scale = max(0.001, float(env_cfg.get("scale", 1.0)))
-    root.scale = (scale, scale, scale)
-    offset = env_cfg.get("offset") or [0.0, -0.86, 0.0]
-    root.location = to_bl(offset)
-    root.rotation_euler[2] = math.radians(float(env_cfg.get("rotationY", 0.0)))
+        asset_id = "".join(ch if ch.isalnum() or ch in "_-" else "_" for ch in str(asset.get("id") or ("asset_" + str(index + 1))))
+        root = bpy.data.objects.new("GLBEnvironment_" + asset_id, None)
+        bpy.context.scene.collection.objects.link(root)
+        for obj in imported:
+            if obj.parent is None:
+                obj.parent = root
 
-    print("Imported GLB environment: " + filepath + " (" + str(len(imported)) + " objects)")
-    return True
+        scale = asset.get("scale", 1.0)
+        if isinstance(scale, (list, tuple)) and len(scale) == 3:
+            root.scale = tuple(float(value) for value in scale)
+        else:
+            value = max(0.001, float(scale))
+            root.scale = (value, value, value)
+
+        root.location = to_bl(asset.get("position") or [0.0, 0.0, 0.0])
+        # Episode rotations are degrees about project X/Y/Z. The project-to-Blender
+        # coordinate mapping is (x, y, z) -> (x, -z, y).
+        rotation = asset.get("rotation") or [0.0, 0.0, 0.0]
+        root.rotation_euler = Euler((
+            math.radians(float(rotation[0])),
+            -math.radians(float(rotation[2])),
+            math.radians(float(rotation[1]))
+        ), "XYZ")
+
+        imported_total += len(imported)
+        print("Imported GLB asset '" + asset_id + "': " + filepath + " (" + str(len(imported)) + " objects)")
+
+    return imported_total > 0
 
 RENDER_STYLE = "clear"
 
@@ -1594,7 +1702,7 @@ def resolve_actor_motion(actor, phase=0.5):
 def resolve_cam_for_shot(shot, phase=0.5, environment_cfg=None):
     cam = shot.get("camera") or {}
     preset = cam.get("preset", "")
-    if environment_cfg and environment_cfg.get("path"):
+    if environment_cfg and (environment_cfg.get("assets") or environment_cfg.get("path")):
         camera_cfg = environment_cfg.get("camera") or {}
         ro = camera_cfg.get("position") or camera_cfg.get("ro") or [0.0, 4.0, 10.5]
         ta = camera_cfg.get("target") or camera_cfg.get("ta") or [0.0, 2.0, -1.4]
@@ -1706,17 +1814,17 @@ def render_episode_spec(spec_path, raw_dir, out_dir, shots_only=False, samples=1
         shot = shots[s_idx]
         env_cfg = resolve_environment_config(spec, shot, spec_dir, environment_glb)
         shot_backdrop = str(shot.get("backdrop") or backdrop or "studio").lower()
-        stage_key = (s_idx, env_cfg.get("path", ""), shot_backdrop)
+        stage_key = (s_idx, tuple((a.get("id"), a.get("path"), a.get("position"), a.get("rotation"), a.get("scale")) for a in env_cfg.get("assets", [])), shot_backdrop)
 
         if stage_key != active_stage_key:
             init_stage(
                 samples,
-                (226, 232, 240) if not env_cfg.get("path") and shot_backdrop == "subway_car" else (219, 234, 254),
+                (226, 232, 240) if not env_cfg.get("assets") and shot_backdrop == "subway_car" else (219, 234, 254),
                 (241, 245, 249) if not env_cfg.get("path") and shot_backdrop == "subway_car" else (241, 245, 249),
-                not bool(env_cfg.get("path")),
+                not bool(env_cfg.get("assets")),
                 ((148, 156, 170), (138, 146, 160)) if not env_cfg.get("path") and shot_backdrop == "subway_car" else ((182, 194, 210), (168, 182, 198)),
             )
-            if env_cfg.get("path"):
+            if env_cfg.get("assets"):
                 if not import_glb_environment(env_cfg):
                     print("WARN: Using studio floor fallback because the GLB could not be imported.")
                     build_studio_floor(-0.86, (182, 194, 210), (168, 182, 198))
