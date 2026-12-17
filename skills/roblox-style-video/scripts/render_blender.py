@@ -1346,7 +1346,8 @@ def build_subway_backdrop():
 
 # ---------------- Imported GLB Environments ----------------
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_ENVIRONMENT_GLB = os.path.join(PROJECT_ROOT, "assets", "environments", "suburban_house_environment.glb")
+REPOSITORY_ROOT = PROJECT_ROOT if os.path.isfile(os.path.join(PROJECT_ROOT, "package.json")) else os.path.abspath(os.path.join(PROJECT_ROOT, "..", ".."))
+DEFAULT_ENVIRONMENT_GLB = os.path.join(REPOSITORY_ROOT, "assets", "environments", "suburban_house_environment.glb")
 
 
 def resolve_environment_config(spec, shot, spec_dir, cli_override=""):
@@ -1385,6 +1386,7 @@ def resolve_environment_config(spec, shot, spec_dir, cli_override=""):
         candidates = [candidate] if os.path.isabs(candidate) else [
             os.path.join(spec_dir, candidate),
             os.path.join(PROJECT_ROOT, candidate),
+            os.path.join(REPOSITORY_ROOT, candidate),
         ]
         for item in candidates:
             if os.path.isfile(item):
