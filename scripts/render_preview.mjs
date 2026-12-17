@@ -5524,13 +5524,13 @@ Episode options:
                      the camera still moves on every frame
   --resolution <r>   720p | 1080p | 1440p | 4k delivery override (portrait 2160x3840)
   --style <s>        cinematic | clear | fuzzy   (default: spec.style or cinematic)
-  --environment-glb  override the episode/per-shot GLB environment path for Blender
                      cinematic  depth of field on closer shots, bloom on highlights, film curve
                                 with split toning (tune any part in spec.look; grain is opt-in)
                      clear      sharp, promotional finish
                      fuzzy      slight in-game softness, not a defocus
                      Same shots, props and camera in every style; the finish is applied in the
                      edit, so kept plates are reused.
+  --environment-glb <path>  override the episode/per-shot GLB environment for Blender
   --motion <m>       smooth | bounce   (default: spec.motion or smooth)
                      smooth  eased motion
                      bounce  pose to pose: a fast travel that lands on a spring, then a hold
