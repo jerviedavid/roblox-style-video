@@ -264,8 +264,82 @@ Prompt compile defaults to `--prompt-profile compact` (algorithmic dedupe/front-
 ### Step 4: Render the Multi-Sheet & 9:16 Video Package Locally (`render_preview.mjs --spec`)
 
 Choose the rendering backend that fits your environment and fidelity target:
+
+### Import a complete GLB environment
+
+Put `suburban_house_environment.glb` in `assets/environments/`, then select it in the episode spec. For one GLB, the legacy form is still supported:
+
+```json
+{
+  "environment": {
+    "glb": "assets/environments/suburban_house_environment.glb",
+    "scale": 1.0,
+    "offset": [0, -0.86, 0],
+    "camera": {
+      "position": [0, 4.0, 10.5],
+      "target": [0, 2.0, -1.4],
+      "fovFactor": 2.0
+    }
+  }
+}
+```
+
+### Compose a scene from multiple GLBs
+
+Use `environment.assets[]` to place multiple GLB files in one scene. Reuse a GLB path with different IDs to create multiple instances of the same prop:
+
+```json
+{
+  "environment": {
+    "assets": [
+      {
+        "id": "house",
+        "glb": "assets/environments/suburban_house_environment.glb",
+        "position": [0, -0.86, 0],
+        "rotation": [0, 0, 0],
+        "scale": 1.0
+      },
+      {
+        "id": "car",
+        "glb": "assets/vehicles/sports_car.glb",
+        "position": [3, -0.86, 1.2],
+        "rotation": [0, -25, 0],
+        "scale": 1.0
+      },
+      {
+        "id": "tree-left",
+        "glb": "assets/props/oak_tree.glb",
+        "position": [-7, -0.86, -2],
+        "rotation": [0, 15, 0],
+        "scale": [1.2, 1.2, 1.2]
+      },
+      {
+        "id": "tree-right",
+        "glb": "assets/props/oak_tree.glb",
+        "position": [7, -0.86, -2],
+        "rotation": [0, -10, 0],
+        "scale": 1.1
+      }
+    ],
+    "camera": {
+      "position": [0, 4.0, 10.5],
+      "target": [0, 2.0, -1.4],
+      "fovFactor": 2.0
+    }
+  }
+}
+```
+
+Each asset has its own stable `id`, GLB path, `position`, `rotation`, and `scale`. Positions use project coordinates (+X right, +Y up, +Z toward camera). Rotations are degrees about project X/Y/Z; Y is the upright yaw axis. Scale accepts one positive number or three positive axis values. Relative paths resolve from the episode file first, then the project root. Each GLB is imported as a separate hierarchy with its material setup retained.
+
+Episode and shot-level `assets[]` lists merge by ID: a matching shot ID updates that episode asset, while a new ID adds another placement. Use `"replaceAssets": true` on a shot's `environment` to replace the episode's complete asset list, or `"removeAssets": ["tree-right"]` to remove selected IDs for that shot. The older shot-level single-GLB overrides continue to work. The CLI option `--environment-glb <path>` overrides the whole scene with one GLB. The default `backdrop: "suburban_house"` resolves to `assets/environments/suburban_house_environment.glb` when no explicit environment assets are supplied.
+
+See `examples/environment-composition/scene.json` and `assets/environments/README.md` for the complete schema. Replace example car/tree paths with GLB files that exist in your own asset folders.
+
+The generated suburban house is a stylized-realistic exterior set with PBR material factors. It is not a photogrammetric or fully image-textured photorealistic environment, and it does not include an interior walkthrough.
+
 - **`--backend sdf` (Default, Zero Dependencies)**: fast pure Node.js 3D renderer with authentic SpecialMesh barrel head (flush on shoulders), crisp 2% micro-bevel `SmoothPlastic` blocks, cylindrical-UV official Roblox faces (`Normal Smile`, `Chill`, `Man Face`, `Check It`, `Winning Smile`), flush 2D Classic Shirt/Pants/Sneakers textures, faceted low-poly hair, and R6/R15 hinges.
-- **`--backend blender` (True 3D Polygon Mesh via Blender 4.2+/5.x)**: invokes `scripts/render_blender.py` for real beveled polygon meshes, 512×512 PBR UV Classic clothing & face decals, faceted low-poly UGC/Bacon hair, and crisp Roblox Studio EEVEE shadows. Use `--backend auto` to pick Blender automatically when installed. Blender reads the legacy shot fields (cast, poses, faces, built-in props; free-form sets and props are not drawn), so for director episodes it renders per-shot keyframe stills only (`--backend blender --shots-only`); the animated edit (every frame, `--quality`, `--style`) always comes from the `sdf` renderer, and a full `--backend blender` episode render falls back to it with a warning.
+- **`--backend blender` (True 3D Polygon Mesh via Blender 4.2+/5.x)**: invokes `scripts/render_blender.py` for real beveled avatar meshes, 512×512 PBR UV Classic clothing & face decals, imported glTF/GLB environments with PBR materials, and EEVEE shadows. For episode renders it produces the keyframes and every animation plate on the existing edit timeline; the Node editor still handles transitions, captions, score, SFX, film finish and final MP4 export. `--backend blender --shots-only` remains a still-only mode. Blender supports the legacy actor/camera fields and GLB environments; free-form SDF-only props and sets are not automatically converted to Blender meshes.
 - **Native Roblox Studio Export (`scripts/export_roblox_studio.mjs`)**: compiles any `episode.json` into a runnable `.luau` script that builds native `Part` + `SpecialMesh(Head)` + `BillboardGui` + `Scriptable Camera` scenes directly inside Roblox Studio.
 
 Render the complete deliverable suite (**1. Geometry Sheet** `turnaround_sheet.en.png`, **2. Cast Acting Sheet** `cast_acting_sheet.en.png`, **3. 256×256 Avatar Crops** `avatars/<id>_avatar.png`, **4. Shot Keyframe Sheet** `storyboard_sheet.en.png` + `shot_01..N.png`, plus the edited `.mp4` with delivery size and fps from the quality profile, transitions, captions as `<slug>.subtitles.ass`, score/SFX, `edit_decision_list.json`, and a preview `.gif`), then run `--assets-dir` thumbnail verification:

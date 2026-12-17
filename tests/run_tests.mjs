@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { buildAvatarSpec, buildCastSpec, formatAvatarSpecMarkdown, normalizeLang } from "../scripts/avatar_spec.mjs";
 import { compileStoryboard, formatStoryboardMarkdown } from "../scripts/shot_compiler.mjs";
 import { inspectPrompt, inspectPackageFile, formatDriftCheckMarkdown } from "../scripts/drift_check.mjs";
-import { computeEpisodeTimingPlan, buildEpisodeWavBuffer, detectBlenderExecutable } from "../scripts/render_preview.mjs";
+import { computeEpisodeTimingPlan, buildEpisodeWavBuffer, detectBlenderExecutable, buildBlenderPlatePlan, validateBlenderEnvironmentComposition } from "../scripts/render_preview.mjs";
 import { compileStudioLuau } from "../scripts/export_roblox_studio.mjs";
 import { auditLocalDiscovery } from "../scripts/discovery_audit.mjs";
 import { normalizeRelativePath } from "../scripts/sync_skill_bundle.mjs";
@@ -1081,3 +1081,49 @@ test("R15 cast members keep their jointed rig in director episodes", { timeout: 
   for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 30) diff++;
   assert.ok(diff > 8, `R15 split torso and limbs should change the silhouette (${diff} px differ)`);
 });
+
+test("Blender plate plan preserves the edit timeline and clamps shot phases", () => {
+  const plan = buildBlenderPlatePlan("demo", {
+    shots: [{ index: 2, dur: 2, plateTimes: [-0.2, 0, 1, 2.2] }]
+  }, { renderW: 360, renderH: 640, renderFps: 12 });
+  assert.equal(plan.width, 360);
+  assert.equal(plan.height, 640);
+  assert.equal(plan.frames.length, 4);
+  assert.deepEqual(plan.frames.map((f) => f.phase), [0, 0, 0.5, 1]);
+  assert.equal(plan.frames[0].filename, "demo_s002_p0000.png");
+  assert.equal(plan.frames[3].filename, "demo_s002_p0003.png");
+});
+
+
+test("Blender validates multi-GLB environment compositions and independent transforms", () => {
+  const errors = validateBlenderEnvironmentComposition({
+    environment: {
+      assets: [
+        { id: "house", glb: "assets/environments/house.glb", position: [0, -0.86, 0], rotation: [0, 0, 0], scale: 1 },
+        { id: "tree-left", glb: "assets/props/tree.glb", position: [-5, 0, -2], rotation: [0, 20, 0], scale: [1.2, 1.2, 1.2] }
+      ],
+      camera: { position: [0, 4, 10], target: [0, 2, -1] }
+    },
+    shots: [
+      { environment: { assets: [{ id: "car", glb: "assets/vehicles/car.glb", position: [3, 0, 1], rotation: [0, -25, 0], scale: 1 }] } },
+      { environment: { assets: [{ id: "tree-left", glb: "assets/props/oak-tree.glb", position: [-7, 0, -3] }], removeAssets: ["car"] } }
+    ]
+  });
+  assert.deepEqual(errors, []);
+});
+
+test("Blender rejects malformed multi-GLB placements before launching the renderer", () => {
+  const errors = validateBlenderEnvironmentComposition({
+    environment: {
+      assets: [
+        { id: "house", glb: "house.glb", position: [0, 1], scale: 0 },
+        { id: "house", glb: "house-copy.glb", rotation: [0, "left", 0] }
+      ]
+    }
+  });
+  assert.ok(errors.some((error) => error.includes("position must be an array of three finite numbers")));
+  assert.ok(errors.some((error) => error.includes("scale must be a positive number")));
+  assert.ok(errors.some((error) => error.includes("duplicate asset id")));
+  assert.ok(errors.some((error) => error.includes("rotation must be an array of three finite numbers")));
+});
+
