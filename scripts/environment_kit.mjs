@@ -115,15 +115,16 @@ function cafeSet(r) {
 }
 function houseSet() {
   const parts = [
-    ...facade({wall:"#e9d8bd",roof:"#874b3f",trim:"#fff1d9",door:"#59735d",window:"#8fc9d5"}),
-    box([1.2,0.1,0.5],[0,0.08,0.45],"#7a583e","wood"),
+    // Put the façade behind the actors; front garden dressing stays closer to camera.
+    asset("house_facade",facade({wall:"#e9d8bd",roof:"#874b3f",trim:"#fff1d9",door:"#59735d",window:"#8fc9d5"}),[0,0,-3.35]),
+    box([1.2,0.1,0.5],[0,0.08,-2.88],"#7a583e","wood"),
     ...[-2.2,2.2].map(x=>asset("window_shutter",[
       box([0.16,1.05,0.08],[0,0,0],"#557d79","wood")
-    ],[x,1.98,0.18])),
+    ],[x,1.98,-3.12])),
     ...[-2.7,2.7].map(x=>asset("flower_box",[
       box([0.72,0.18,0.22],[0,0,0],"#80583c","wood"),
       ...[-0.22,0,0.22].map((dx)=>sphere(0.12,[dx,0.17,0.02],choose(rng(hash(x+dx)),["#d96c76","#e6b95c","#8fbf83"]),"matte"))
-    ],[x,1.28,0.27])),
+    ],[x,1.28,-3.02])),
     ...[-3.4,3.4].map(x=>asset("tree",treeParts(),[x,0,-0.3]))
   ];
   return {description:"A fully dressed suburban home exterior with gabled roof, fascia, framed windows, shutters, front door, flower boxes and garden trees.",sky:["#70b5e4","#f8d6ae"],floor:{style:"grass_lawn",colors:["#77a86a","#65965f"]},base:"none",parts};
@@ -174,7 +175,7 @@ function streetSet(r) {
   const parts=[
     // The asphalt and sidewalk are shaded analytically by the renderer's floor material.
     // Keep geometry clear of that plane so it does not cover the road texture.
-    box([10,0.2,0.72],[0,0.1,0.55],"#c8c2ae","stone"),
+    box([7.0,0.2,0.72],[0,0.1,0.55],"#c8c2ae","stone"),
     ...[-3.7,3.7].map(x=>asset("street_lamp",streetLamp(),[x,0,-1.7])),
     ...[-3.4,3.4].map((x,i)=>asset("street_tree_"+i,treeParts(),[x,0,-3.0])),
     asset("street_storefront",[
