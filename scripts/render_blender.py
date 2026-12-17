@@ -1343,6 +1343,98 @@ def build_subway_backdrop():
         box(f"StrapH_{hx}", (0.16, 0.036, 0.11), (hx, 1.09, 0.04), mats["strap"], 0.012, False)
 
 
+
+# ---------------- Imported GLB Environments ----------------
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_ENVIRONMENT_GLB = os.path.join(PROJECT_ROOT, "assets", "environments", "suburban_house_environment.glb")
+
+
+def resolve_environment_config(spec, shot, spec_dir, cli_override=""):
+    """Resolve an optional episode/per-shot GLB without changing legacy backdrop behavior."""
+    base = spec.get("environment") or {}
+    local = shot.get("environment") or {}
+    cfg = {}
+    if isinstance(base, dict):
+        cfg.update(base)
+    if isinstance(local, dict):
+        cfg.update(local)
+
+    raw_path = (
+        cli_override
+        or (local if isinstance(local, str) else "")
+        or shot.get("environmentGlb")
+        or (base if isinstance(base, str) else "")
+        or shot.get("environment_glb")
+        or cfg.get("glb")
+        or cfg.get("path")
+        or cfg.get("asset")
+        or spec.get("environmentGlb")
+        or spec.get("environment_glb")
+    )
+
+    backdrop = str(shot.get("backdrop") or spec.get("backdrop") or "").strip().lower().replace("-", "_").replace(" ", "_")
+    if not raw_path and backdrop in ("suburban_house", "suburb", "house_exterior", "front_yard"):
+        raw_path = DEFAULT_ENVIRONMENT_GLB
+
+    if raw_path in ("suburban_house", "suburb", "house_exterior", "front_yard"):
+        raw_path = DEFAULT_ENVIRONMENT_GLB
+
+    resolved = ""
+    if raw_path:
+        candidate = str(raw_path)
+        candidates = [candidate] if os.path.isabs(candidate) else [
+            os.path.join(spec_dir, candidate),
+            os.path.join(PROJECT_ROOT, candidate),
+        ]
+        for item in candidates:
+            if os.path.isfile(item):
+                resolved = os.path.abspath(item)
+                break
+        if not resolved:
+            print("WARN: GLB environment not found: " + str(raw_path) + ". Falling back to the built-in backdrop.")
+
+    camera = cfg.get("camera") if isinstance(cfg.get("camera"), dict) else {}
+    return {
+        "path": resolved,
+        "scale": float(cfg.get("scale", 1.0)),
+        "offset": cfg.get("offset", [0.0, -0.86, 0.0]),
+        "rotationY": float(cfg.get("rotationY", 0.0)),
+        "camera": camera,
+    }
+
+
+def import_glb_environment(env_cfg):
+    """Import a glTF 2.0 scene and keep its PBR materials / node hierarchy intact."""
+    filepath = env_cfg.get("path")
+    if not filepath:
+        return False
+    before = set(bpy.data.objects)
+    try:
+        bpy.ops.import_scene.gltf(filepath=filepath)
+    except Exception as exc:
+        print("WARN: Failed to import GLB environment " + filepath + ": " + str(exc))
+        return False
+
+    imported = [obj for obj in bpy.data.objects if obj not in before]
+    if not imported:
+        print("WARN: GLB contained no importable objects: " + filepath)
+        return False
+
+    root = bpy.data.objects.new("GLBEnvironmentRoot", None)
+    bpy.context.scene.collection.objects.link(root)
+    for obj in imported:
+        if obj.parent is None:
+            obj.parent = root
+
+    scale = max(0.001, float(env_cfg.get("scale", 1.0)))
+    root.scale = (scale, scale, scale)
+    offset = env_cfg.get("offset") or [0.0, -0.86, 0.0]
+    root.location = to_bl(offset)
+    root.rotation_euler[2] = math.radians(float(env_cfg.get("rotationY", 0.0)))
+
+    print("Imported GLB environment: " + filepath + " (" + str(len(imported)) + " objects)")
+    return True
+
 RENDER_STYLE = "clear"
 
 
@@ -1497,10 +1589,18 @@ def resolve_actor_motion(actor, phase=0.5):
     )
 
 
-def resolve_cam_for_shot(shot, phase=0.5):
+def resolve_cam_for_shot(shot, phase=0.5, environment_cfg=None):
     cam = shot.get("camera") or {}
-    preset = cam.get("preset", "medium")
-    ro, ta, fov = [0.0, 0.38, 3.42], [0.0, 0.12, 0.0], float(cam.get("fov", 1.9))
+    preset = cam.get("preset", "")
+    if environment_cfg and environment_cfg.get("path"):
+        camera_cfg = environment_cfg.get("camera") or {}
+        ro = camera_cfg.get("position") or camera_cfg.get("ro") or [0.0, 4.0, 10.5]
+        ta = camera_cfg.get("target") or camera_cfg.get("ta") or [0.0, 2.0, -1.4]
+        fov = float(camera_cfg.get("fovFactor", 2.0))
+    else:
+        ro, ta, fov = [0.0, 0.38, 3.42], [0.0, 0.12, 0.0], float(cam.get("fov", 1.9))
+        preset = preset or "medium"
+
     if preset == "close_up":
         ro, ta = [0.0, 0.46, 2.45], [0.0, 0.28, 0.08]
     elif preset == "push_in":
@@ -1515,10 +1615,12 @@ def resolve_cam_for_shot(shot, phase=0.5):
         ro = cam["ro"]
     if "ta" in cam:
         ta = cam["ta"]
+    if "fov" in cam:
+        fov = float(cam["fov"])
     return ro, ta, fov
 
 
-def render_episode_spec(spec_path, raw_dir, out_dir, shots_only=False, samples=16, style="clear"):
+def render_episode_spec(spec_path, raw_dir, out_dir, shots_only=False, samples=16, style="clear", plate_plan_path="", environment_glb=""):
     global RENDER_STYLE
     RENDER_STYLE = normalize_style(style)
     with open(spec_path, "r", encoding="utf-8-sig") as f:
@@ -1582,13 +1684,44 @@ def render_episode_spec(spec_path, raw_dir, out_dir, shots_only=False, samples=1
         if st.get("id") and st.get("pos"):
             stage_targets[st["id"]] = st["pos"]
 
+    spec_dir = os.path.dirname(os.path.abspath(spec_path))
+    active_stage_key = None
+    active_dynamic_objects = []
+    render_frame_count = 0
+
+    def clear_dynamic_objects():
+        nonlocal active_dynamic_objects
+        for obj in reversed(active_dynamic_objects):
+            try:
+                if obj.name in bpy.data.objects:
+                    bpy.data.objects.remove(obj, do_unlink=True)
+            except Exception:
+                pass
+        active_dynamic_objects = []
+
     def render_shot_frame(s_idx, phase, w, h, out_file):
+        nonlocal active_stage_key, active_dynamic_objects, render_frame_count
         shot = shots[s_idx]
-        if backdrop == "subway_car":
-            init_stage(samples, (226, 232, 240), (241, 245, 249), True, ((148, 156, 170), (138, 146, 160)))
-            build_subway_backdrop()
+        env_cfg = resolve_environment_config(spec, shot, spec_dir, environment_glb)
+        shot_backdrop = str(shot.get("backdrop") or backdrop or "studio").lower()
+        stage_key = (s_idx, env_cfg.get("path", ""), shot_backdrop)
+
+        if stage_key != active_stage_key:
+            init_stage(
+                samples,
+                (226, 232, 240) if not env_cfg.get("path") and shot_backdrop == "subway_car" else (219, 234, 254),
+                (241, 245, 249) if not env_cfg.get("path") and shot_backdrop == "subway_car" else (241, 245, 249),
+                not bool(env_cfg.get("path")),
+                ((148, 156, 170), (138, 146, 160)) if not env_cfg.get("path") and shot_backdrop == "subway_car" else ((182, 194, 210), (168, 182, 198)),
+            )
+            if env_cfg.get("path"):
+                import_glb_environment(env_cfg)
+            elif shot_backdrop == "subway_car":
+                build_subway_backdrop()
+            active_stage_key = stage_key
+            active_dynamic_objects = []
         else:
-            init_stage(samples)
+            clear_dynamic_objects()
 
         actors = shot.get("actors") or [{"castId": primary["id"], "pos": [0, 0, 0.05], "yaw": 0.12}]
         mots = [resolve_actor_motion(ac, phase) for ac in actors]
@@ -1633,26 +1766,53 @@ def render_episode_spec(spec_path, raw_dir, out_dir, shots_only=False, samples=1
                 gazeX=gx,
                 gazeY=gy,
             )
-            build_avatar(f"actor_{idx_a}", mot)
+            before = set(bpy.data.objects)
+            build_avatar("actor_" + str(idx_a), mot)
+            active_dynamic_objects.extend([obj for obj in bpy.data.objects if obj not in before])
 
-        ro, ta, fov = resolve_cam_for_shot(shot, phase)
+        ro, ta, fov = resolve_cam_for_shot(shot, phase, env_cfg)
+        before_camera = set(bpy.data.objects)
         setup_camera(ro, ta, fov, w, h)
+        active_dynamic_objects.extend([obj for obj in bpy.data.objects if obj not in before_camera])
         render_still(out_file)
+
+        render_frame_count += 1
+        if render_frame_count % 24 == 0:
+            try:
+                bpy.data.orphans_purge(do_recursive=True)
+            except Exception:
+                pass
 
     for s_idx in range(len(shots)):
         render_shot_frame(s_idx, 0.55, 360, 640, os.path.join(raw_dir, f"{slug}_shot_{s_idx}.png"))
 
     if not shots_only:
-        total_sec = float(spec.get("durationSeconds", len(shots) * 3.75))
-        fps = 2.4 if total_sec > 20 else 3.2
-        f_idx = 0
-        for s_idx, sh in enumerate(shots):
-            dur = float(sh.get("durationSec", total_sec / max(1, len(shots))))
-            n_frames = max(4, round(dur * fps))
-            for k in range(n_frames):
-                ph = (k + 0.5) / n_frames
-                render_shot_frame(s_idx, ph, 270, 480, os.path.join(raw_dir, f"{slug}_anim_{f_idx:04d}.png"))
-                f_idx += 1
+        if plate_plan_path:
+            with open(plate_plan_path, "r", encoding="utf-8") as f:
+                plate_plan = json.load(f)
+            width = int(plate_plan.get("width", 270))
+            height = int(plate_plan.get("height", 480))
+            frames = plate_plan.get("frames") or []
+            for frame_idx, frame in enumerate(frames):
+                shot_idx = int(frame.get("shotIndex", 0))
+                if shot_idx < 0 or shot_idx >= len(shots):
+                    continue
+                phase = clamp(float(frame.get("phase", 0.5)), 0.0, 1.0)
+                filename = os.path.basename(str(frame.get("filename") or (slug + "_frame_" + str(frame_idx) + ".png")))
+                render_shot_frame(shot_idx, phase, width, height, os.path.join(raw_dir, filename))
+                if (frame_idx + 1) % 24 == 0:
+                    print("Blender GLB plates: " + str(frame_idx + 1) + "/" + str(len(frames)))
+        else:
+            total_sec = float(spec.get("durationSeconds", len(shots) * 3.75))
+            fps = 2.4 if total_sec > 20 else 3.2
+            f_idx = 0
+            for s_idx, sh in enumerate(shots):
+                dur = float(sh.get("durationSec", total_sec / max(1, len(shots))))
+                n_frames = max(4, round(dur * fps))
+                for k in range(n_frames):
+                    ph = (k + 0.5) / n_frames
+                    render_shot_frame(s_idx, ph, 270, 480, os.path.join(raw_dir, f"{slug}_anim_{f_idx:04d}.png"))
+                    f_idx += 1
 
 
 def main():
@@ -1663,6 +1823,8 @@ def main():
     ap.add_argument("--raw-dir", required=True)
     ap.add_argument("--out-dir", default="")
     ap.add_argument("--shots-only", action="store_true")
+    ap.add_argument("--plate-plan", default="")
+    ap.add_argument("--environment-glb", default="")
     ap.add_argument("--samples", type=int, default=16)
     ap.add_argument("--res-scale", type=float, default=1.0)
     ap.add_argument("--style", default="clear")
@@ -1670,7 +1832,7 @@ def main():
     args.style = normalize_style(args.style)
 
     if args.spec or args.mode == "spec":
-        render_episode_spec(args.spec, args.raw_dir, args.out_dir, shots_only=args.shots_only, samples=args.samples, style=args.style)
+        render_episode_spec(args.spec, args.raw_dir, args.out_dir, shots_only=args.shots_only, samples=args.samples, style=args.style, plate_plan_path=args.plate_plan, environment_glb=args.environment_glb)
     else:
         render_showcase(args.raw_dir, res_scale=args.res_scale, samples=args.samples, style=args.style)
     print("BLENDER_RENDER_DONE")
