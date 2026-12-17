@@ -4830,7 +4830,7 @@ export function buildDeclarativeEpisodeBuilder(specData = {}) {
     // Explicit spec.backdrops always wins, so existing authored sets remain unchanged.
     const environmentHint = [shot.environment, shot.location, shot.setting, shot.description, shot.action, backdrop]
       .filter((v) => typeof v === "string" && v.trim()).join(" ");
-    const directEnvironment = String(shot.environment || shot.location || backdrop).toLowerCase().replace(/[\\s-]+/g, "_");
+    const directEnvironment = String(shot.environment || shot.location || backdrop).toLowerCase().replace(/[\s-]+/g, "_");
     const environmentId = ENVIRONMENT_KITS.includes(directEnvironment) ? directEnvironment : inferEnvironmentKit(environmentHint);
     const generatedSet = !customSet && environmentId
       ? buildEnvironmentKit(environmentId, {
