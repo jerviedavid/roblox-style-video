@@ -1394,7 +1394,10 @@ def resolve_environment_config(spec, shot, spec_dir, cli_override=""):
     # With an episode assets[] composition it is treated as an additional placement.
     legacy_shot_path = (
         local if isinstance(local, str) else
-        shot.get("environmentGlb") or shot.get("environment_glb")
+        (shot.get("environmentGlb") or shot.get("environment_glb")
+         or (local_cfg.get("glb") if not isinstance(local_cfg.get("assets"), list) else None)
+         or (local_cfg.get("path") if not isinstance(local_cfg.get("assets"), list) else None)
+         or (local_cfg.get("asset") if not isinstance(local_cfg.get("assets"), list) else None))
     )
     if legacy_shot_path and not shot_assets:
         shot_assets = [{"id": "shot_environment", "glb": legacy_shot_path}]
@@ -1405,6 +1408,14 @@ def resolve_environment_config(spec, shot, spec_dir, cli_override=""):
         merged_assets = shot_assets
     else:
         merged_assets = _merge_environment_assets(base_assets, shot_assets)
+
+    # Optional removal list makes per-shot set dressing easy without rewriting the episode list.
+    remove_ids = local_cfg.get("removeAssets") or shot.get("removeEnvironmentAssets") or []
+    if isinstance(remove_ids, str):
+        remove_ids = [remove_ids]
+    remove_ids = {str(value) for value in remove_ids}
+    if remove_ids:
+        merged_assets = [item for item in merged_assets if str(item.get("id", "")) not in remove_ids]
 
     # Explicit legacy episode-level path fields remain supported.
     if not merged_assets:
