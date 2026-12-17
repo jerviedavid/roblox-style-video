@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { buildAvatarSpec, buildCastSpec, formatAvatarSpecMarkdown, normalizeLang } from "../scripts/avatar_spec.mjs";
 import { compileStoryboard, formatStoryboardMarkdown } from "../scripts/shot_compiler.mjs";
 import { inspectPrompt, inspectPackageFile, formatDriftCheckMarkdown } from "../scripts/drift_check.mjs";
-import { computeEpisodeTimingPlan, buildEpisodeWavBuffer, detectBlenderExecutable } from "../scripts/render_preview.mjs";
+import { computeEpisodeTimingPlan, buildEpisodeWavBuffer, detectBlenderExecutable, buildBlenderPlatePlan } from "../scripts/render_preview.mjs";
 import { compileStudioLuau } from "../scripts/export_roblox_studio.mjs";
 import { auditLocalDiscovery } from "../scripts/discovery_audit.mjs";
 import { normalizeRelativePath } from "../scripts/sync_skill_bundle.mjs";
@@ -1049,4 +1049,16 @@ test("R15 cast members keep their jointed rig in director episodes", { timeout: 
   let diff = 0;
   for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 30) diff++;
   assert.ok(diff > 8, `R15 split torso and limbs should change the silhouette (${diff} px differ)`);
+});
+
+test("Blender plate plan preserves the edit timeline and clamps shot phases", () => {
+  const plan = buildBlenderPlatePlan("demo", {
+    shots: [{ index: 2, dur: 2, plateTimes: [-0.2, 0, 1, 2.2] }]
+  }, { renderW: 360, renderH: 640, renderFps: 12 });
+  assert.equal(plan.width, 360);
+  assert.equal(plan.height, 640);
+  assert.equal(plan.frames.length, 4);
+  assert.deepEqual(plan.frames.map((f) => f.phase), [0, 0, 0.5, 1]);
+  assert.equal(plan.frames[0].filename, "demo_s002_p0000.png");
+  assert.equal(plan.frames[3].filename, "demo_s002_p0003.png");
 });
