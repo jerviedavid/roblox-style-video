@@ -1,0 +1,978 @@
+{
+  "slug": "the_lantern_path",
+  "titleZh": "The Lantern Path",
+  "titleEn": "The Lantern Path",
+  "tone": "cozy",
+  "quality": "draft",
+  "fps": 24,
+  "captions": "en",
+  "logline": {
+    "zh": "A small kindness brings two friends together at dusk",
+    "en": "A small kindness brings two friends together at dusk"
+  },
+  "look": {
+    "grade": "warm",
+    "vignette": 0.16
+  },
+  "audio": {
+    "mood": "cozy"
+  },
+  "durationSeconds": 19.38,
+  "rig": "r6",
+  "backdrop": "plaza",
+  "cast": [
+    {
+      "id": "mia",
+      "theme3d": "commuter",
+      "name": "Mia",
+      "face": "smile",
+      "colors": {
+        "shirt": "#f97316",
+        "pants": "navy"
+      }
+    },
+    {
+      "id": "kai",
+      "theme3d": "noob",
+      "name": "Kai",
+      "face": "smile",
+      "colors": {
+        "shirt": "#22a6a0",
+        "pants": "navy"
+      }
+    }
+  ],
+  "assets": {
+    "tree": {
+      "description": "forest tree",
+      "descriptionZh": "forest tree",
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.18,
+            1.15
+          ],
+          "color": "#765038",
+          "material": "matte"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.7
+          ],
+          "color": "#17653a",
+          "at": [
+            0,
+            1.3,
+            0
+          ]
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.52
+          ],
+          "color": "#238553",
+          "at": [
+            0.25,
+            1.55,
+            0
+          ]
+        }
+      ]
+    },
+    "lantern": {
+      "description": "golden lantern",
+      "descriptionZh": "golden lantern",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            0.32,
+            0.34,
+            0.32
+          ],
+          "color": "#eab308",
+          "material": "metal"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.24,
+            0.22,
+            0.25
+          ],
+          "at": [
+            0,
+            0.07,
+            0
+          ],
+          "color": "#fde68a",
+          "material": "glossy"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.36,
+            0.05,
+            0.36
+          ],
+          "at": [
+            0,
+            0.34,
+            0
+          ],
+          "color": "#713f12"
+        }
+      ]
+    }
+  },
+  "backdrops": {
+    "forest": {
+      "base": "none",
+      "sky": [
+        "#426e70",
+        "#b7d6a4"
+      ],
+      "floor": {
+        "style": "grass_lawn",
+        "colors": [
+          "#486f43",
+          "#73965d"
+        ]
+      },
+      "parts": [
+        {
+          "asset": "tree",
+          "pos": [
+            -1.25,
+            0,
+            -0.85
+          ]
+        },
+        {
+          "asset": "tree",
+          "pos": [
+            1.3,
+            0,
+            -1
+          ]
+        }
+      ]
+    }
+  },
+  "stageTargets": [],
+  "shots": [
+    {
+      "id": "shot_01",
+      "scene": 1,
+      "beat": "establish",
+      "role": "Establish / 建立镜头",
+      "backdrop": "plaza",
+      "grade": "warm",
+      "durationSec": 2.39,
+      "camera": {
+        "size": "ws",
+        "move": "crane_down",
+        "lens": 24,
+        "intensity": 0.8
+      },
+      "actors": [
+        {
+          "castId": "mia",
+          "pos": [
+            0.15,
+            0,
+            0.08
+          ],
+          "yaw": -0.42,
+          "pose": "idle",
+          "expression": "smile",
+          "gaze": {
+            "targetId": "kai"
+          }
+        },
+        {
+          "castId": "kai",
+          "pos": [
+            -1.25,
+            0,
+            0
+          ],
+          "yaw": 0.42,
+          "pose": "idle",
+          "expression": "smile",
+          "gaze": {
+            "targetId": "mia"
+          }
+        }
+      ],
+      "actionEn": "plaza (Village at dusk) is introduced with Mia, Kai in place",
+      "actionZh": "交代「Village at dusk」与Mia、Kai的站位",
+      "music": {
+        "energy": 0.55
+      },
+      "titleCard": {
+        "zh": "Village at dusk",
+        "en": "Village at dusk"
+      },
+      "cameraEn": "wide shot, eye-level, 24mm lens, crane down into the scene",
+      "cameraZh": "远景/全景，平视，24mm，升降机下降入场",
+      "beatIntent": "plaza (Village at dusk) is introduced with Mia, Kai in place",
+      "beatIntentZh": "交代「Village at dusk」与Mia、Kai的站位",
+      "audienceRead": "Where we are and who is here",
+      "audienceReadZh": "交代地点与在场人物",
+      "performance": {
+        "gazeTarget": "kai",
+        "reactionCause": "the scene opens",
+        "reactionCauseZh": "场景开场"
+      }
+    },
+    {
+      "id": "shot_02",
+      "scene": 1,
+      "beat": "exit",
+      "role": "Exit / 离场",
+      "backdrop": "plaza",
+      "grade": "warm",
+      "durationSec": 1.87,
+      "camera": {
+        "size": "fs",
+        "subject": "mia",
+        "move": "truck_right",
+        "lens": 28,
+        "handheld": 0.3
+      },
+      "actors": [
+        {
+          "castId": "mia",
+          "yaw": 0.9,
+          "pose": "run",
+          "expression": "smile",
+          "fromPos": [
+            0.15,
+            0,
+            0.08
+          ],
+          "toPos": [
+            2.5,
+            0,
+            0.05
+          ],
+          "gaze": {
+            "targetId": "kai"
+          }
+        },
+        {
+          "castId": "kai",
+          "pos": [
+            -1.25,
+            0,
+            0
+          ],
+          "yaw": 0.42,
+          "pose": "idle",
+          "expression": "smile",
+          "gaze": {
+            "targetId": "mia"
+          }
+        }
+      ],
+      "actionEn": "Mia runs out of frame",
+      "actionZh": "Mia离场（run）",
+      "cameraEn": "full shot, eye-level, 28mm lens, lateral truck right, subtle handheld drift",
+      "cameraZh": "全身景，平视，28mm，横移向右，轻微手持晃动",
+      "beatIntent": "Mia runs out of frame",
+      "beatIntentZh": "Mia离场（run）",
+      "audienceRead": "Mia leaves",
+      "audienceReadZh": "Mia离场",
+      "performance": {
+        "gazeTarget": "kai",
+        "reactionCause": "plaza (Village at dusk) is introduced with Mia, Kai in place",
+        "reactionCauseZh": "交代「Village at dusk」与Mia、Kai的站位"
+      },
+      "music": {
+        "energy": 0.45
+      }
+    },
+    {
+      "id": "shot_03",
+      "scene": 2,
+      "beat": "enter",
+      "role": "Entrance / 入场",
+      "backdrop": "forest",
+      "grade": "warm",
+      "props": [
+        {
+          "asset": "lantern",
+          "pos": [
+            0.75,
+            0,
+            -0.4
+          ],
+          "id": "lantern"
+        }
+      ],
+      "durationSec": 1.87,
+      "camera": {
+        "size": "fs",
+        "subject": "mia",
+        "move": "truck_right",
+        "lens": 28,
+        "handheld": 0.3
+      },
+      "actors": [
+        {
+          "castId": "mia",
+          "yaw": 0.9,
+          "pose": "run",
+          "expression": "smile",
+          "fromPos": [
+            -2.5,
+            0,
+            0.1
+          ],
+          "toPos": [
+            -0.62,
+            0,
+            0.08
+          ]
+        }
+      ],
+      "actionEn": "Mia runs into frame",
+      "actionZh": "Mia入场（run）",
+      "transitionIn": "dissolve",
+      "titleCard": {
+        "zh": "The forest path",
+        "en": "The forest path"
+      },
+      "cameraEn": "full shot, eye-level, 28mm lens, lateral truck right, subtle handheld drift",
+      "cameraZh": "全身景，平视，28mm，横移向右，轻微手持晃动",
+      "beatIntent": "Mia runs into frame",
+      "beatIntentZh": "Mia入场（run）",
+      "audienceRead": "Mia arrives",
+      "audienceReadZh": "Mia登场",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Mia runs out of frame",
+        "reactionCauseZh": "Mia离场（run）"
+      },
+      "music": {
+        "energy": 0.45
+      }
+    },
+    {
+      "id": "shot_04",
+      "scene": 2,
+      "beat": "action",
+      "role": "Action / 动作",
+      "backdrop": "forest",
+      "grade": "warm",
+      "props": [
+        {
+          "asset": "lantern",
+          "pos": [
+            0.75,
+            0,
+            -0.4
+          ],
+          "id": "lantern"
+        }
+      ],
+      "durationSec": 2.2,
+      "camera": {
+        "size": "fs",
+        "subject": "mia",
+        "move": "follow",
+        "lens": 28,
+        "handheld": 0.35,
+        "side": "right",
+        "angle": "high"
+      },
+      "actors": [
+        {
+          "castId": "mia",
+          "yaw": 0.15,
+          "pose": "walk",
+          "expression": "smile",
+          "fromPos": [
+            -0.62,
+            0,
+            0.08
+          ],
+          "toPos": [
+            0.66,
+            0,
+            0.1
+          ]
+        }
+      ],
+      "actionEn": "Mia performs walk toward golden lantern",
+      "actionZh": "Mia做出walk（对golden lantern）",
+      "music": {
+        "energy": 0.51
+      },
+      "cameraEn": "full shot, high angle, 28mm lens, tracking follow shot, subtle handheld drift",
+      "cameraZh": "全身景，高角度俯拍，28mm，跟拍，轻微手持晃动",
+      "beatIntent": "Mia performs walk toward golden lantern",
+      "beatIntentZh": "Mia做出walk（对golden lantern）",
+      "audienceRead": "Mia makes a move",
+      "audienceReadZh": "Mia采取行动",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Mia runs into frame",
+        "reactionCauseZh": "Mia入场（run）"
+      }
+    },
+    {
+      "id": "shot_05",
+      "scene": 2,
+      "beat": "insert",
+      "role": "Insert / 道具特写",
+      "backdrop": "forest",
+      "grade": "warm",
+      "props": [
+        {
+          "asset": "lantern",
+          "pos": [
+            0.75,
+            0,
+            -0.4
+          ],
+          "id": "lantern"
+        }
+      ],
+      "durationSec": 1.15,
+      "camera": {
+        "size": "insert",
+        "subject": "lantern",
+        "move": "push_in",
+        "intensity": 0.4,
+        "lens": 55
+      },
+      "actors": [
+        {
+          "castId": "mia",
+          "pos": [
+            0.66,
+            0,
+            0.1
+          ],
+          "yaw": -0.15,
+          "pose": "idle",
+          "expression": "smile"
+        }
+      ],
+      "actionEn": "detail of golden lantern",
+      "actionZh": "golden lantern细节特写",
+      "cameraEn": "insert detail shot, eye-level, 55mm lens, slow dolly push-in",
+      "cameraZh": "道具插入特写，平视，55mm，缓慢推近",
+      "beatIntent": "detail of golden lantern",
+      "beatIntentZh": "golden lantern细节特写",
+      "audienceRead": "This object matters next",
+      "audienceReadZh": "这个东西接下来很关键",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Mia performs walk toward golden lantern",
+        "reactionCauseZh": "Mia做出walk（对golden lantern）"
+      },
+      "music": {
+        "energy": 0.6
+      }
+    },
+    {
+      "id": "shot_06",
+      "scene": 2,
+      "beat": "reaction",
+      "role": "Reaction / 反应",
+      "backdrop": "forest",
+      "grade": "warm",
+      "props": [
+        {
+          "asset": "lantern",
+          "pos": [
+            0.75,
+            0,
+            -0.4
+          ],
+          "id": "lantern"
+        }
+      ],
+      "durationSec": 1.49,
+      "camera": {
+        "size": "cu",
+        "subject": "mia",
+        "side": "left",
+        "move": "push_in",
+        "intensity": 0.6
+      },
+      "actors": [
+        {
+          "castId": "mia",
+          "pos": [
+            0.66,
+            0,
+            0.1
+          ],
+          "yaw": -0.15,
+          "pose": "idle",
+          "expression": "smile",
+          "expressionTo": "shocked",
+          "expressionAt": 0.25,
+          "brows": "raised",
+          "gaze": {
+            "targetId": "lantern"
+          }
+        }
+      ],
+      "actionEn": "Mia's face turns shocked in response to detail of golden lantern",
+      "actionZh": "Mia听到/看到「golden lantern细节特写」，表情变为shocked",
+      "music": {
+        "energy": 0.65
+      },
+      "cameraEn": "close-up, eye-level, 60mm lens, slow dolly push-in",
+      "cameraZh": "近景特写，平视，60mm，缓慢推近",
+      "beatIntent": "Mia's face turns shocked in response to detail of golden lantern",
+      "beatIntentZh": "Mia听到/看到「golden lantern细节特写」，表情变为shocked",
+      "audienceRead": "How that landed on Mia",
+      "audienceReadZh": "Mia对此的反应",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "detail of golden lantern",
+        "reactionCauseZh": "golden lantern细节特写"
+      }
+    },
+    {
+      "id": "shot_07",
+      "scene": 2,
+      "beat": "give",
+      "role": "Prop / 道具",
+      "backdrop": "forest",
+      "grade": "warm",
+      "durationSec": 1.35,
+      "camera": {
+        "size": "ms",
+        "subject": [
+          "mia",
+          "mia:hand_r"
+        ],
+        "move": "push_in",
+        "intensity": 0.45,
+        "handheld": 0.08
+      },
+      "actors": [
+        {
+          "castId": "mia",
+          "pos": [
+            0.66,
+            0,
+            0.1
+          ],
+          "yaw": 0,
+          "pose": "idle",
+          "expression": "shocked",
+          "brows": "raised",
+          "handPropR": "lantern"
+        }
+      ],
+      "interaction": {
+        "actorId": "mia",
+        "hand": "right",
+        "propId": "lantern",
+        "intent": "present",
+        "contact": "flush-flat",
+        "visibility": "camera-facing"
+      },
+      "actionEn": "Mia holds up the golden lantern",
+      "actionZh": "Mia亮出golden lantern",
+      "cameraEn": "medium shot, eye-level, 35mm lens, slow dolly push-in, subtle handheld drift",
+      "cameraZh": "中景，平视，35mm，缓慢推近，轻微手持晃动",
+      "beatIntent": "Mia holds up the golden lantern",
+      "beatIntentZh": "Mia亮出golden lantern",
+      "audienceRead": "Mia in the moment",
+      "audienceReadZh": "Mia的瞬间",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Mia's face turns shocked in response to detail of golden lantern",
+        "reactionCauseZh": "Mia听到/看到「golden lantern细节特写」，表情变为sh…"
+      },
+      "music": {
+        "energy": 0.71
+      }
+    },
+    {
+      "id": "shot_08",
+      "scene": 2,
+      "beat": "exit",
+      "role": "Exit / 离场",
+      "backdrop": "forest",
+      "grade": "warm",
+      "durationSec": 1.57,
+      "camera": {
+        "size": "fs",
+        "subject": "mia",
+        "move": "truck_left",
+        "lens": 28,
+        "handheld": 0.3
+      },
+      "actors": [
+        {
+          "castId": "mia",
+          "yaw": -0.9,
+          "pose": "run",
+          "expression": "shocked",
+          "fromPos": [
+            0.66,
+            0,
+            0.1
+          ],
+          "toPos": [
+            -2.5,
+            0,
+            0.1
+          ],
+          "brows": "raised",
+          "handPropR": "lantern",
+          "interaction": {
+            "hand": "right",
+            "propId": "lantern",
+            "intent": "hold",
+            "contact": "grip",
+            "visibility": "camera-facing"
+          }
+        }
+      ],
+      "actionEn": "Mia runs out of frame (seen again)",
+      "actionZh": "Mia离场（run）（再次出现）",
+      "cameraEn": "full shot, eye-level, 28mm lens, lateral truck left, subtle handheld drift",
+      "cameraZh": "全身景，平视，28mm，横移向左，轻微手持晃动",
+      "beatIntent": "Mia runs out of frame",
+      "beatIntentZh": "Mia离场（run）",
+      "audienceRead": "Mia leaves",
+      "audienceReadZh": "Mia离场",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Mia holds up the golden lantern",
+        "reactionCauseZh": "Mia亮出golden lantern"
+      },
+      "music": {
+        "energy": 0.77
+      }
+    },
+    {
+      "id": "shot_09",
+      "scene": 3,
+      "beat": "enter",
+      "role": "Entrance / 入场",
+      "backdrop": "plaza",
+      "grade": "warm",
+      "durationSec": 2.01,
+      "camera": {
+        "size": "fs",
+        "subject": "mia",
+        "move": "truck_left",
+        "lens": 28,
+        "handheld": 0.1
+      },
+      "actors": [
+        {
+          "castId": "kai",
+          "pos": [
+            -1.25,
+            0,
+            0
+          ],
+          "yaw": 0.42,
+          "pose": "idle",
+          "expression": "smile",
+          "gaze": {
+            "targetId": "mia"
+          }
+        },
+        {
+          "castId": "mia",
+          "yaw": -0.9,
+          "pose": "walk",
+          "expression": "smile",
+          "fromPos": [
+            2.5,
+            0,
+            0.05
+          ],
+          "toPos": [
+            0.15,
+            0,
+            0.08
+          ],
+          "gaze": {
+            "targetId": "kai"
+          },
+          "handPropR": "lantern",
+          "interaction": {
+            "hand": "right",
+            "propId": "lantern",
+            "intent": "hold",
+            "contact": "grip",
+            "visibility": "camera-facing"
+          }
+        }
+      ],
+      "actionEn": "Mia walks into frame",
+      "actionZh": "Mia入场（walk）",
+      "transitionIn": "dissolve",
+      "titleCard": {
+        "zh": "Back in the village",
+        "en": "Back in the village"
+      },
+      "cameraEn": "full shot, eye-level, 28mm lens, lateral truck left, subtle handheld drift",
+      "cameraZh": "全身景，平视，28mm，横移向左，轻微手持晃动",
+      "beatIntent": "Mia walks into frame",
+      "beatIntentZh": "Mia入场（walk）",
+      "audienceRead": "Mia arrives",
+      "audienceReadZh": "Mia登场",
+      "performance": {
+        "gazeTarget": "kai",
+        "reactionCause": "Mia runs out of frame",
+        "reactionCauseZh": "Mia离场（run）"
+      },
+      "music": {
+        "energy": 0.83
+      }
+    },
+    {
+      "id": "shot_10",
+      "scene": 3,
+      "beat": "reaction",
+      "role": "Reaction / 反应",
+      "backdrop": "plaza",
+      "grade": "warm",
+      "durationSec": 1.28,
+      "camera": {
+        "size": "cu",
+        "subject": "kai",
+        "side": "left",
+        "move": "push_in",
+        "intensity": 0.6
+      },
+      "actors": [
+        {
+          "castId": "kai",
+          "pos": [
+            -1.25,
+            0,
+            0
+          ],
+          "yaw": 0.42,
+          "pose": "idle",
+          "expression": "smile",
+          "expressionTo": "grin",
+          "expressionAt": 0.25,
+          "gaze": {
+            "targetId": "mia"
+          }
+        },
+        {
+          "castId": "mia",
+          "pos": [
+            0.15,
+            0,
+            0.08
+          ],
+          "yaw": -0.42,
+          "pose": "idle",
+          "expression": "smile",
+          "gaze": {
+            "targetId": "kai"
+          },
+          "handPropR": "lantern",
+          "interaction": {
+            "hand": "right",
+            "propId": "lantern",
+            "intent": "hold",
+            "contact": "grip",
+            "visibility": "camera-facing"
+          }
+        }
+      ],
+      "actionEn": "Kai's face turns grin in response to Mia walks into frame",
+      "actionZh": "Kai听到/看到「Mia入场（walk）」，表情变为grin",
+      "music": {
+        "energy": 0.95
+      },
+      "cameraEn": "close-up, eye-level, 60mm lens, slow dolly push-in",
+      "cameraZh": "近景特写，平视，60mm，缓慢推近",
+      "beatIntent": "Kai's face turns grin in response to Mia walks into frame",
+      "beatIntentZh": "Kai听到/看到「Mia入场（walk）」，表情变为grin",
+      "audienceRead": "How that landed on Kai",
+      "audienceReadZh": "Kai对此的反应",
+      "performance": {
+        "gazeTarget": "mia",
+        "reactionCause": "Mia walks into frame",
+        "reactionCauseZh": "Mia入场（walk）"
+      }
+    },
+    {
+      "id": "shot_11",
+      "scene": 3,
+      "beat": "celebrate",
+      "role": "Celebrate / 庆祝",
+      "backdrop": "plaza",
+      "grade": "warm",
+      "durationSec": 2.2,
+      "camera": {
+        "size": "mws",
+        "subject": [
+          "mia",
+          "kai"
+        ],
+        "angle": "low",
+        "move": "orbit_right",
+        "intensity": 0.8,
+        "lens": 28
+      },
+      "actors": [
+        {
+          "castId": "kai",
+          "pos": [
+            -1.25,
+            0,
+            0
+          ],
+          "yaw": 0.42,
+          "pose": "cheer",
+          "expression": "grin",
+          "gaze": {
+            "targetId": "mia"
+          }
+        },
+        {
+          "castId": "mia",
+          "pos": [
+            0.15,
+            0,
+            0.08
+          ],
+          "yaw": -0.42,
+          "pose": "idle",
+          "expression": "smile",
+          "gaze": {
+            "targetId": "kai"
+          },
+          "handPropR": "lantern",
+          "interaction": {
+            "hand": "right",
+            "propId": "lantern",
+            "intent": "hold",
+            "contact": "grip",
+            "visibility": "camera-facing"
+          }
+        }
+      ],
+      "actionEn": "Kai celebrates",
+      "actionZh": "Kai欢呼庆祝",
+      "sfx": [
+        {
+          "cue": "win",
+          "at": 0.1
+        }
+      ],
+      "music": {
+        "energy": 1
+      },
+      "cameraEn": "medium wide (cowboy) shot, low angle, 28mm lens, arc orbit right around the subject",
+      "cameraZh": "中远景，低角度仰拍，28mm，向右环绕主体",
+      "beatIntent": "Kai celebrates",
+      "beatIntentZh": "Kai欢呼庆祝",
+      "audienceRead": "Kai won",
+      "audienceReadZh": "Kai赢了",
+      "performance": {
+        "gazeTarget": "mia",
+        "reactionCause": "Kai's face turns grin in response to Mia walks into frame",
+        "reactionCauseZh": "Kai听到/看到「Mia入场（walk）」，表情变为grin"
+      }
+    }
+  ],
+  "narration": {
+    "enabled": true,
+    "audio": "narration.wav",
+    "timeline": "narration.timeline.json",
+    "language": "en",
+    "voice": "Microsoft Zira Desktop",
+    "visualEvents": [
+      {
+        "shotId": "shot_01",
+        "start": 0
+      },
+      {
+        "shotId": "shot_02",
+        "start": 1.865168
+      },
+      {
+        "shotId": "shot_03",
+        "start": 3.454014
+      },
+      {
+        "shotId": "shot_04",
+        "start": 5.00833
+      },
+      {
+        "shotId": "shot_05",
+        "start": 6.443084
+      },
+      {
+        "shotId": "shot_06",
+        "start": 8.15861
+      },
+      {
+        "shotId": "shot_07",
+        "start": 9.562222
+      },
+      {
+        "shotId": "shot_08",
+        "start": 11.121814
+      },
+      {
+        "shotId": "shot_09",
+        "start": 12.681406
+      },
+      {
+        "shotId": "shot_10",
+        "start": 14.377619
+      },
+      {
+        "shotId": "shot_11",
+        "start": 15.582823
+      }
+    ],
+    "provider": "chatterbox",
+    "voiceId": "chipmunk",
+    "segments": [
+      {
+        "id": "phrase_1",
+        "text": "At dusk, Mia and Kai met in the village.",
+        "pauseAfterMs": 500
+      },
+      {
+        "id": "phrase_2",
+        "text": "Mia hurried along the forest path.",
+        "pauseAfterMs": 600
+      },
+      {
+        "id": "phrase_3",
+        "text": "There, she spotted a lantern.",
+        "pauseAfterMs": 600
+      },
+      {
+        "id": "phrase_4",
+        "text": "She picked it up and ran back home.",
+        "pauseAfterMs": 700
+      },
+      {
+        "id": "phrase_5",
+        "text": "Together again, the friends admired the little lantern.",
+        "pauseAfterMs": 1000
+      }
+    ]
+  }
+}

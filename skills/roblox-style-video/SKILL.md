@@ -2,7 +2,7 @@
 name: roblox-style-video
 description: |
   Roblox video generation for R6/R15 blocky avatars: generate 9:16 shorts, storyboards, offline MP4/GIF animatics, I2V/T2V prompts, and anti-drift checks.
-  Use when the user wants a Roblox R6/R15 9:16 animatic, blocky 3D character shorts, machinima, Obby / Brookhaven / DOORS templates, Blender & Roblox Studio .luau export, character turnaround sheets, Douyin/Xiaohongshu/TikTok or YouTube Shorts, or prompts to prevent five human fingers / Lego C-claws in Kling (可灵), Seedance/Jimeng (即梦), Hailuo MiniMax (海螺), Wan (通义万相), Sora, or Runway, or to fix inconsistent Roblox characters, Lego studs, Minecraft voxels, realistic faces, or R15 joint loss.
+  Use when the user asks to create a new video in this project, or wants a Roblox R6/R15 9:16 animatic, blocky 3D character shorts, machinima, Obby / Brookhaven / DOORS templates, Blender & Roblox Studio .luau export, character turnaround sheets, Douyin/Xiaohongshu/TikTok or YouTube Shorts, or prompts to prevent five human fingers / Lego C-claws in Kling (可灵), Seedance/Jimeng (即梦), Hailuo MiniMax (海螺), Wan (通义万相), Sora, or Runway, or to fix inconsistent Roblox characters, Lego studs, Minecraft voxels, realistic faces, or R15 joint loss.
   中文触发词包括 Roblox 视频生成、罗布乐思 R6 动画与竖屏分镜本地渲染、方块人竖屏短视频分镜、Obby 跑酷/Brookhaven/DOORS 与 Bacon Hair 小剧场、Luau 导出 Studio、眼神表演控制、防五指（防长五根人类手指）、防乐高积木凸点 C 型爪与 AI 视频防串味提示词。
 license: MIT
 metadata:
@@ -14,6 +14,8 @@ metadata:
 ## Core Objective / 核心目标
 
 An Agent Skill (`SKILL.md` + references + zero-dependency Node.js 3D video engine & CLI scripts) that **directly generates complete 9:16 Roblox-style blocky avatar short videos (`.mp4` + `.gif` + 3-view turnaround `.png` + multi-shot storyboard `.png`) offline on the local machine**, with zero external platforms, no Kling/Seedance/Sora accounts, and no API keys required, while also compiling optional I2V/T2V prompt packs when requested.
+
+The default English narration uses local Chatterbox, which requires separate Python dependencies and model weights; first use may need a download.
 
 Respond in the user's language (`en`, `zh`, `zh-tw`, `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`). When the user requests bilingual output or uses domestic Chinese video engines (Kling 可灵, Seedance/Jimeng 即梦, Hailuo 海螺, Wan 通义万相), provide localized explanations alongside English generation prompts and Chinese prompt equivalents.
 
@@ -67,7 +69,7 @@ Default assumptions when unspecified:
 - **Primary execution path (`local3d`: Direct Video Generation)**: When the user asks to create, test, or generate a Roblox-style short video, render the real `.mp4` + `.gif` + storyboard `.png` + turnaround `.png` package with `node scripts/render_preview.mjs --spec <episode.json> --out-dir <dir>`. The local renderer needs no external platform, so the user gets a watchable video, not just prompts. Include external engine prompts via `shot_compiler.mjs --spec <episode.json>` only as a companion file or when explicitly requested.
 - **Characters must act, not stand**: every speaker needs a `dialogue[]` line (`{ "speaker": "mo", "zh": "…", "en": "…", "emotion": "excited" }`), and the renderer's acting layer then plays Roblox-style talking: rigid R6 arms swing at the shoulders, head nods / tilts, and the face swaps to half-open / open mouth decals on every syllable. Listeners nod, an `expressionTo` change lands with a body take, and a held face shows in the body (tears slump, grin bounces, angry folds the arms). Give non-dialogue beats a gesture `pose` (`shrug`, `facepalm`, `point`, `dance` … below) instead of `idle`. Faces stay the flat Roblox decal set, and limbs move as rigid blocks at their hinges.
 - **UTF-8 file safety**: Always pass `--out <file>` to `avatar_spec.mjs`, `shot_compiler.mjs`, and `drift_check.mjs` instead of shell `>` redirection (which writes UTF-16 LE BOM in Windows PowerShell).
-- **Aspect ratio & pacing**: `9:16` vertical, `quality: standard` (360×640 animation plates, characters and camera animated on every delivered frame, delivered as 1080×1920 H.264 24 fps with captions, score, SFX and -14 LUFS audio). Use `--quality draft` for fast timing reviews and `high` for the final upload. `4` shots for `15s`, `8` for `30s`; for 60-120 s stories use the director (Mode 0), which typically produces 25-45 shots at a 2-3 s average shot length.
+- **Aspect ratio & pacing**: `9:16` vertical, `quality: standard` (360×640 animation plates, characters and camera animated on every delivered frame, delivered as 1080×1920 H.264 24 fps with captions, score, SFX and -14 LUFS audio). Use `--quality draft` for fast timing reviews and `high` for the final upload. Choose the number and length of shots from the story, not a fixed sequence.
 
 ## 1 to 2 Minute Episodes: Script to Director to Render / 长短剧：从剧本到导演分镜与渲染
 
@@ -120,13 +122,25 @@ PLACE cake counter      [action mo run -> counter]      [give mo cake]      [act
 
 - Parts: `box sphere ellipsoid cylinder capsule cone torus wedge` (+ aliases), size `WxHxD`, `@x,y,z`, `rot=`, any colour (English/中文 name, `#hex`), material (`wood metal glass neon …`), pattern (`stripes checker dots`), `glow`; a word naming another PROP nests it. Without `@` a part rests on the ground.
 - Set pieces with an `id` are blocking landmarks (actors walk to their front), `seat=` makes them sittable, `PLACE x <id>` puts a prop on top of another. `[give]` takes a placed prop into the hand with a framed prop shot; `[drop]` puts it down.
-- Actors who enter or move keep shoulder room from each other (sidestep, or step downstage / upstage), so they never clip; floor styles take short names (`grass`, `wood`, `草地`, `木地板`), and the director prints `WARN:` for a mistyped shape / PROP name or a `PLACE` of an undefined PROP.
+- The director tries to leave shoulder room at blocking marks, but does not guarantee clear travel paths; inspect actors for clipping. Floor styles take short names (`grass`, `wood`, `草地`, `木地板`), and the director prints `WARN:` for a mistyped shape / PROP name or a `PLACE` of an undefined PROP.
 - Faces and characters: 41 face ids (`happy laugh joy_tears heart_eyes star_eyes wink silly cute cool kiss money_eyes nervous scared surprised puppy cry_loud blush sus evil pout rage determined disgust thinking confused dead sleeping yawn sick` plus the 12 classic) and 55 library characters as cast themes (`doctor nurse firefighter astronaut ninja pirate knight wizard hanfu_scholar qipao_lady superhero princess cat_kid dino_kid …`), each with its own outfit, hat or back item and default face. Repeated feeling words rotate through a face family. Full list: `references/face-and-cast-library.md`.
 - Episode JSON equivalents: `assets`, `backdrops`, `dressing`, `shots[].props[]` with `asset`, cast `colors` / `accessories` / `holds`, actor `handPropR` = any asset. Compiled prompts describe the custom set, props and outfits for external engines.
 
 ## Narration-Led Stories / 旁白驱动故事
 
-Use the narration path when the story is told by a voice-over rather than character dialogue.
+For a new video in this project, default to English voice-over generated by Chatterbox using
+`assets/library/narration_voice/chipmunk.wav` as the voice reference. Honor an explicit request
+for another voice, language, supplied recording or no narration. Chatterbox here supports English
+only; if unavailable or unsuitable, explain the blocker and ask before substituting a voice.
+Do not silently replace it with a system voice.
+
+Plan the complete story, character goals, locations, actions, props and emotional turns first.
+Direct and inspect story-specific shots rather than copying a previous sequence. After synthesis,
+use measured phrase timing to author `narration.visualEvents` independently of narration segments;
+review movement, screen direction, actor/prop continuity and deliberate location transitions.
+Render a draft, check the video, narration, captions and storyboard, and deliver the MP4,
+shot list and contact sheet. See the [production workflow](examples/narration/poor-boy-treasure/README.md#story-driven-production-workflow).
+
 Author generated narration in `narration.segments` in the episode JSON, not in
 `shots[].dialogue[]`, because dialogue drives actor lip-sync and chat bubbles.
 The supplied audio duration is authoritative, and its phrase timestamps drive both captions and
@@ -161,9 +175,9 @@ Alternatively, record or provide audio and a versioned timeline with absolute se
 durations and timestamps to match. Existing timeline-input generation remains supported.
 Narration phrases may span multiple shots; the sample uses matching shot and segment boundaries
 for clarity. Without trustworthy word timestamps, render phrase captions rather than fabricated
-word-by-word timing. `synthesized-clips`
-measures phrase boundaries, not words. For fast cuts set `narration.pacing` to `fast`
-and map each segment's `sceneId` to a shot id. To deliberately use only the first `timeline.duration` seconds of a longer
+word-by-word timing. `synthesized-clips` measures phrase boundaries, not words. For an authored
+visual edit omit `narration.pacing` and set `visualEvents` after generation; alternatively,
+`pacing: "fast"` maps each segment's `sceneId` to a shot id. To deliberately use only the first `timeline.duration` seconds of a longer
 recording, set `trimToTimeline: true`; the source audio file is not modified.
 
 ## End-to-End Direct Video Workflow / 本地直出成片标准工作流

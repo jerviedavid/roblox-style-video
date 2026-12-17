@@ -579,6 +579,57 @@ test("synthesized narration holds phrase captions over reaction cuts and preserv
   }
 });
 
+test("authored visual events cut independently of narration and preserve continuous actor and camera motion", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "narration-visual-events-"));
+  try {
+    const timeline = { version: "1.0", duration: 6, timingSource: "manual", segments: [
+      { type: "narration", start: 0, end: 2, text: "The journey begins." },
+      { type: "narration", start: 2, end: 5.5, text: "A discovery awaits." }
+    ] };
+    fs.writeFileSync(path.join(dir, "timeline.json"), JSON.stringify(timeline));
+    fs.writeFileSync(path.join(dir, "voice.wav"), "");
+    const events = [{ shotId: "walk", start: 0 }, { shotId: "detail", start: 3 }, { shotId: "reaction", start: 4 }];
+    const spec = {
+      cast: [{ id: "hero" }],
+      shots: [
+        { id: "walk", actors: [{ castId: "hero", fromPos: [-1, 0, 0], toPos: [1, 0, 0], pose: "walk" }], camera: { size: "fs", subject: "hero", move: "follow" } },
+        { id: "detail", camera: { size: "insert", subject: [0, 0, 0] } },
+        { id: "reaction", camera: { size: "cu", subject: "hero", move: "push_in" } }
+      ],
+      narration: { enabled: true, timeline: "timeline.json", audio: "voice.wav", visualEvents: events }
+    };
+    const load = () => loadNarrationProject(spec, dir, { probeAudioDuration: () => 6 });
+    const project = load();
+    const edit = buildEditTimeline(project, planShotDurations(project));
+    assert.deepEqual(edit.shots.map((s) => s.start), [0, 3, 4]);
+    assert.deepEqual(edit.shots.map((s) => s.dur), [3, 1, 2]);
+    assert.equal(edit.totalSec, 6);
+    const builder = buildDeclarativeEpisodeBuilder(project);
+    const early = builder.buildShotScene(0, 0.25, 0.75);
+    const late = builder.buildShotScene(0, 0.75, 2.25);
+    assert.ok(late.actorWorld[0].pos.x > early.actorWorld[0].pos.x);
+    assert.ok(late.cam.ro.x > early.cam.ro.x);
+    const ass = buildAssSubtitles(project, edit, { outW: 720, outH: 1280 });
+    assert.match(ass, /0:00:02\.00,0:00:05\.50/);
+    assert.equal(ass.match(/discovery awaits/g)?.length, 1);
+    assert.equal(spec.shots[0].durationSec, undefined);
+
+    spec.narration.visualEvents = [{ shotId: "walk", start: 1 }];
+    assert.throws(load, /first narration visual event must start at 0/);
+    spec.narration.visualEvents = [{ shotId: "walk", start: 0 }, { shotId: "detail", start: 0.1 }];
+    assert.throws(load, /at least 0.2 seconds/);
+    spec.narration.visualEvents = [{ shotId: "walk", start: 0 }, { shotId: "missing", start: 1 }];
+    assert.throws(load, /Unknown narration visual event shotId/);
+    spec.narration.visualEvents = [{ shotId: "walk", start: 0 }, { shotId: "walk", start: 1 }];
+    assert.throws(load, /repeats shotId/);
+    spec.narration.visualEvents = events;
+    spec.narration.pacing = "fast";
+    assert.throws(load, /visualEvents or narration.pacing/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("Poor Boy's Treasure sample aligns narration segments and visual beats", () => {
   const sampleDir = path.join(ROOT, "examples", "narration", "poor-boy-treasure");
   const spec = JSON.parse(fs.readFileSync(path.join(sampleDir, "episode.json"), "utf8"));

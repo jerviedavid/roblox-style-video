@@ -153,6 +153,36 @@ function directScenes(shots, timeline, pacing) {
   });
 }
 
+function directVisualEvents(shots, timeline, events) {
+  if (!Array.isArray(events) || events.length === 0) {
+    throw new Error("narration.visualEvents must be a non-empty array.");
+  }
+  const shotsById = new Map();
+  for (const shot of shots || []) {
+    if (!shot.id || shotsById.has(shot.id)) throw new Error("Narration visual events require unique shot ids.");
+    shotsById.set(shot.id, shot);
+  }
+  const used = new Set();
+  return events.map((event, i) => {
+    if (!event || typeof event !== "object" || Array.isArray(event) ||
+        typeof event.shotId !== "string" || !event.shotId.trim() ||
+        typeof event.start !== "number" || !Number.isFinite(event.start)) {
+      throw new Error(`Narration visual event ${i + 1} needs a shotId and a finite numeric start.`);
+    }
+    if (i === 0 && event.start !== 0) throw new Error("The first narration visual event must start at 0.");
+    if (used.has(event.shotId)) throw new Error(`Narration visual event repeats shotId: ${event.shotId}`);
+    const shot = shotsById.get(event.shotId);
+    if (!shot) throw new Error(`Unknown narration visual event shotId: ${event.shotId}`);
+    const end = i + 1 < events.length ? events[i + 1]?.start : timeline.duration;
+    if (typeof end !== "number" || !Number.isFinite(end) || event.start < 0 ||
+        end > timeline.duration || end - event.start < 0.2 - 1e-6) {
+      throw new Error(`Narration visual event ${i + 1} must be ordered and last at least 0.2 seconds within the audio.`);
+    }
+    used.add(event.shotId);
+    return { ...shot, durationSec: end - event.start };
+  });
+}
+
 export function loadNarrationProject(spec, baseDir = process.cwd(), options = {}) {
   const config = spec && spec.narration;
   if (config === undefined) return spec;
@@ -208,7 +238,12 @@ export function loadNarrationProject(spec, baseDir = process.cwd(), options = {}
   if (config.language) audio.language = config.language;
 
   const { clipSecPerShot: _ignoredClipSecPerShot, ...baseSpec } = spec;
-  if (config.pacing !== undefined) baseSpec.shots = directScenes(spec.shots, validated, config.pacing);
+  if (config.visualEvents !== undefined) {
+    if (config.pacing !== undefined) throw new Error("Use narration.visualEvents or narration.pacing, not both.");
+    baseSpec.shots = directVisualEvents(spec.shots, validated, config.visualEvents);
+  } else if (config.pacing !== undefined) {
+    baseSpec.shots = directScenes(spec.shots, validated, config.pacing);
+  }
   return {
     ...baseSpec,
     durationSeconds: audioDuration,

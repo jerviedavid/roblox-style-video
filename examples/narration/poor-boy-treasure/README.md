@@ -1,5 +1,55 @@
 # Poor Boy's Treasure — narration-led sample
 
+## Story-driven production workflow
+
+When using the `roblox-style-video` skill to create a new video, default to the bundled
+chipmunk reference with Chatterbox for English narration. An explicit request for another
+voice, language, recording or a silent video takes precedence. The supported Chatterbox
+model is English-only; if the requested narration cannot be generated, report the blocker
+and ask before substituting a voice. Never silently use a system voice.
+
+1. **Plan the whole story.** Establish the characters and their goals, locations, actions,
+   objects, emotional changes and ending. Write original beats and short narration phrases
+   for that story; do not copy a previous video's plot, shot sequence or timing.
+2. **Direct the visuals.** Use `scripts/director.mjs` with a screenplay or story JSON to
+   create an episode and shot list. Review and adjust its camera, actor positions, props
+   and transitions to match the story. Its beat-to-shot choices are partly templated:
+   it does not automatically understand unrestricted prose or navigate connected locations.
+3. **Generate the voice.** Add `narration.enabled: true`, `provider: "chatterbox"`,
+   `voiceId: "chipmunk"`, `language: "en"` and the story's `segments` to the episode.
+   Keep narration separate from `shots[].dialogue[]`. Activate the required Python
+   environment and generate a take into a **new** directory:
+
+   ```powershell
+   node scripts\director.mjs --script path\to\screenplay.txt --out out\my-story\episode.json --notes out\my-story\shotlist.md --lang en
+   # Add the narration configuration and segments to out\my-story\episode.json.
+   python scripts\generate_narration.py --spec out\my-story\episode.json --out-dir out\my-story\take1
+   ```
+
+4. **Edit to the recording.** Read `take1/narration.timeline.json`, whose segment
+   timestamps come from the synthesized audio. In `take1/episode.json`, omit
+   `narration.pacing` and author `narration.visualEvents` using existing shot IDs and
+   absolute audio times. Start at zero, use each shot ID at most once, and leave at least
+   0.2 seconds per shot. Unreferenced shots are omitted. Cuts may fall within a phrase,
+   and a shot may continue across phrases; choose them for the action, not by sentence count.
+   Regeneration changes audio duration, so recalculate the events for every new take.
+5. **Check continuity.** Inspect the end and start of adjacent shots for actor positions,
+   travel direction, gaze and held or placed props. The director resets actor state at
+   scene boundaries: explicitly stage entrances, exits and held objects, and use an authored
+   transition when travel is skipped. Existing acting and camera features have limits;
+   do not describe an unsupported action as rendered.
+6. **Render and review.** Render a draft with the generated episode, including captions,
+   score and any story-motivated effects:
+
+   ```powershell
+   node scripts\render_preview.mjs --spec out\my-story\take1\episode.json --out-dir out\my-story\take1\video --quality draft
+   ```
+
+   Check the MP4 and audio, narration/caption timing, shot order, movement, framing and
+   storyboard contact sheet; review pronunciation and artifacts by listening when possible.
+   Correct issues and render again. Provide the video, a shot list reflecting the **final**
+   timed edit, and contact sheet; disclose any review or renderer limitations.
+
 ## Generate a new English take
 
 From the repository or installed skill root, activate a Python environment with
@@ -74,7 +124,15 @@ With `narration.pacing` set to `fast`, `balanced` or `cinematic`, each segment
 selects a shot by `sceneId` in narration order. Unreferenced shots are omitted.
 Long emphasized beats with camera subjects can add one reframed cut at 60% of
 the scene (thresholds 2.4, 3.9 or 6 seconds). This is a visual choice, not a
-word timestamp. Remove `pacing` to retain the authored shot list and relative durations.
+word timestamp. Omit both `pacing` and `visualEvents` to retain the authored shot list and relative durations.
+
+Alternatively, omit `pacing` and set `narration.visualEvents` to an ordered array such as
+`[{"shotId":"village","start":0},{"shotId":"forest","start":2.5}]`.
+Each event selects an existing shot ID at an absolute audio time and lasts until the
+next event or audio end. Shot IDs may be used only once; the first start must be 0 and
+intervals must be at least 0.2 seconds.
+The visual edit is independent of narration segments; update its times when the audio changes.
+The renderer does not automatically infer events or preserve movement across separate shots.
 
 ## Import a recording instead
 

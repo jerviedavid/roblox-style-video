@@ -4,4 +4,4 @@ interface:
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
   brand_color: "#E11D48"
-  default_prompt: "Use $roblox-style-video to generate an offline 9:16 Roblox-style MP4/GIF from my story, plus the storyboard, character lock, and optional I2V/T2V prompts."
+  default_prompt: "Use $roblox-style-video to create a story-driven Roblox-style video with chipmunk Chatterbox narration, a timed shot list and storyboard."

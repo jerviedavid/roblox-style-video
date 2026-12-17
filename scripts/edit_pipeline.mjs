@@ -103,7 +103,7 @@ export function planShotDurations(spec = {}) {
   const target = clipSec > 0 ? shots.length * clipSec : Number(spec.durationSeconds) || (sum > 0 ? sum : shots.length * 3.75);
   const fallback = target / shots.length;
   const rawDurations = shots.map((s) => (clipSec > 0 ? clipSec : Number(s.durationSec) || fallback));
-  if (spec._narrationTimeline && spec.narration?.pacing) return rawDurations;
+  if (spec._narrationTimeline && (spec.narration?.pacing || spec.narration?.visualEvents)) return rawDurations;
   const rawSum = rawDurations.reduce((a, b) => a + b, 0) || target;
   const k = clipSec > 0 || !spec.durationSeconds ? 1 : target / rawSum;
   return rawDurations.map((d) => Number((d * k).toFixed(3)));

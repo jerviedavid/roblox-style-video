@@ -1,0 +1,188 @@
+{
+  "title": "The Lantern Path",
+  "durationSec": 15.16,
+  "fps": 24,
+  "render": {
+    "quality": "draft",
+    "plates": "270x480@8fps",
+    "delivery": "720x1280@24fps"
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0,
+      "end": 1.739,
+      "duration": 1.739,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Establish / 建立镜头",
+      "camera": "wide shot, eye-level, 24mm lens, crane down into the scene",
+      "cameraZh": "远景/全景，平视，24mm，升降机下降入场",
+      "grade": "warm",
+      "dialogue": [],
+      "plates": 15
+    },
+    {
+      "shot": 2,
+      "start": 1.739,
+      "end": 3.22,
+      "duration": 1.481,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Exit / 离场",
+      "camera": "full shot, eye-level, 28mm lens, lateral truck right, subtle handheld drift",
+      "cameraZh": "全身景，平视，28mm，横移向右，轻微手持晃动",
+      "grade": "warm",
+      "dialogue": [],
+      "plates": 15
+    },
+    {
+      "shot": 3,
+      "start": 3.22,
+      "end": 4.551,
+      "duration": 1.331,
+      "transitionIn": {
+        "type": "dissolve",
+        "sec": 0.5
+      },
+      "role": "Entrance / 入场",
+      "camera": "full shot, eye-level, 28mm lens, lateral truck right, subtle handheld drift",
+      "cameraZh": "全身景，平视，28mm，横移向右，轻微手持晃动",
+      "grade": "warm",
+      "dialogue": [],
+      "plates": 14
+    },
+    {
+      "shot": 4,
+      "start": 4.551,
+      "end": 5.78,
+      "duration": 1.229,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Action / 动作",
+      "camera": "full shot, high angle, 28mm lens, tracking follow shot, subtle handheld drift",
+      "cameraZh": "全身景，高角度俯拍，28mm，跟拍，轻微手持晃动",
+      "grade": "warm",
+      "dialogue": [],
+      "plates": 11
+    },
+    {
+      "shot": 5,
+      "start": 5.78,
+      "end": 7.078,
+      "duration": 1.298,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Insert / 道具特写",
+      "camera": "insert detail shot, eye-level, 55mm lens, slow dolly push-in",
+      "cameraZh": "道具插入特写，平视，55mm，缓慢推近",
+      "grade": "warm",
+      "dialogue": [],
+      "plates": 11
+    },
+    {
+      "shot": 6,
+      "start": 7.078,
+      "end": 8.14,
+      "duration": 1.062,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Reaction / 反应",
+      "camera": "close-up, eye-level, 60mm lens, slow dolly push-in",
+      "cameraZh": "近景特写，平视，60mm，缓慢推近",
+      "grade": "warm",
+      "dialogue": [],
+      "plates": 10
+    },
+    {
+      "shot": 7,
+      "start": 8.14,
+      "end": 9.67,
+      "duration": 1.53,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Prop / 道具",
+      "camera": "medium shot, eye-level, 35mm lens, slow dolly push-in, subtle handheld drift",
+      "cameraZh": "中景，平视，35mm，缓慢推近，轻微手持晃动",
+      "grade": "warm",
+      "dialogue": [],
+      "plates": 13
+    },
+    {
+      "shot": 8,
+      "start": 9.67,
+      "end": 11.2,
+      "duration": 1.53,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Exit / 离场",
+      "camera": "full shot, eye-level, 28mm lens, lateral truck left, subtle handheld drift",
+      "cameraZh": "全身景，平视，28mm，横移向左，轻微手持晃动",
+      "grade": "warm",
+      "dialogue": [],
+      "plates": 15
+    },
+    {
+      "shot": 9,
+      "start": 11.2,
+      "end": 12.705,
+      "duration": 1.505,
+      "transitionIn": {
+        "type": "dissolve",
+        "sec": 0.5
+      },
+      "role": "Entrance / 入场",
+      "camera": "full shot, eye-level, 28mm lens, lateral truck left, subtle handheld drift",
+      "cameraZh": "全身景，平视，28mm，横移向左，轻微手持晃动",
+      "grade": "warm",
+      "dialogue": [],
+      "plates": 15
+    },
+    {
+      "shot": 10,
+      "start": 12.705,
+      "end": 13.774,
+      "duration": 1.069,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Reaction / 反应",
+      "camera": "close-up, eye-level, 60mm lens, slow dolly push-in",
+      "cameraZh": "近景特写，平视，60mm，缓慢推近",
+      "grade": "warm",
+      "dialogue": [],
+      "plates": 10
+    },
+    {
+      "shot": 11,
+      "start": 13.774,
+      "end": 15.16,
+      "duration": 1.386,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Celebrate / 庆祝",
+      "camera": "medium wide (cowboy) shot, low angle, 28mm lens, arc orbit right around the subject",
+      "cameraZh": "中远景，低角度仰拍，28mm，向右环绕主体",
+      "grade": "warm",
+      "dialogue": [],
+      "plates": 12
+    }
+  ]
+}

@@ -97,9 +97,12 @@ Produce the local MP4/GIF animatic, character sheet, 4-shot storyboard, and opti
 
 ## Narration-led videos
 
-For English speech from JSON, use an environment with `chatterbox-tts`, SoundFile and FFmpeg.
-The optional generator uses `assets/library/narration_voice/chipmunk.wav` as a voice
-reference, not as the soundtrack. Author text directly in the episode:
+When the `roblox-style-video` skill creates a new video, it defaults to story-driven visuals
+and English Chatterbox narration conditioned on `assets/library/narration_voice/chipmunk.wav`.
+Explicit requests for another voice, language, recording or no narration override that default.
+The generator is English-only; it requires `chatterbox-tts`, SoundFile, NumPy and FFmpeg,
+and first use may download model weights. The reference conditions the voice; it is not the
+soundtrack. Author text directly in the episode:
 
 ```json
 {
@@ -127,6 +130,9 @@ python scripts\generate_narration.py --spec examples\narration\poor-boy-treasure
 The last command regenerates only `village`; other segments must already be cached. See the
 [sample guide](examples/narration/poor-boy-treasure/README.md) for cache, pitch-preserving speed,
 pauses, Chatterbox controls, and timing. Rendering a prepared take needs no Python model.
+For a complete new-video workflow, including directing the story, retiming independent visual
+events after synthesis, continuity review, and deliverables, see the
+[story-driven production workflow](examples/narration/poor-boy-treasure/README.md#story-driven-production-workflow).
 
 The renderer can use a supplied narration recording as the master duration, mix it separately
 from character dialogue, duck the score under it, and burn captions from explicit phrase
@@ -154,6 +160,14 @@ The timeline records absolute audio timestamps for each narration phrase. For a 
 aren't provided, captions stay phrase-timed; the system does not estimate karaoke timing. The
 optional local Chatterbox generator is supported; model weights and forced-alignment providers
 are not bundled.
+
+For an independently authored visual edit, omit `narration.pacing` and add
+`"visualEvents": [{"shotId":"arrival","start":0},{"shotId":"discovery","start":2.5}]`
+inside `narration`. Times are absolute seconds in the recording; each referenced shot runs
+until the next event or the end of the audio. The first event starts at zero, each shot ID
+must be unique and each interval at least 0.2 seconds. This allows multiple shots during one
+phrase or a continuous shot across phrases; it does not infer a story or plan coverage.
+Recheck the event times whenever the recording changes.
 
 ## How a short comes together
 

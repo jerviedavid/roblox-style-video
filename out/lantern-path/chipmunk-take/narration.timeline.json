@@ -1,0 +1,53 @@
+{
+  "version": "1.0",
+  "duration": 15.16,
+  "timingSource": "synthesized-clips",
+  "audio": {
+    "path": "narration.wav",
+    "provider": "chatterbox",
+    "voice": "chipmunk",
+    "language": "en"
+  },
+  "segments": [
+    {
+      "text": "At dusk, Mia and Kai met in the village.",
+      "id": "phrase_1",
+      "type": "narration",
+      "pauseAfterMs": 500,
+      "start": 0.0,
+      "end": 2.72
+    },
+    {
+      "text": "Mia hurried along the forest path.",
+      "id": "phrase_2",
+      "type": "narration",
+      "pauseAfterMs": 600,
+      "start": 3.22,
+      "end": 5.18
+    },
+    {
+      "text": "There, she spotted a lantern.",
+      "id": "phrase_3",
+      "type": "narration",
+      "pauseAfterMs": 600,
+      "start": 5.78,
+      "end": 7.54
+    },
+    {
+      "text": "She picked it up and ran back home.",
+      "id": "phrase_4",
+      "type": "narration",
+      "pauseAfterMs": 700,
+      "start": 8.14,
+      "end": 10.5
+    },
+    {
+      "text": "Together again, the friends admired the little lantern.",
+      "id": "phrase_5",
+      "type": "narration",
+      "pauseAfterMs": 1000,
+      "start": 11.2,
+      "end": 14.16
+    }
+  ]
+}
