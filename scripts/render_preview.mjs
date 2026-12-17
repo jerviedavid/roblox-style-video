@@ -1972,7 +1972,8 @@ export function render3DViewport(width, height, sceneFn, camCfg = {}) {
   const ocx = ro.x;
   const ocy = ro.y - 0.05;
   const ocz = ro.z;
-  const cSphere = ocx * ocx + ocy * ocy + ocz * ocz - 4.4 * 4.4;
+  const sceneRadius = Math.max(4.4, Number(camCfg.sceneRadius) || 4.4);
+  const cSphere = ocx * ocx + ocy * ocy + ocz * ocz - sceneRadius * sceneRadius;
 
   // Shade one continuous pixel position (fx, fy measured in pixels, pixel centres at +0.5).
   // Writes [r, g, b, alpha] into out and returns a surface id (-1 sky, -2 floor, >0 object id).
@@ -4843,6 +4844,8 @@ export function buildDeclarativeEpisodeBuilder(specData = {}) {
     const tLocal = tSec === null || tSec === undefined ? phase * (shotDurations[sIdx] || 3) : Number(tSec);
     let cam = resolveDeclarativeCamera(shot, baseBackdrop, phase);
     if (activeSet) {
+      // Larger sets need a wider ray-march world bound for roofs and distant foliage.
+      cam.sceneRadius = Math.max(Number(cam.sceneRadius) || 4.4, 6.5);
       const env = customBackdropEnv(activeSet);
       const camSpecRaw = shot.camera && typeof shot.camera === "object" ? shot.camera : {};
       cam = { ...cam };
