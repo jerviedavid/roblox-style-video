@@ -23,7 +23,7 @@
  *
  * Usage:
  *   node scripts/assemble_clips.mjs --spec episode.json --clips ./clips --out final.mp4
- *        [--quality standard|high] [--fps 24|30] [--resolution 720p|1080p|1440p]
+ *        [--quality standard|high] [--fps 24|30|60] [--resolution 720p|1080p|1440p|4k]
  *        [--style clear|cinematic] [--platform douyin,tiktok] [--clip-audio] [--music bed.mp3]
  *        [--no-captions] [--no-publish-kit] [--dry-run]
  */
@@ -46,6 +46,7 @@ import {
   videoEncoderArgs
 } from "./edit_pipeline.mjs";
 import { BT709_OUTPUT_ARGS, TAG_BT709, TO_BT709, clipFinishChain, normalizeRenderStyle, resolveFinish } from "./film_finish.mjs";
+import { loadNarrationProject } from "./narration_timeline.mjs";
 
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 
@@ -347,7 +348,7 @@ Clip naming (per shot, 1-based):  shot_01.mp4 | shot_01a.mp4 + shot_01b.mp4 (seg
 Options:
   --quality <p>     draft | standard | high | ultra (delivery resolution / encoder settings)
   --fps <n>         delivery frame rate (default spec.fps or 24)
-  --resolution <r>  720p | 1080p | 1440p
+  --resolution <r>  720p | 1080p | 1440p | 4k (portrait 2160x3840)
   --style <s>       clear (default: clips keep their own look) | cinematic (a film look that
                     unifies clips from different engines; pick one with look.film in the spec)
   --platform <p>    caption-safe area: universal (default) | douyin | tiktok | reels | shorts |
@@ -376,7 +377,8 @@ if (isMain) {
     process.exit(argv.includes("--help") || argv.includes("-h") ? 0 : 1);
   }
   const specPath = path.resolve(get("--spec"));
-  const spec = JSON.parse(fs.readFileSync(specPath, "utf8").replace(/^﻿/, ""));
+  const parsedSpec = JSON.parse(fs.readFileSync(specPath, "utf8").replace(/^﻿/, ""));
+  const spec = loadNarrationProject(parsedSpec, path.dirname(specPath));
   const clipsDir = path.resolve(get("--clips") || path.join(path.dirname(specPath), "clips"));
   const slug = String(spec.slug || path.basename(specPath, ".json")).replace(/[^a-z0-9_-]/gi, "_");
   const outPath = path.resolve(get("--out") || path.join(path.dirname(specPath), `${slug}_final.mp4`));

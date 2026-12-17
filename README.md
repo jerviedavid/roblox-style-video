@@ -95,6 +95,46 @@ an R6 avatar in a blue hoodie sweeps a flashlight past Door 050 when the lights 
 Produce the local MP4/GIF animatic, character sheet, 4-shot storyboard, and optional Sora / Kling I2V prompts.
 ```
 
+## Narration-led videos
+
+For English speech from JSON, use an environment with `chatterbox-tts` and SoundFile.
+The optional generator uses `assets/library/narration_voice/chipmunk.wav` as a voice
+reference, not as the soundtrack. Choose a **new** output directory for each take:
+
+```powershell
+python scripts\generate_narration.py --spec examples\narration\poor-boy-treasure\episode.json --out-dir out\take1
+node scripts\render_preview.mjs --spec out\take1\episode.json --out-dir out\take1\video --quality draft
+```
+
+See the [sample guide](examples/narration/poor-boy-treasure/README.md) for JSON controls,
+phrase timing, and optional scene cuts. Rendering a prepared take needs no Python model.
+
+The renderer can use a supplied narration recording as the master duration, mix it separately
+from character dialogue, duck the score under it, and burn captions from explicit phrase
+timestamps. No TTS account is required. Add `narration.enabled`, an audio path, and a timeline
+JSON path to an episode spec; narration remains separate from `shots[].dialogue[]`, so it does
+not trigger character lip-sync or dialogue bubbles.
+
+See the runnable-input guide for [Poor Boy's Treasure](examples/narration/poor-boy-treasure/README.md).
+Add a recording at the configured path and adjust its timeline to the recording before rendering:
+
+```json
+{
+  "narration": {
+    "enabled": true,
+    "audio": "audio/narration.wav",
+    "timeline": "narration.timeline.json",
+    "trimToTimeline": false,
+    "language": "en"
+  }
+}
+```
+
+The timeline records absolute audio timestamps for each narration phrase. For a longer file, set
+`trimToTimeline: true` to intentionally use just its first `duration` seconds. If word timestamps
+aren't provided, captions stay phrase-timed; the system does not estimate karaoke timing. TTS
+and forced-alignment providers are not bundled or claimed as supported yet.
+
 ## How a short comes together
 
 ### One clear beat per shot
@@ -126,9 +166,12 @@ Write the story as beats (dialogue, reactions, gags, reveals) and let `director.
 node scripts/director.mjs --script templates/screenplay_template.txt --out out/seat-war/episode.json   # + shotlist.md, story_arc.svg
 node scripts/render_preview.mjs --spec out/seat-war/episode.json --out-dir out/seat-war/draft --quality draft
 node scripts/render_preview.mjs --spec out/seat-war/episode.json --out-dir out/seat-war/final --quality high
+node scripts/render_preview.mjs --spec out/seat-war/episode.json --out-dir out/seat-war/4k60 --quality ultra --resolution 4k --fps 60
 node scripts/shot_compiler.mjs --spec out/seat-war/episode.json --engine kling --lang zh-en --out out/seat-war/kling.md
 node scripts/assemble_clips.mjs --spec out/seat-war/episode.json --clips out/seat-war/clips --out out/seat-war/final.mp4
 ```
+
+`--resolution 4k` exports portrait 2160×3840 delivery video, and `--fps 60` sets a 60 fps timeline. The output is scaled from the selected quality profile's render plates; `ultra` provides the cleanest built-in source plates.
 
 Quality profiles: `draft` (720p), `standard`, `high` and `ultra` (1080×1920, 24 fps; edge anti-aliasing from `high`), each in a `--style cinematic` (the default for episodes: depth of field on closer shots, bloom on highlights and a film look picked from the story's tone), `--style clear` (sharp, no film look) or `--style fuzzy` (slightly soft, like in-game footage) finish; characters and camera animate on every delivered frame, with no black outlines around the avatars. See [cinematography and editing](references/cinematography-and-editing.md) and the [80-second example](examples/director-subway-seat-war/).
 

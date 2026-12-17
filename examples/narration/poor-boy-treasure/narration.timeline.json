@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "duration": 18,
+  "audio": {
+    "path": "audio/narration.wav",
+    "provider": "file",
+    "voice": "user-supplied",
+    "language": "en"
+  },
+  "timingSource": "manual",
+  "segments": [
+    {
+      "id": "village",
+      "type": "narration",
+      "start": 0,
+      "end": 2.7,
+      "text": "In a village that forgot him, Benny had nothing.",
+      "emphasis": ["nothing"],
+      "sceneId": "village"
+    },
+    {
+      "id": "map",
+      "type": "narration",
+      "start": 2.7,
+      "end": 5.3,
+      "text": "Then a torn map pointed past the old well.",
+      "emphasis": ["map"],
+      "sceneId": "map"
+    },
+    {
+      "id": "dig",
+      "type": "narration",
+      "start": 5.3,
+      "end": 8.3,
+      "text": "He dug beneath the hill—and found a golden chest.",
+      "emphasis": ["golden chest"],
+      "sceneId": "dig"
+    },
+    {
+      "id": "fortune",
+      "type": "narration",
+      "start": 8.3,
+      "end": 11,
+      "text": "Inside was a fortune, enough to escape forever.",
+      "emphasis": ["fortune"],
+      "sceneId": "fortune"
+    },
+    {
+      "id": "winter",
+      "type": "narration",
+      "start": 11,
+      "end": 13.8,
+      "text": "But the village was hungry, and winter was coming.",
+      "emphasis": ["winter"],
+      "sceneId": "winter"
+    },
+    {
+      "id": "sharing",
+      "type": "narration",
+      "start": 13.8,
+      "end": 18,
+      "text": "Benny shared every coin. By dusk, no one was poor alone.",
+      "emphasis": ["every coin"],
+      "sceneId": "sharing"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ import { auditLocalDiscovery } from "../scripts/discovery_audit.mjs";
 import { normalizeRelativePath } from "../scripts/sync_skill_bundle.mjs";
 import { parseScreenplay, directStory } from "../scripts/director.mjs";
 import { solveCinematicCamera, projectPoint, SHOT_SIZES } from "../scripts/cinema_rig.mjs";
-import { wrapText, buildEditTimeline, buildAssSubtitles, resolveQualityProfile, readingSeconds, normalizeRenderStyle, applyRenderStyle, createFrameSource, deliveryFilterGraph } from "../scripts/edit_pipeline.mjs";
+import { wrapText, planShotDurations, buildEditTimeline, buildAssSubtitles, resolveQualityProfile, readingSeconds, normalizeRenderStyle, applyRenderStyle, createFrameSource, deliveryFilterGraph } from "../scripts/edit_pipeline.mjs";
 import { planEngineClips } from "../scripts/shot_compiler.mjs";
 import { planAssembly, buildAssemblyCommand } from "../scripts/assemble_clips.mjs";
 import { inspectCinematicGrammar } from "../scripts/drift_check.mjs";
@@ -33,6 +33,7 @@ import {
   floorStyleName
 } from "../scripts/scene_kit.mjs";
 import { parsePartSpec, parseSetSpec, parsePlacement } from "../scripts/director.mjs";
+import { loadNarrationProject, validateNarrationTimeline } from "../scripts/narration_timeline.mjs";
 import { buildDeclarativeEpisodeBuilder, render3DViewport, buildAvatarRig, evalAvatarSDF, AVATAR_HEAD_Y } from "../scripts/render_preview.mjs";
 import { GESTURES, speakingWindows } from "../scripts/acting.mjs";
 import { flattenShotScene, evalFlatDistance } from "../scripts/gpu_scene.mjs";
@@ -473,6 +474,122 @@ test("edit pipeline wraps captions at punctuation and stacks bilingual lines", (
   assert.ok(title.includes("\\N"), "long title card wraps onto two lines");
 });
 
+test("narration timeline validates audio-authoritative timing and emits separate timed captions", () => {
+  const timelineData = {
+    version: "1.0",
+    duration: 5,
+    audio: { path: "narration.wav" },
+    timingSource: "manual",
+    segments: [
+      {
+        id: "narration_001",
+        type: "narration",
+        start: 1.2,
+        end: 3,
+        text: "Nobody found the treasure.",
+        emphasis: ["treasure"],
+        words: []
+      }
+    ]
+  };
+  const validated = validateNarrationTimeline(timelineData, 5.05);
+  assert.equal(validated.duration, 5.05, "probed audio duration is authoritative within tolerance");
+  assert.throws(
+    () => validateNarrationTimeline({ ...timelineData, segments: [{ ...timelineData.segments[0], end: 5.2 }] }, 5),
+    /within the narration audio/
+  );
+  assert.throws(
+    () => validateNarrationTimeline({ ...timelineData, segments: [{ ...timelineData.segments[0], end: 2 }, { ...timelineData.segments[0], id: "overlap", start: 1.9 }] }, 5),
+    /overlaps or is out of order/
+  );
+
+  const spec = {
+    captions: "en",
+    shots: [{ durationSec: 5 }],
+    _narrationTimeline: validated
+  };
+  const editTimeline = buildEditTimeline(spec, [5], resolveQualityProfile(spec, { quality: "draft" }));
+  const ass = buildAssSubtitles(spec, editTimeline, { outW: 720, outH: 1280 });
+  assert.match(ass, /Dialogue: 2,0:00:01\.20,0:00:03\.00,CaptionLat/);
+  assert.match(ass, /treasure/);
+  assert.match(ass, /\\c&H15CCFA&/);
+});
+
+test("narration project loading resolves assets and overrides duration from probed audio", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "roblox-narration-"));
+  try {
+    fs.writeFileSync(path.join(dir, "narration.wav"), "test audio path");
+    fs.writeFileSync(
+      path.join(dir, "timeline.json"),
+      JSON.stringify({
+        version: "1.0",
+        duration: 5,
+        timingSource: "manual",
+        segments: [{ id: "opening", type: "narration", start: 0, end: 2, text: "A story begins." }]
+      })
+    );
+    const strictSpec = { durationSeconds: 30, narration: { enabled: true, audio: "narration.wav", timeline: "timeline.json" } };
+    assert.throws(
+      () => loadNarrationProject(strictSpec, dir, { probeAudioDuration: () => 74 }),
+      /differs from audio duration/
+    );
+    const loaded = loadNarrationProject(
+      { durationSeconds: 30, narration: { ...strictSpec.narration, trimToTimeline: true } },
+      dir,
+      { probeAudioDuration: () => 74 }
+    );
+    assert.equal(loaded.durationSeconds, 5);
+    assert.equal(loaded._narrationTimeline.duration, 5);
+    assert.equal(loaded._narrationTimeline.audio.path, path.join(dir, "narration.wav"));
+    const legacySpec = { narration: { enabled: false } };
+    assert.strictEqual(loadNarrationProject(legacySpec), legacySpec, "disabled narration preserves the original spec");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("synthesized narration holds phrase captions over reaction cuts and preserves measured boundaries", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "narration-cuts-"));
+  try {
+    const boundary = 3.12345;
+    const timeline = { version: "1.0", duration: 5, timingSource: "synthesized-clips", segments: [
+      { sceneId: "a", type: "narration", start: 0, end: boundary, text: "Found gold!", emphasis: ["gold"] },
+      { sceneId: "b", type: "narration", start: boundary, end: 5, text: "Run!" }
+    ] };
+    fs.writeFileSync(path.join(dir, "timeline.json"), JSON.stringify(timeline));
+    fs.writeFileSync(path.join(dir, "voice.wav"), "");
+    const spec = { captions: "en", shots: [{ id: "a", camera: { subject: "boy", size: "ms" } }, { id: "b" }],
+      narration: { enabled: true, timeline: "timeline.json", audio: "voice.wav", pacing: "fast" } };
+    const load = () => loadNarrationProject(spec, dir, { probeAudioDuration: () => 5 });
+    const project = load();
+    const edit = buildEditTimeline(project, planShotDurations(project));
+    assert.equal(edit.shots.length, 3);
+    assert.equal(project.shots[1].camera.size, "mcu");
+    assert.equal(edit.shots[2].start, boundary);
+    assert.equal(edit.totalSec, 5);
+    const ass = buildAssSubtitles(project, edit, { outW: 720, outH: 1280 });
+    assert.match(ass, /Dialogue: 2,0:00:00\.00,0:00:03\.12,CaptionLat/);
+    assert.equal(ass.match(/Found/g)?.length, 1);
+    spec.narration.pacing = "cinematic";
+    assert.equal(load().shots.length, 2);
+    spec.shots.pop();
+    assert.throws(load, /Unknown narration sceneId: b/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("Poor Boy's Treasure sample aligns narration segments and visual beats", () => {
+  const sampleDir = path.join(ROOT, "examples", "narration", "poor-boy-treasure");
+  const spec = JSON.parse(fs.readFileSync(path.join(sampleDir, "episode.json"), "utf8"));
+  const narration = JSON.parse(fs.readFileSync(path.join(sampleDir, "narration.timeline.json"), "utf8"));
+  const validated = validateNarrationTimeline(narration, narration.duration);
+  const shotIds = new Set(spec.shots.map((shot) => shot.id));
+  assert.equal(spec.shots.reduce((sum, shot) => sum + shot.durationSec, 0), validated.duration);
+  assert.ok(validated.segments.every((segment) => shotIds.has(segment.sceneId)));
+  assert.ok(spec.shots.every((shot) => !Array.isArray(shot.dialogue)), "narration does not become character dialogue");
+});
+
 test("shot compiler speaks each engine's camera language and plans chained clips", () => {
   const short = planEngineClips(3.2, "kling", "shot_01");
   assert.deepEqual(short.map((c) => [c.file, c.generateSec]), [["shot_01.mp4", 5]]);
@@ -836,6 +953,15 @@ test("render styles: clear stays sharp, fuzzy is a slight in-game softness at de
   assert.equal(src("fuzzy").style, "fuzzy");
   // Videos: the finish runs in the encoder at delivery size, before the captions.
   const standard = resolveQualityProfile({ quality: "standard" });
+  const uhd = resolveQualityProfile({ quality: "ultra" }, { resolution: "4k", fps: 60 });
+  assert.equal(uhd.outW, 2160);
+  assert.equal(uhd.outH, 3840);
+  assert.equal(uhd.fps, 60);
+  assert.equal(uhd.renderFps, 60);
+  assert.deepEqual(
+    [resolveQualityProfile({ quality: "ultra" }, { resolution: "2160p" }).outW, resolveQualityProfile({ quality: "ultra" }, { resolution: "2160p" }).outH],
+    [2160, 3840]
+  );
   const clearGraph = deliveryFilterGraph(standard, "clear", "ep.ass");
   const fuzzyGraph = deliveryFilterGraph(standard, "fuzzy", "ep.ass");
   assert.match(clearGraph, /unsharp/);

@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
 import { MUSIC_MOODS, MOOD_GUIDE, SFX_CUES, SFX_GUIDE, addMusic, addSfx, makeRng, resolveMood, suggestMood, SR } from "../scripts/sound_kit.mjs";
-import { buildSoundtrack, buildEditTimeline, planShotDurations, resolveQualityProfile, SCORE_MOODS } from "../scripts/edit_pipeline.mjs";
+import { buildSoundtrack, buildEditTimeline, hasFfmpeg, planShotDurations, resolveQualityProfile, SCORE_MOODS } from "../scripts/edit_pipeline.mjs";
 import { parseScreenplay, directStory } from "../scripts/director.mjs";
 
 const scoreOf = (mood, sec = 6, opts = {}) => {
@@ -108,6 +111,50 @@ test("voice-first mix: the voice sits well over the bed while speaking", () => {
   const loud = {};
   buildSoundtrack({ ...spec, audio: { musicGapLu: 0, duckDb: 0 } }, timelineOf(spec), { report: loud });
   assert.ok(report.voiceOverBedLu > loud.voiceOverBedLu + 4, "musicGapLu and duckDb move the bed down");
+});
+
+test("supplied narration audio is mixed as a recorded voice and contributes narration ducking", { skip: !hasFfmpeg(), timeout: 120_000 }, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "roblox-narration-mix-"));
+  try {
+    const sampleRate = SR;
+    const frames = sampleRate * 2;
+    const pcm = Buffer.alloc(frames * 2);
+    for (let i = 0; i < frames; i++) pcm.writeInt16LE(Math.round(Math.sin((2 * Math.PI * 220 * i) / sampleRate) * 5000), i * 2);
+    const wav = Buffer.alloc(44 + pcm.length);
+    wav.write("RIFF", 0);
+    wav.writeUInt32LE(36 + pcm.length, 4);
+    wav.write("WAVE", 8);
+    wav.write("fmt ", 12);
+    wav.writeUInt32LE(16, 16);
+    wav.writeUInt16LE(1, 20);
+    wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(sampleRate, 24);
+    wav.writeUInt32LE(sampleRate * 2, 28);
+    wav.writeUInt16LE(2, 32);
+    wav.writeUInt16LE(16, 34);
+    wav.write("data", 36);
+    wav.writeUInt32LE(pcm.length, 40);
+    pcm.copy(wav, 44);
+    const audioPath = path.join(dir, "narration.wav");
+    fs.writeFileSync(audioPath, wav);
+
+    const spec = {
+      shots: [{ durationSec: 2 }],
+      narration: { gain: 1 },
+      _narrationTimeline: {
+        audio: { path: audioPath },
+        segments: [{ start: 0.2, end: 1.7 }]
+      }
+    };
+    const timeline = buildEditTimeline(spec, planShotDurations(spec), resolveQualityProfile(spec));
+    const report = {};
+    const mixed = buildSoundtrack(spec, timeline, { baseDir: dir, report });
+    assert.ok(mixed.length > 44 + SR * 4, "returns a stereo WAV mix");
+    assert.ok(Number.isFinite(report.voiceLufs), "narrator contributes to the measured voice bus");
+    assert.ok(Number.isFinite(report.voiceOverBedLu), "narrator windows duck the music bed");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("score switches mood per shot and picks one itself with auto", () => {

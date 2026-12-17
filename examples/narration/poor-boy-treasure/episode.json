@@ -1,0 +1,105 @@
+{
+  "slug": "poor_boy_treasure",
+  "titleEn": "Poor Boy's Treasure",
+  "logline": "A boy finds a buried fortune and chooses to share it with his village.",
+  "tone": "inspiring",
+  "quality": "draft",
+  "resolution": "1080p",
+  "fps": 30,
+  "captions": "en",
+  "durationSeconds": 18,
+  "backdrop": "plaza",
+  "rig": "r6",
+  "look": {
+    "grade": "pop",
+    "captionStyle": "pop",
+    "captionAccent": "#ffd43b"
+  },
+  "audio": {
+    "mood": "triumph",
+    "musicGapLu": 8,
+    "duckDb": 9
+  },
+  "narration": {
+    "enabled": true,
+    "audio": "audio/narration.wav",
+    "timeline": "narration.timeline.json",
+    "trimToTimeline": true,
+    "language": "en",
+    "voice": "user-supplied",
+    "chatterbox": { "temperature": 0.75, "exaggeration": 0.5, "cfg_weight": 0.5 },
+    "pacing": "fast",
+    "gain": 1
+  },
+  "cast": [
+    {
+      "id": "benny",
+      "name": "Benny",
+      "theme3d": "noob",
+      "face": "sad",
+      "colors": {
+        "shirt": "#6b7280",
+        "pants": "#374151"
+      }
+    },
+    {
+      "id": "villager",
+      "name": "Villager",
+      "theme3d": "commuter",
+      "face": "nervous",
+      "colors": {
+        "shirt": "#7c3aed",
+        "pants": "#4b5563"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "village",
+      "durationSec": 2.7,
+      "camera": { "size": "mws", "subject": "benny", "move": "push_in" },
+      "actors": [{ "castId": "benny", "pos": [-0.15, 0, 0], "pose": "idle", "expression": "sad" }],
+      "titleCard": null
+    },
+    {
+      "id": "map",
+      "durationSec": 2.6,
+      "camera": { "size": "mcu", "subject": "benny", "move": "truck_right" },
+      "actors": [{ "castId": "benny", "pos": [-0.2, 0, 0], "pose": "think", "expression": "thinking" }],
+      "props": [{ "type": "box", "pos": [0.55, 0.25, -0.25], "size": [0.42, 0.03, 0.3], "color": [217, 180, 110] }]
+    },
+    {
+      "id": "dig",
+      "durationSec": 3,
+      "camera": { "size": "ms", "subject": "benny", "move": "tilt_down" },
+      "actors": [{ "castId": "benny", "pos": [-0.15, 0, 0], "pose": "think", "expression": "determined" }],
+      "props": [{ "type": "box", "pos": [0.45, -0.2, -0.4], "size": [0.8, 0.28, 0.65], "color": [217, 164, 65] }]
+    },
+    {
+      "id": "fortune",
+      "durationSec": 2.7,
+      "camera": { "size": "cu", "subject": "benny", "move": "push_in" },
+      "actors": [{ "castId": "benny", "pos": [0, 0, 0], "pose": "celebrate", "expression": "surprised" }],
+      "props": [{ "type": "sphere", "pos": [0.42, 0.28, -0.25], "size": [0.16, 0.16, 0.16], "color": [255, 215, 0] }]
+    },
+    {
+      "id": "winter",
+      "durationSec": 2.8,
+      "camera": { "size": "mws", "subject": ["benny", "villager"], "move": "truck_left" },
+      "actors": [
+        { "castId": "benny", "pos": [-0.35, 0, 0], "pose": "look_around", "expression": "scared" },
+        { "castId": "villager", "pos": [0.35, 0, -0.15], "pose": "shiver", "expression": "nervous" }
+      ]
+    },
+    {
+      "id": "sharing",
+      "durationSec": 4.2,
+      "camera": { "size": "mws", "subject": ["benny", "villager"], "move": "crane_up" },
+      "actors": [
+        { "castId": "benny", "pos": [-0.3, 0, 0], "pose": "beckon", "expression": "smile" },
+        { "castId": "villager", "pos": [0.3, 0, -0.15], "pose": "celebrate", "expression": "happy" }
+      ],
+      "props": [{ "type": "sphere", "pos": [0, 0.35, -0.25], "size": [0.24, 0.24, 0.24], "color": [255, 215, 0] }]
+    }
+  ]
+}

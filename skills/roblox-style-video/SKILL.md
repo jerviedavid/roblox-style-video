@@ -124,6 +124,39 @@ PLACE cake counter      [action mo run -> counter]      [give mo cake]      [act
 - Faces and characters: 41 face ids (`happy laugh joy_tears heart_eyes star_eyes wink silly cute cool kiss money_eyes nervous scared surprised puppy cry_loud blush sus evil pout rage determined disgust thinking confused dead sleeping yawn sick` plus the 12 classic) and 55 library characters as cast themes (`doctor nurse firefighter astronaut ninja pirate knight wizard hanfu_scholar qipao_lady superhero princess cat_kid dino_kid …`), each with its own outfit, hat or back item and default face. Repeated feeling words rotate through a face family. Full list: `references/face-and-cast-library.md`.
 - Episode JSON equivalents: `assets`, `backdrops`, `dressing`, `shots[].props[]` with `asset`, cast `colors` / `accessories` / `holds`, actor `handPropR` = any asset. Compiled prompts describe the custom set, props and outfits for external engines.
 
+## Narration-Led Stories / 旁白驱动故事
+
+Use the narration path when the story is told by a voice-over rather than character dialogue.
+Keep narration audio and events in the separate `narration` config and timeline; do not put
+narrator text in `shots[].dialogue[]`, because dialogue drives actor lip-sync and chat bubbles.
+The supplied audio duration is authoritative, and its phrase timestamps drive both captions and
+music ducking.
+
+```json
+{
+  "narration": {
+    "enabled": true,
+    "audio": "audio/narration.wav",
+    "timeline": "narration.timeline.json",
+    "trimToTimeline": false,
+    "language": "en"
+  }
+}
+```
+
+Use `examples/narration/poor-boy-treasure/` as the starting point. The timeline is versioned,
+uses absolute seconds, and has `timingSource: "manual"` for the supplied-audio workflow. Record
+or provide the audio yourself, then update the timeline duration and segment timestamps to match.
+Narration phrases may span multiple shots; the sample uses matching shot and segment boundaries
+for clarity. Without trustworthy word timestamps, render phrase captions rather than fabricated
+word-by-word timing. For local English Chatterbox generation, follow the
+[sample guide](examples/narration/poor-boy-treasure/README.md). Run `scripts/generate_narration.py`
+with `--spec` and a new `--out-dir` before rendering the **generated** episode.
+Use `assets/library/narration_voice/chipmunk.wav` for conditioning only. `synthesized-clips`
+measures phrase boundaries, not words. For fast cuts set `narration.pacing` to `fast`
+and map each segment's `sceneId` to a shot id. To deliberately use only the first `timeline.duration` seconds of a longer
+recording, set `trimToTimeline: true`; the source audio file is not modified.
+
 ## End-to-End Direct Video Workflow / 本地直出成片标准工作流
 
 ### Step 1: Lock Two-Layer Character DNA (`Visual DNA` + `Performance DNA`)

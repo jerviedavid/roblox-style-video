@@ -73,6 +73,7 @@ export function resolveQualityProfile(spec = {}, overrides = {}) {
   if (res === "720p") Object.assign(base, { outW: 720, outH: 1280 });
   if (res === "1080p") Object.assign(base, { outW: 1080, outH: 1920 });
   if (res === "1440p") Object.assign(base, { outW: 1440, outH: 2560 });
+  if (res === "4k" || res === "2160p") Object.assign(base, { outW: 2160, outH: 3840 });
   return { ...base, fps, renderFps };
 }
 
@@ -102,6 +103,7 @@ export function planShotDurations(spec = {}) {
   const target = clipSec > 0 ? shots.length * clipSec : Number(spec.durationSeconds) || (sum > 0 ? sum : shots.length * 3.75);
   const fallback = target / shots.length;
   const rawDurations = shots.map((s) => (clipSec > 0 ? clipSec : Number(s.durationSec) || fallback));
+  if (spec._narrationTimeline && spec.narration?.pacing) return rawDurations;
   const rawSum = rawDurations.reduce((a, b) => a + b, 0) || target;
   const k = clipSec > 0 || !spec.durationSeconds ? 1 : target / rawSum;
   return rawDurations.map((d) => Number((d * k).toFixed(3)));
@@ -744,11 +746,11 @@ export function collectDialogue(spec, timeline) {
 }
 
 function assTime(sec) {
-  const s = Math.max(0, sec);
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const ss = Math.floor(s % 60);
-  const cs = Math.floor((s - Math.floor(s)) * 100);
+  const totalCs = Math.round(Math.max(0, sec) * 100);
+  const h = Math.floor(totalCs / 360000);
+  const m = Math.floor(totalCs / 6000) % 60;
+  const ss = Math.floor(totalCs / 100) % 60;
+  const cs = totalCs % 100;
   return `${h}:${String(m).padStart(2, "0")}:${String(ss).padStart(2, "0")}.${String(cs).padStart(2, "0")}`;
 }
 
@@ -1138,6 +1140,21 @@ export function buildAssSubtitles(spec, timeline, opts = {}) {
       }
       if (enLines.length) ev(2, d.start, d.end, "CaptionEn", `{\\fad(60,90)}${enLines.join("\\N")}`, marginV);
     }
+
+    for (const segment of spec._narrationTimeline?.segments || []) {
+      const text = String(segment.text || "").trim();
+      if (!text) continue;
+      let marked = text;
+      for (const term of Array.isArray(segment.emphasis) ? segment.emphasis : []) {
+        const escaped = String(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        marked = marked.replace(new RegExp(escaped, "iu"), (match) => `*${match}*`);
+      }
+      const cjk = CJK_RE.test(text);
+      const style = cjk ? "Caption" : "CaptionLat";
+      const maxUnits = cjk ? lay.capUnits : lay.latUnits;
+      const linesForCaption = captionLines(marked, maxUnits, accentTag).join("\\N");
+      ev(2, segment.start, segment.end, style, `{\\fad(60,90)${popTag}}${linesForCaption}`, marginV);
+    }
   }
 
   // Bubbles: explicit bubble lines + legacy per-shot chatEn.
@@ -1490,7 +1507,7 @@ function limitInPlace(L, R, ceiling, sampleRate = SR) {
  * seconds are as loud as the rest.
  */
 export function buildSoundtrack(spec, timeline, opts = {}) {
-  const totalSec = Math.max(1, timeline.totalSec);
+  const totalSec = Math.max(spec._narrationTimeline ? 0.01 : 1, timeline.totalSec);
   const n = Math.ceil(totalSec * SR) + SR;
   const mk = () => new Float32Array(n);
   const bus = { padL: mk(), padR: mk(), low: mk(), perc: mk() };
@@ -1502,6 +1519,7 @@ export function buildSoundtrack(spec, timeline, opts = {}) {
   const rng = makeRng(hash01(spec.slug || spec.titleEn || "episode") + 0.1234);
   const shots = spec.shots || [];
   const dialogue = collectDialogue(spec, timeline);
+  const narrationSegments = spec._narrationTimeline?.segments || [];
   const report = opts.report && typeof opts.report === "object" ? opts.report : null;
 
   // Score mood: audio.mood names one (or an alias such as "happy", "heist", "8bit"); "auto", or
@@ -1515,7 +1533,7 @@ export function buildSoundtrack(spec, timeline, opts = {}) {
   let mood = resolveMood(asked) || (asked === "" ? resolveMood(spec.tone) : "");
   const autoMood = !mood;
   if (autoMood) {
-    const words = [spec.titleEn, spec.titleZh, spec.title, spec.logline, spec.hook, ...storyWords(dialogue), ...beatWords(shots)].filter(Boolean);
+    const words = [spec.titleEn, spec.titleZh, spec.title, spec.logline, spec.hook, ...storyWords(dialogue), ...storyWords(narrationSegments), ...beatWords(shots)].filter(Boolean);
     mood = suggestMood(words, spec.tone || "comedy").mood;
   }
   const shotMood = shots.map(() => mood);
@@ -1557,7 +1575,10 @@ export function buildSoundtrack(spec, timeline, opts = {}) {
   };
 
   // Spoken-line windows: the score's lead melody rests inside them and the bed ducks under them.
-  const speechWin = dialogue.map((d) => [d.start - 0.2, d.end + 0.35]);
+  const speechWin = [
+    ...dialogue.map((d) => [d.start - 0.2, d.end + 0.35]),
+    ...narrationSegments.map((segment) => [segment.start - 0.2, segment.end + 0.35])
+  ];
   const speakingAt = (t) => speechWin.some(([a, b]) => t >= a && t < b);
 
   // The score, one segment per run of shots with the same mood, crossfaded where it changes.
@@ -1747,6 +1768,20 @@ export function buildSoundtrack(spec, timeline, opts = {}) {
     }
   }
 
+  let hasRecordedNarration = false;
+  const narrationAudioPath = spec._narrationTimeline?.audio?.path;
+  if (narrationAudioPath) {
+    const { left, right } = decodeAudioFileStereo(narrationAudioPath);
+    const lufs = integratedLoudness(left, right, SR);
+    const normalize = Number.isFinite(lufs) ? clamp(Math.pow(10, (VOICE_REF_LUFS - lufs) / 20), 0.05, 20) : 1;
+    const gain = clamp(Number(spec.narration?.gain ?? 1), 0, 3) * normalize;
+    for (let i = 0; i < left.length && i < n; i++) {
+      voiceL[i] += left[i] * gain;
+      voiceR[i] += right[i] * gain;
+    }
+    hasRecordedNarration = left.length > 0;
+  }
+
   // Voice-first mix. The bed (score or music file) sits low to begin with and ducks further
   // while anyone speaks: audio.duckDb (default 14 dB) under a recorded voice and about two thirds
   // of that under voice blips, with a 20 ms attack and a 300 ms release so it moves out of the way
@@ -1760,14 +1795,20 @@ export function buildSoundtrack(spec, timeline, opts = {}) {
     const depth = d.audio ? 2 : 1;
     for (let i = Math.max(0, a); i < Math.min(n, b); i++) if (duck[i] < depth) duck[i] = depth;
   }
+  for (const segment of narrationSegments) {
+    const a = Math.floor((segment.start - 0.2) * SR);
+    const b = Math.floor((segment.end + 0.35) * SR);
+    for (let i = Math.max(0, a); i < Math.min(n, b); i++) duck[i] = 2;
+  }
   const voiceGain = clamp(Number(audio.voiceGain ?? 1), 0, 3);
   // The bed's level is set against the voice: audio.musicGapLu is how far the music sits under
   // the voice between lines (default 8 LU with recorded voice, 4 LU under voice blips, which are
   // part of the cartoon sound). audio.scoreVolume, when given, sets a fixed level instead.
-  const musicGap = clamp(Number(audio.musicGapLu ?? (rec ? 8 : 4)), 0, 30);
+  const recordedVoice = Boolean(rec || hasRecordedNarration);
+  const musicGap = clamp(Number(audio.musicGapLu ?? (recordedVoice ? 8 : 4)), 0, 30);
   let musicGain = 0.6;
   if (audio.scoreVolume !== undefined) musicGain = clamp(Number(audio.scoreVolume), 0, 2);
-  else if (dialogue.length) {
+  else if (dialogue.length || hasRecordedNarration) {
     const bedL = new Float32Array(len);
     const bedR = new Float32Array(len);
     for (let i = 0; i < len; i++) {

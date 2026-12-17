@@ -71,6 +71,8 @@ import { BOUNCE_CHANNELS, buildBounceTrack } from "./spring_motion.mjs";
 import { colorway, describeLook, episodeLookSeed, isAutoTheme, resolveCastLooks, shadeRGB as lookShade, splitVariant } from "./look_kit.mjs";
 import { EXTRA_FACE_IDS, normalizeFaceId, paintExtraFace } from "./face_library.mjs";
 import { ARM_PAINTERS, CAST_LIBRARY_IDS, EXTRA_HAT_SET, LEG_PAINTERS, TORSO_PAINTERS, addBackItem, addExtraHat, castPalette, paintTorsoDetails } from "./cast_library.mjs";
+import { summarizePublishKit, writePublishKit } from "./publish_kit.mjs";
+import { loadNarrationProject } from "./narration_timeline.mjs";
 const EXTRA_FACE_SET = new Set(EXTRA_FACE_IDS);
 // Faces whose eyes are printed shut, crossed or hidden: a blink would read wrong on them.
 const NO_BLINK_FACES = new Set(["dizzy", "laugh", "joy_tears", "cry_loud", "dead", "sleeping", "yawn", "cool", "happy"]);
@@ -5191,7 +5193,8 @@ export function buildEpisodeWavBuffer(shots = [], shotDurationsOrScalar = 2.0) {
 }
 
 function readSpecFile(specPath) {
-  const spec = JSON.parse(fs.readFileSync(specPath, "utf8").replace(/^﻿/, ""));
+  let spec = JSON.parse(fs.readFileSync(specPath, "utf8").replace(/^﻿/, ""));
+  spec = loadNarrationProject(spec, path.dirname(specPath));
   // --motion overrides spec.motion for this run (the render shards read it the same way).
   const at = process.argv.indexOf("--motion");
   if (at !== -1 && process.argv[at + 1] && spec && typeof spec === "object") spec.motion = String(process.argv[at + 1]).toLowerCase();
@@ -5216,7 +5219,7 @@ const PLATE_RENDERER_VERSION = "1.13.0-depth-plates";
 
 // Spec keys only the edit stage reads (finish, captions, sound, publishing). They stay out of
 // the plate signatures, so re-grading, re-captioning or re-scoring reuses kept plates.
-const EDIT_STAGE_SPEC_KEYS = ["style", "look", "audio", "captions", "captionSpeakers", "hookText", "platform", "platforms", "safeZone", "publish", "logline"];
+const EDIT_STAGE_SPEC_KEYS = ["style", "look", "audio", "narration", "_narrationTimeline", "captions", "captionSpeakers", "hookText", "platform", "platforms", "safeZone", "publish", "logline"];
 const EDIT_STAGE_SHOT_KEYS = ["grade", "sfx", "sfxCue", "music", "titleCard", "bloom", "stickers"];
 const EDIT_STAGE_CAMERA_KEYS = ["dof", "aperture", "focus", "focusTo", "focusWindow"];
 
@@ -5498,10 +5501,10 @@ Episode options:
                      standard 360x640 plates  -> 1080x1920
                      high     540x960 plates  -> 1080x1920 (+ edge anti-aliasing)
                      ultra    720x1280 plates -> 1080x1920 (+ edge anti-aliasing)
-  --fps <n>          delivery frame rate (default 24; 30 for platforms that prefer it)
+  --fps <n>          delivery frame rate (default 24; supports up to 60)
   --render-fps <n>   faster blocking preview: animate characters at n fps (e.g. 12 = on twos);
                      the camera still moves on every frame
-  --resolution <r>   720p | 1080p | 1440p delivery override
+  --resolution <r>   720p | 1080p | 1440p | 4k delivery override (portrait 2160x3840)
   --style <s>        cinematic | clear | fuzzy   (default: spec.style or cinematic)
                      cinematic  depth of field on closer shots, bloom on highlights, film curve
                                 with split toning (tune any part in spec.look; grain is opt-in)
@@ -5779,10 +5782,9 @@ Backends (--backend):
     // check of the finished file and the posting copy. Advisory: it never fails the render.
     if (!process.argv.includes("--no-publish-kit")) {
       try {
-        const kit = await import("./publish_kit.mjs");
         const coverW = 1080;
         const coverH = 1920;
-        const { dir, report } = kit.writePublishKit({
+        const { dir, report } = writePublishKit({
           videoPath: mp4Path,
           spec: specData,
           timeline,
@@ -5798,7 +5800,7 @@ Backends (--backend):
             return { rgba, width: coverW, height: coverH, heads: actorHeadBoxes(sc, coverW, coverH) };
           }
         });
-        console.log(kit.summarizePublishKit(report));
+        console.log(summarizePublishKit(report));
         console.log(`Publish kit: ${dir}`);
       } catch (err) {
         console.warn(`WARN: publish kit skipped (${err.message}); the video itself is complete.`);
