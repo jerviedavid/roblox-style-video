@@ -57,7 +57,18 @@ test("procedural environment kits build deterministic, fully assembled set geome
   for (const kind of ENVIRONMENT_KITS) {
     const kit = buildEnvironmentKit(kind, { seed: "smoke" });
     assert.ok(kit.backdrop.parts.length > 0, `${kind} has actual renderable geometry`);
+    for (const placement of kit.backdrop.parts) {
+      assert.ok(compileAsset(placement, {}), `${kind} placement compiles in scene_kit`);
+    }
   }
+  const generatedScene = buildDeclarativeEpisodeBuilder({
+    shots: [{ environment: "cozy_cafe" }]
+  }).buildShotScene(0, 0.5, 1);
+  assert.equal(generatedScene.cam.sceneRadius, 6.5, "generated sets receive the expanded ray-march bound");
+  assert.ok(generatedScene.scene.instances.length > 0, "the location is connected to the renderer's scene instances");
+  const forestA = buildEnvironmentKit("forest", { seed: "episode-one" });
+  const forestB = buildEnvironmentKit("forest", { seed: "episode-two" });
+  assert.notDeepEqual(forestA.backdrop.parts, forestB.backdrop.parts, "different seeds vary natural dressing");
 });
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
