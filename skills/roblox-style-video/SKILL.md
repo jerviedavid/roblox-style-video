@@ -240,7 +240,7 @@ Choose the rendering backend that fits your environment and fidelity target:
 
 ### Import a complete GLB environment
 
-Put `suburban_house_environment.glb` in `assets/environments/`, then select it in the episode spec:
+Put `suburban_house_environment.glb` in `assets/environments/`, then select it in the episode spec. For one GLB, the legacy form is still supported:
 
 ```json
 {
@@ -257,7 +257,57 @@ Put `suburban_house_environment.glb` in `assets/environments/`, then select it i
 }
 ```
 
-A shot-level `environment.glb` can override the episode environment. You can also pass `--environment-glb <path>` to override the selected GLB for the whole render. The default `backdrop: "suburban_house"` resolves to `assets/environments/suburban_house_environment.glb`. Relative GLB paths are resolved from the episode file first, then the project root. The environment `offset` uses project coordinates (+X right, +Y up, +Z toward camera); the default vertical offset aligns the set floor with the Roblox character foot plane.
+### Compose a scene from multiple GLBs
+
+Use `environment.assets[]` to place multiple GLB files in one scene. Reuse a GLB path with different IDs to create multiple instances of the same prop:
+
+```json
+{
+  "environment": {
+    "assets": [
+      {
+        "id": "house",
+        "glb": "assets/environments/suburban_house_environment.glb",
+        "position": [0, -0.86, 0],
+        "rotation": [0, 0, 0],
+        "scale": 1.0
+      },
+      {
+        "id": "car",
+        "glb": "assets/vehicles/sports_car.glb",
+        "position": [3, -0.86, 1.2],
+        "rotation": [0, -25, 0],
+        "scale": 1.0
+      },
+      {
+        "id": "tree-left",
+        "glb": "assets/props/oak_tree.glb",
+        "position": [-7, -0.86, -2],
+        "rotation": [0, 15, 0],
+        "scale": [1.2, 1.2, 1.2]
+      },
+      {
+        "id": "tree-right",
+        "glb": "assets/props/oak_tree.glb",
+        "position": [7, -0.86, -2],
+        "rotation": [0, -10, 0],
+        "scale": 1.1
+      }
+    ],
+    "camera": {
+      "position": [0, 4.0, 10.5],
+      "target": [0, 2.0, -1.4],
+      "fovFactor": 2.0
+    }
+  }
+}
+```
+
+Each asset has its own stable `id`, GLB path, `position`, `rotation`, and `scale`. Positions use project coordinates (+X right, +Y up, +Z toward camera). Rotations are degrees about project X/Y/Z; Y is the upright yaw axis. Scale accepts one positive number or three positive axis values. Relative paths resolve from the episode file first, then the project root. Each GLB is imported as a separate hierarchy with its material setup retained.
+
+Episode and shot-level `assets[]` lists merge by ID: a matching shot ID updates that episode asset, while a new ID adds another placement. Use `"replaceAssets": true` on a shot's `environment` to replace the episode's complete asset list, or `"removeAssets": ["tree-right"]` to remove selected IDs for that shot. The older shot-level single-GLB overrides continue to work. The CLI option `--environment-glb <path>` overrides the whole scene with one GLB. The default `backdrop: "suburban_house"` resolves to `assets/environments/suburban_house_environment.glb` when no explicit environment assets are supplied.
+
+See `examples/environment-composition/scene.json` and `assets/environments/README.md` for the complete schema. Replace example car/tree paths with GLB files that exist in your own asset folders.
 
 The generated suburban house is a stylized-realistic exterior set with PBR material factors. It is not a photogrammetric or fully image-textured photorealistic environment, and it does not include an interior walkthrough.
 
