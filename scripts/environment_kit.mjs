@@ -111,7 +111,7 @@ function cafeSet(r) {
       sphere(0.43,[x,0.92,0.55],choose(r,["#4f8b61","#548e70","#668f54"]),"matte")
     ])
   ];
-  return { description:"A complete warm neighbourhood café frontage with gabled roof, framed glass windows, signage, outdoor tables, chairs and planters.", sky:["#79b8df","#f6d9b4"], floor:{style:"plaza_pavers",colors:["#b8a991","#a99b84"]}, base:"none", parts:[asset("cafe_facade",parts,[0,0,-4.25])] };
+  return { description:"A complete warm neighbourhood café frontage with gabled roof, framed glass windows, signage, outdoor tables, chairs and planters.", sky:["#79b8df","#f6d9b4"], floor:{style:"plaza_pavers",colors:["#b8a991","#a99b84"]}, base:"none", parts:[asset("cafe_facade",parts,[0,0,-3.65])] };
 }
 function houseSet() {
   const parts = [
@@ -143,30 +143,30 @@ function parkSet(r) {
 function forestSet(r) {
   const parts=[];
   for(let i=0;i<12;i++){
-    const x=-5+(i%6)*2;
-    const z=-3.8-Math.floor(i/6)*2.2;
+    const x=-3.3+(i%6)*1.32;
+    const z=-3.15-Math.floor(i/6)*0.95;
     parts.push(asset("forest_tree_"+i,treeParts("#68452e",choose(r,["#315f45","#3c754a","#527c49"])),[x+(r()-.5)*.35,0,z]));
   }
   for(let i=0;i<6;i++) parts.push(asset("forest_fern_"+i,[
     ...[-1,0,1].map((x)=>({shape:"ellipsoid",size:[0.25,0.5,0.1],at:[x*.16,0.28,Math.abs(x)*.06],rotate:[0,0,x*25],color:"#5d9a5e",material:"matte"}))
-  ],[-4.4+i*1.75,0,-1.7]));
+  ],[-3.6+i*1.44,0,-1.7]));
   parts.push(box([0.9,0.08,4.5],[0,0.04,-0.6],"#c5a678","stone"));
   return {description:"A layered woodland clearing with varied forest trees, visible trunks, canopy clusters, ferns and a winding earth path.",sky:["#6e9d9a","#c9d7b4"],floor:{style:"grass_lawn",colors:["#557d4e","#496e45"]},base:"none",parts};
 }
 function classroomSet() {
   const parts=[
-    box([6.4,3.6,0.2],[0,1.8,-4.2],"#e6d8bd","matte"),
-    box([2.45,1.25,0.12],[0,2.15,-4.03],"#315c55","matte"),
-    box([2.2,0.08,0.08],[0,1.48,-3.94],"#b88955","wood"),
+    box([6.4,3.6,0.2],[0,1.8,-3.82],"#e6d8bd","matte"),
+    box([2.45,1.25,0.12],[0,2.15,-3.65],"#315c55","matte"),
+    box([2.2,0.08,0.08],[0,1.48,-3.56],"#b88955","wood"),
     ...[-2.5,2.5].map(x=>[
-      ...windowFrame(x,2.15,-4.02,1.15,1.6,"#f2eee1","#8bc7db"),
-      box([1.35,0.16,0.15],[x,1.22,-3.95],"#8d6848","wood")
+      ...windowFrame(x,2.15,-3.64,1.15,1.6,"#f2eee1","#8bc7db"),
+      box([1.35,0.16,0.15],[x,1.22,-3.57],"#8d6848","wood")
     ]).flat(),
     ...[-2.0,0,2.0].flatMap(x=>[
       box([1.15,0.14,0.62],[x,0.72,-1.5],"#a6784f","wood"),
       ...[-0.4,0.4].map(dx=>box([0.08,0.68,0.08],[x+dx,0.34,-1.5],"#4b5557","metal"))
     ]),
-    box([1.0,0.65,0.08],[0,1.0,-3.78],"#e8e4d8","matte")
+    box([1.0,0.65,0.08],[0,1.0,-3.4],"#e8e4d8","matte")
   ];
   return {description:"A complete classroom interior with painted back wall, chalkboard, framed side windows, teacher desk, student desks and chairs.",sky:["#8db9d2","#e4d4b7"],floor:{style:"wood_planks",colors:["#b98d62","#a77a53"]},base:"none",parts};
 }
@@ -181,21 +181,21 @@ function streetSet(r) {
       ...facade({width:3.1,height:2.8,wall:"#d9c8b1",roof:"#536b71",trim:"#f2eadb",door:"#526d61"}),
       box([1.8,0.48,0.1],[0,2.1,0.2],"#35555c","matte"),
       box([1.55,0.12,0.05],[0,2.1,0.28],"#f4d18d","matte")
-    ],[0,0,-6.3])
+    ],[0,0,-3.78])
   ];
   return {description:"A cinematic suburban street with asphalt roadway, curb, painted lane marks, pedestrian lamps, trees and a detailed shopfront.",sky:["#6ca9d4","#efc6a0"],floor:{style:"asphalt_street",colors:["#50575d","#454b50"]},base:"none",parts};
 }
 function bedroomSet() {
   const parts=[
-    box([6.2,3.5,0.18],[0,1.75,-4],"#c8b6a7","matte"),
-    box([1.15,2.1,0.08],[-2.25,1.95,-3.88],"#8c6650","wood"),
-    ...windowFrame(-2.25,2.05,-3.79,0.88,1.15,"#f3e7d5","#82c7db"),
+    box([6.2,3.5,0.18],[0,1.75,-3.82],"#c8b6a7","matte"),
+    box([1.15,2.1,0.08],[-2.25,1.95,-3.7],"#8c6650","wood"),
+    ...windowFrame(-2.25,2.05,-3.61,0.88,1.15,"#f3e7d5","#82c7db"),
     box([2.35,0.5,1.2],[0,0.38,-1.9],"#6e526f","fabric"),
     box([2.0,0.1,1.0],[0,0.68,-1.92],"#d9c2aa","fabric"),
     box([0.85,0.52,0.85],[-1.35,0.42,-1.9],"#92755d","wood"),
     box([0.85,0.52,0.85],[1.35,0.42,-1.9],"#92755d","wood"),
-    box([1.1,1.55,0.1],[2.35,0.85,-3.82],"#98745b","wood"),
-    ...[-0.3,0.3].map(x=>box([0.1,1.3,0.12],[2.35+x,0.85,-3.68],"#dfc5a4","wood")),
+    box([1.1,1.55,0.1],[2.35,0.85,-3.64],"#98745b","wood"),
+    ...[-0.3,0.3].map(x=>box([0.1,1.3,0.12],[2.35+x,0.85,-3.5],"#dfc5a4","wood")),
     cylinder(0.16,0.32,[0,0.94,-1.0],"#d39b62","ceramic")
   ];
   return {description:"A warm, lived-in bedroom with a full feature wall, framed window, double bed, layered bedding, nightstands and wardrobe.",sky:["#809fc0","#e8c6a4"],floor:{style:"wood_planks",colors:["#9b775c","#8c694f"]},base:"none",parts};
@@ -242,7 +242,7 @@ export function inferEnvironmentKit(text = "") {
   const groups=[
     ["classroom",/classroom|school|teacher|student|chalkboard/],
     ["bedroom",/bedroom|sleep|bed|wardrobe|wake up/],
-    ["cozy_cafe",/cafe|coffee|espresso|restaurant|diner|bakery/],
+    ["cozy_cafe",/cafe|café|coffee|espresso|restaurant|diner|bakery/],
     ["suburban_house",/house|home|front door|living room|suburb/],
     ["city_street",/street|road|sidewalk|traffic|city|shop/],
     ["forest",/forest|woods|woodland|jungle|trail|cave entrance/],
