@@ -1357,7 +1357,7 @@ def _environment_asset_entries(value, prefix):
     if not isinstance(value, dict):
         return []
     if isinstance(value.get("assets"), list):
-        return [dict(item) for item in value["assets"] if isinstance(item, (dict, str))]
+        return [dict(item) if isinstance(item, dict) else item for item in value["assets"] if isinstance(item, (dict, str))]
     if value.get("glb") or value.get("path") or value.get("asset"):
         return [dict(value)]
     return []
