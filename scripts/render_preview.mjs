@@ -73,6 +73,7 @@ import { EXTRA_FACE_IDS, normalizeFaceId, paintExtraFace } from "./face_library.
 import { ARM_PAINTERS, CAST_LIBRARY_IDS, EXTRA_HAT_SET, LEG_PAINTERS, TORSO_PAINTERS, addBackItem, addExtraHat, castPalette, paintTorsoDetails } from "./cast_library.mjs";
 import { summarizePublishKit, writePublishKit } from "./publish_kit.mjs";
 import { loadNarrationProject } from "./narration_timeline.mjs";
+import { buildEnvironmentKit, ENVIRONMENT_KITS, inferEnvironmentKit } from "./environment_kit.mjs";
 const EXTRA_FACE_SET = new Set(EXTRA_FACE_IDS);
 // Faces whose eyes are printed shut, crossed or hidden: a blink would read wrong on them.
 const NO_BLINK_FACES = new Set(["dizzy", "laugh", "joy_tears", "cry_loud", "dead", "sleeping", "yawn", "cool", "happy"]);
@@ -4825,11 +4826,24 @@ export function buildDeclarativeEpisodeBuilder(specData = {}) {
     const shot = specData.shots[sIdx] || {};
     const backdrop = shot.backdrop || specData.backdrop || "studio";
     const customSet = resolveCustomBackdrop(backdrop, specData);
-    const baseBackdrop = customSet ? String(customSet.base || "none") : backdrop;
+    // A named or naturally described location can resolve to a complete deterministic set.
+    // Explicit spec.backdrops always wins, so existing authored sets remain unchanged.
+    const environmentHint = [shot.environment, shot.location, shot.setting, shot.description, shot.action, backdrop]
+      .filter((v) => typeof v === "string" && v.trim()).join(" ");
+    const directEnvironment = String(shot.environment || shot.location || backdrop).toLowerCase().replace(/[\\s-]+/g, "_");
+    const environmentId = ENVIRONMENT_KITS.includes(directEnvironment) ? directEnvironment : inferEnvironmentKit(environmentHint);
+    const generatedSet = !customSet && environmentId
+      ? buildEnvironmentKit(environmentId, {
+          seed: `${specData.environmentSeed ?? specData.seed ?? specData.title ?? "episode"}:${environmentId}`,
+          density: specData.look?.environmentDensity ?? 1
+        }).backdrop
+      : null;
+    const activeSet = customSet || generatedSet;
+    const baseBackdrop = activeSet ? String(activeSet.base || "none") : backdrop;
     const tLocal = tSec === null || tSec === undefined ? phase * (shotDurations[sIdx] || 3) : Number(tSec);
     let cam = resolveDeclarativeCamera(shot, baseBackdrop, phase);
-    if (customSet) {
-      const env = customBackdropEnv(customSet);
+    if (activeSet) {
+      const env = customBackdropEnv(activeSet);
       const camSpecRaw = shot.camera && typeof shot.camera === "object" ? shot.camera : {};
       cam = { ...cam };
       for (const [k, v] of Object.entries(env)) if (camSpecRaw[k] === undefined) cam[k] = v;
@@ -4838,7 +4852,7 @@ export function buildDeclarativeEpisodeBuilder(specData = {}) {
     // Free-form set pieces: the custom set's wall/parts, spec.dressing and asset props.
     const floorY = cam.floorY === null || cam.floorY === undefined ? FLOOR_Y : cam.floorY;
     const placementDefs = [
-      ...(customSet ? customBackdropPlacements(customSet) : []),
+      ...(activeSet ? customBackdropPlacements(activeSet) : []),
       ...dressingFor(specData, shot, sIdx, backdrop),
       ...(Array.isArray(shot.props) ? shot.props.filter((pr) => isAssetPlacement(pr, assetLib)) : [])
     ];
@@ -4855,8 +4869,8 @@ export function buildDeclarativeEpisodeBuilder(specData = {}) {
         extraTargets.set(key, v3(c[0], c[1], c[2]));
       }
     });
-    if (customSet && customSet.landmarks && typeof customSet.landmarks === "object") {
-      for (const [k, arr] of Object.entries(customSet.landmarks)) {
+    if (activeSet && activeSet.landmarks && typeof activeSet.landmarks === "object") {
+      for (const [k, arr] of Object.entries(activeSet.landmarks)) {
         if (Array.isArray(arr)) extraTargets.set(k, v3(Number(arr[0]) || 0, (Number(arr[1]) || 0) + floorY, Number(arr[2]) || 0));
       }
     }
