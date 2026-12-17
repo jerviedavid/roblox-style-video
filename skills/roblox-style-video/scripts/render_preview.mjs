@@ -5213,9 +5213,27 @@ function profileOverridesFromArgv(argv) {
 function plateName(prefix, s, k) {
   return `${prefix}_s${String(s).padStart(3, "0")}_p${String(k).padStart(4, "0")}.png`;
 }
+/** Convert the existing edit timeline into the exact PNG frames that Blender must render. */
+export function buildBlenderPlatePlan(prefix, timeline, profile) {
+  const frames = [];
+  for (const shot of timeline.shots || []) {
+    const duration = Math.max(0.001, Number(shot.dur) || 0.001);
+    for (let index = 0; index < (shot.plateTimes || []).length; index++) {
+      const seconds = Number(shot.plateTimes[index]) || 0;
+      frames.push({
+        shotIndex: Number(shot.index),
+        phase: clamp(seconds / duration, 0, 1),
+        seconds,
+        filename: plateName(prefix, shot.index, index)
+      });
+    }
+  }
+  return { width: profile.renderW, height: profile.renderH, renderFps: profile.renderFps, frames };
+}
+
 
 // Bump when the renderer output changes so kept plates (--keep-tmp) are re-rendered.
-const PLATE_RENDERER_VERSION = "1.13.0-depth-plates";
+const PLATE_RENDERER_VERSION = "1.14.2-glb-blender-plates";
 
 // Spec keys only the edit stage reads (finish, captions, sound, publishing). They stay out of
 // the plate signatures, so re-grading, re-captioning or re-scoring reuses kept plates.
@@ -5247,7 +5265,7 @@ function plateShotKey(shot = {}) {
  * profile, global spec, the shot and its predecessor, exact plate times) makes sure a kept
  * plate is only reused when it would render identically; stale shots are cleared.
  */
-function syncPlateManifest(tmpRoot, prefix, specData, timeline, profile, extraDirs = []) {
+function syncPlateManifest(tmpRoot, prefix, specData, timeline, profile, extraDirs = [], backend = "sdf", environmentGlb = "") {
   const manifestPath = path.join(tmpRoot, "plates_manifest.json");
   let prev = {};
   try {
@@ -5257,7 +5275,7 @@ function syncPlateManifest(tmpRoot, prefix, specData, timeline, profile, extraDi
   }
   const { shots: _ignored, ...globalSpec } = specData;
   for (const key of EDIT_STAGE_SPEC_KEYS) delete globalSpec[key];
-  const globalKey = JSON.stringify({ v: PLATE_RENDERER_VERSION, W: profile.renderW, H: profile.renderH, steps: profile.maxSteps, aa: profile.aa, adaptive: profile.adaptive, spec: globalSpec });
+  const globalKey = JSON.stringify({ v: PLATE_RENDERER_VERSION, backend, environmentGlb, W: profile.renderW, H: profile.renderH, steps: profile.maxSteps, aa: profile.aa, adaptive: profile.adaptive, spec: globalSpec });
   const globalSig = crypto.createHash("sha1").update(globalKey).digest("hex");
   const next = { version: PLATE_RENDERER_VERSION, global: globalSig, shots: {} };
   const existing = fs.existsSync(tmpRoot) ? fs.readdirSync(tmpRoot) : [];
@@ -5506,6 +5524,7 @@ Episode options:
                      the camera still moves on every frame
   --resolution <r>   720p | 1080p | 1440p | 4k delivery override (portrait 2160x3840)
   --style <s>        cinematic | clear | fuzzy   (default: spec.style or cinematic)
+  --environment-glb  override the episode/per-shot GLB environment path for Blender
                      cinematic  depth of field on closer shots, bloom on highlights, film curve
                                 with split toning (tune any part in spec.look; grain is opt-in)
                      clear      sharp, promotional finish
@@ -5531,8 +5550,8 @@ Episode options:
 Backends (--backend):
   sdf      zero-dependency built-in Node.js SDF renderer (default; the director / edit pipeline)
   blender  true 3D polygon-mesh renderer via local Blender 4.2+/5.x (scripts/render_blender.py):
-           the built-in showcase, and episode keyframe stills with --shots-only. Episode videos
-           (camera moves, acting, every-frame animation) are edited from SDF plates.
+           renders episode keyframes and every edit-timeline plate, including imported GLB
+           environments. The existing editor still handles transitions, captions, audio and MP4 export.
   auto     Blender if installed, otherwise sdf`);
     process.exit(0);
   }
@@ -5580,16 +5599,15 @@ Backends (--backend):
 
     fs.mkdirSync(outDir, { recursive: true });
     fs.mkdirSync(tmpRoot, { recursive: true });
-    if (activeBackend === "blender") {
-      if (process.argv.includes("--shots-only")) {
-        const blenderScript = path.join(ROOT, "scripts", "render_blender.py");
-        const bArgs = ["-b", "--factory-startup", "--python", blenderScript, "--", "--mode", "spec", "--spec", absSpec, "--raw-dir", tmpRoot, "--out-dir", outDir, "--style", getRenderStyle(), "--shots-only"];
-        console.log(`Rendering true 3D polygon-mesh Roblox keyframes via Blender: ${blenderExe}`);
-        execFileSync(blenderExe, bArgs, { stdio: "inherit" });
-        console.log(`Blender keyframe stills written to ${tmpRoot}`);
-        process.exit(0);
-      }
-      console.warn("WARN: the Blender backend renders keyframe stills (--shots-only); editing the episode video from SDF plates.");
+    const environmentGlbArg = getArg("--environment-glb");
+    if (activeBackend === "blender" && process.argv.includes("--shots-only")) {
+      const blenderScript = path.join(ROOT, "scripts", "render_blender.py");
+      const bArgs = ["-b", "--factory-startup", "--python", blenderScript, "--", "--mode", "spec", "--spec", absSpec, "--raw-dir", tmpRoot, "--out-dir", outDir, "--style", getRenderStyle(), "--shots-only"];
+      if (environmentGlbArg) bArgs.push("--environment-glb", path.resolve(environmentGlbArg));
+      console.log(`Rendering true 3D polygon-mesh Roblox keyframes via Blender: ${blenderExe}`);
+      execFileSync(blenderExe, bArgs, { stdio: "inherit" });
+      console.log(`Blender keyframe stills written to ${tmpRoot}`);
+      process.exit(0);
     }
     const slug = (specData.slug || path.basename(absSpec, path.extname(absSpec))).replace(/[^a-z0-9_-]/gi, "_");
     const { shotDurations } = computeEpisodeTimingPlan(specData);
@@ -5597,7 +5615,7 @@ Backends (--backend):
     const timeline = buildEditTimeline(specData, shotDurations, profile);
     const plateTotal = timeline.shots.reduce((acc, e) => acc + e.plateCount, 0);
     const workers = clamp(Number(getArg("--workers")) || Math.min(8, Math.max(1, os.cpus().length - 1)), 1, 16);
-    const stale = syncPlateManifest(tmpRoot, slug, specData, timeline, profile, [path.join(outDir, "avatars")]);
+    const stale = syncPlateManifest(tmpRoot, slug, specData, timeline, profile, [path.join(outDir, "avatars")], activeBackend, environmentGlbArg || "");
     if (stale > 0) console.log(`Cleared ${stale} stale plates / keyframes (spec, profile or renderer changed)`);
     console.log(
       `Rendering "${slug}": ${timeline.shots.length} shots, ${timeline.totalSec.toFixed(1)}s, ${plateTotal} plates ` +
@@ -5608,16 +5626,31 @@ Backends (--backend):
     for (const flag of ["--quality", "--fps", "--render-fps", "--resolution", "--motion"]) {
       if (getArg(flag)) passthrough.push(flag, getArg(flag));
     }
-    await Promise.all(
-      Array.from({ length: workers }, (_, i) => {
-        return new Promise((resolve, reject) => {
-          const args = [process.argv[1], "--spec", absSpec, "--out-dir", outDir, "--raw-dir", tmpRoot, "--shard", `${i}/${workers}`, ...passthrough];
-          if (force) args.push("--force");
-          const child = spawn(process.execPath, args, { stdio: "inherit" });
-          child.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`Custom shard ${i} exited ${code}`))));
-        });
-      })
-    );
+    if (activeBackend === "blender") {
+      const blenderScript = path.join(ROOT, "scripts", "render_blender.py");
+      const plan = buildBlenderPlatePlan(slug, timeline, profile);
+      const planPath = path.join(tmpRoot, `${slug}_blender_plate_plan.json`);
+      fs.writeFileSync(planPath, JSON.stringify(plan, null, 2), "utf8");
+      const bArgs = [
+        "-b", "--factory-startup", "--python", blenderScript, "--",
+        "--mode", "spec", "--spec", absSpec, "--raw-dir", tmpRoot, "--out-dir", outDir,
+        "--style", getRenderStyle(), "--plate-plan", planPath
+      ];
+      if (environmentGlbArg) bArgs.push("--environment-glb", path.resolve(environmentGlbArg));
+      console.log(`Rendering ${plan.frames.length} full 3D Blender plates (${profile.renderW}x${profile.renderH})`);
+      execFileSync(blenderExe, bArgs, { stdio: "inherit" });
+    } else {
+      await Promise.all(
+        Array.from({ length: workers }, (_, i) => {
+          return new Promise((resolve, reject) => {
+            const args = [process.argv[1], "--spec", absSpec, "--out-dir", outDir, "--raw-dir", tmpRoot, "--shard", `${i}/${workers}`, ...passthrough];
+            if (force) args.push("--force");
+            const child = spawn(process.execPath, args, { stdio: "inherit" });
+            child.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`Custom shard ${i} exited ${code}`))));
+          });
+        })
+      );
+    }
     console.log(`Plates rendered in ${((Date.now() - renderStart) / 60000).toFixed(1)} min`);
 
     const { castEntries, buildShotScene } = buildDeclarativeEpisodeBuilder(specData);
