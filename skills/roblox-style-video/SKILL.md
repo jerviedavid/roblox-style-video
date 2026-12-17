@@ -71,6 +71,33 @@ Default assumptions when unspecified:
 - **UTF-8 file safety**: Always pass `--out <file>` to `avatar_spec.mjs`, `shot_compiler.mjs`, and `drift_check.mjs` instead of shell `>` redirection (which writes UTF-16 LE BOM in Windows PowerShell).
 - **Aspect ratio & pacing**: `9:16` vertical, `quality: standard` (360×640 animation plates, characters and camera animated on every delivered frame, delivered as 1080×1920 H.264 24 fps with captions, score, SFX and -14 LUFS audio). Use `--quality draft` for fast timing reviews and `high` for the final upload. Choose the number and length of shots from the story, not a fixed sequence.
 
+## Rich Procedural Environments / 丰富的程序化场景
+
+Use `scripts/environment_kit.mjs` for complete location sets rather than relying on a blank gradient or a single wall. The local renderer can automatically build a deterministic set when a shot has an `environment`, `location`, or recognizable `backdrop` value. Current kits include:
+
+- `suburban_house`: detailed gabled façade, framed windows, shutters, flower boxes, entry door, trees and lawn.
+- `cozy_cafe`: café frontage, roof, windows, signage, outdoor tables, chairs and planters.
+- `classroom`: chalkboard, framed windows, teacher area, student desks and chairs.
+- `bedroom`: feature wall, window, bed with layered bedding, nightstands and wardrobe.
+- `city_street`: asphalt, curb, road markings, street lamps, trees and storefront.
+- `park`: tree canopy clusters, trunks, benches, lamps and flower beds.
+- `forest`: layered woodland trees, trunks, ferns and a winding path.
+
+Set `environmentSeed` at episode level to keep the same location design consistent across shots. `look.environmentDensity` can scale the set dressing (default `1`). Explicit `spec.backdrops` definitions take precedence and remain fully supported. Examples:
+
+```json
+{
+  "environmentSeed": "my-episode",
+  "shots": [
+    { "environment": "cozy_cafe", "backdrop": "studio", "action": "Momo enters the café" },
+    { "environment": "city_street", "action": "Momo runs down the street" },
+    { "location": "forest trail", "action": "Momo discovers a hidden path" }
+  ]
+}
+```
+
+The environment kit is a procedural geometry layer for the existing SDF renderer, not a photorealism switch or an AI image background. It creates coherent, multi-part Roblox-style sets using supported 3D primitives; render at `high` or `ultra` for the best detail the current renderer can produce.
+
 ## 1 to 2 Minute Episodes: Script to Director to Render / 长短剧：从剧本到导演分镜与渲染
 
 Long shorts fail when every beat is one static slot. Write the story as beats and let the director pick coverage, camera, blocking, rhythm and sound, then render or send the shots to an external engine:
