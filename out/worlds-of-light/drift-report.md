@@ -1,0 +1,43 @@
+# Package Drift Audit: `WARN`
+
+- **Geometry Gates (1–8)**: `PASS`
+- **Acting & Readability Gates (9–10)**: `WARN`
+- **Cinematic Grammar Gate (11)**: `WARN`
+  - WARN Hook / 黄金三秒: First shot lasts 3.6s; the hook should land within 3 s.
+  - WARN Shot Variety / 景别变化: 1 distinct shot sizes, longest same-size run 25. Mix wide / medium / close coverage.
+- **Shareability Gate (12, advisory)**: `WARN`
+  - WARN Hook Text / 钩子文字: No hookText. One line on screen in the first seconds tells a muted viewer what the video is about.
+  - WARN Pacing / 换画面频率: Median shot length is 3.6s. Hits changed the picture every 1.4-2.6 s; split long shots into coverage.
+  - WARN Places / 场景集中度: 18 places in 25 shots; only 29% of cuts stay in the same place. Hits kept 49-83%: tell the story in fewer places and revisit them.
+  - INFO Cast / 角色数量: 68 cast members. Hits were carried by one hero and one or two partners; the rest stay background.
+  - INFO Ending / 结尾互动: The ending does not invite a reply. End on a question that fits the story, or a reason to wait for part 2.
+- **Story Arc Gate (13, advisory)**: `N/A`
+- Shots: `25` (Unique actions: `25`)
+- Duplicate shots: `0`
+- Constraint violations: `0`
+
+- Shot shot_01: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_02: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_03: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_04: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_05: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_06: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_07: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_08: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_09: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_10: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_11: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_12: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_13: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_14: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_15: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_16: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_17: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_18: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_19: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_20: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_21: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_22: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_23: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_24: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]
+- Shot shot_25: **WARN** (Geometry: `PASS`, Acting: `WARN`) [WARN: Performance & Interaction Completeness / 表演关系完整性]

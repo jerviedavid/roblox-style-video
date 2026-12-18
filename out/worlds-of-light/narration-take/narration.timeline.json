@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "duration": 20.76,
+  "timingSource": "synthesized-clips",
+  "audio": {
+    "path": "narration.wav",
+    "provider": "chatterbox",
+    "voice": "chipmunk",
+    "language": "en"
+  },
+  "segments": [
+    {
+      "text": "The festival light was fading, so Noob set out to save it.",
+      "id": "opening",
+      "type": "narration",
+      "pauseAfterMs": 0,
+      "start": 0.0,
+      "end": 2.96
+    },
+    {
+      "text": "Across the city, new friends joined the search.",
+      "id": "first_friends",
+      "type": "narration",
+      "pauseAfterMs": 0,
+      "start": 2.96,
+      "end": 5.64
+    },
+    {
+      "text": "The little spark traveled through towers, rooms, and sky.",
+      "id": "journey",
+      "type": "narration",
+      "pauseAfterMs": 0,
+      "start": 5.64,
+      "end": 8.96
+    },
+    {
+      "text": "But even with so many helpers, the light grew weaker.",
+      "id": "trouble",
+      "type": "narration",
+      "pauseAfterMs": 0,
+      "start": 8.96,
+      "end": 12.24
+    },
+    {
+      "text": "Noob carried it through dark halls and dangerous places.",
+      "id": "courage",
+      "type": "narration",
+      "pauseAfterMs": 0,
+      "start": 12.24,
+      "end": 15.16
+    },
+    {
+      "text": "Everywhere they went, friends kept hope alive.",
+      "id": "hope",
+      "type": "narration",
+      "pauseAfterMs": 0,
+      "start": 15.16,
+      "end": 17.56
+    },
+    {
+      "text": "At last, together, they brought the festival light back.",
+      "id": "ending",
+      "type": "narration",
+      "pauseAfterMs": 0,
+      "start": 17.56,
+      "end": 20.76
+    }
+  ]
+}

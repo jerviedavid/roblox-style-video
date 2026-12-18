@@ -1,0 +1,18 @@
+{
+  "slug": "worlds_of_light_voice",
+  "narration": {
+    "enabled": true,
+    "provider": "chatterbox",
+    "voiceId": "chipmunk",
+    "language": "en",
+    "segments": [
+      { "id": "opening", "text": "The festival light was fading, so Noob set out to save it." },
+      { "id": "first_friends", "text": "Across the city, new friends joined the search." },
+      { "id": "journey", "text": "The little spark traveled through towers, rooms, and sky." },
+      { "id": "trouble", "text": "But even with so many helpers, the light grew weaker." },
+      { "id": "courage", "text": "Noob carried it through dark halls and dangerous places." },
+      { "id": "hope", "text": "Everywhere they went, friends kept hope alive." },
+      { "id": "ending", "text": "At last, together, they brought the festival light back." }
+    ]
+  }
+}

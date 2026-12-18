@@ -1,0 +1,23 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Microsoft YaHei,86,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,-1,0,0,0,100,100,1,0,1,7,3,2,173,173,480,1
+Style: CaptionLat,Microsoft YaHei,69,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,-1,0,0,0,100,100,0,0,1,6,3,2,173,173,480,1
+Style: CaptionEn,Microsoft YaHei,52,&H00F1F5F9,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,5,2,2,173,173,480,1
+Style: BubbleBox,Microsoft YaHei,20,&H00FFFFFF,&H00FFFFFF,&H00303030,&H64000000,0,0,0,0,100,100,0,0,1,3,4,7,0,0,0,1
+Style: BubbleText,Microsoft YaHei,58,&H00262626,&H00262626,&H00FFFFFF,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: Title,Microsoft YaHei,108,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,2,0,1,8,4,5,40,40,0,1
+Style: TitleSub,Microsoft YaHei,54,&H00E2E8F0,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,5,0,5,40,40,0,1
+Style: Hook,Microsoft YaHei,90,&H0015CCFA,&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,9,4,8,173,173,230,1
+Style: Bar,Microsoft YaHei,20,&H0015CCFA,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Sticker,Microsoft YaHei,96,&H0015CCFA,&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,10,6,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

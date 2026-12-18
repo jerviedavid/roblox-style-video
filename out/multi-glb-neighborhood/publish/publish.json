@@ -1,0 +1,255 @@
+{
+  "kitVersion": 1,
+  "title": "multi-glb-neighborhood",
+  "lang": "en",
+  "video": "C:\\Users\\jmonteja\\roblox-style-video\\out\\multi-glb-neighborhood\\multi-glb-neighborhood.mp4",
+  "cover": {
+    "shotId": "shot_02",
+    "tSec": 4.65,
+    "reasonEn": "the clearest frame of the cut",
+    "reasonZh": "全片最清楚的一帧",
+    "native": true,
+    "title": "",
+    "titlePosition": null,
+    "width": 1080,
+    "height": 1920,
+    "explicit": false
+  },
+  "delivery": {
+    "status": "PASS",
+    "checks": [
+      {
+        "id": "format",
+        "gate": "Format / 画面格式",
+        "status": "PASS",
+        "reasonEn": "h264 yuv420p, 1080x1920 at 24 fps.",
+        "reasonZh": "h264 yuv420p，1080x1920，24 帧。",
+        "at": []
+      },
+      {
+        "id": "colour",
+        "gate": "Colour / 色彩标记",
+        "status": "PASS",
+        "reasonEn": "Tagged BT.709, limited range.",
+        "reasonZh": "已标记 BT.709（有限范围）。",
+        "at": []
+      },
+      {
+        "id": "faststart",
+        "gate": "Fast Start / 快速起播",
+        "status": "PASS",
+        "reasonEn": "The index is at the front of the file: it plays while it loads.",
+        "reasonZh": "索引在文件开头，边下边播。",
+        "at": []
+      },
+      {
+        "id": "audio",
+        "gate": "Audio Format / 音频格式",
+        "status": "PASS",
+        "reasonEn": "aac, 2 channels, 48000 Hz.",
+        "reasonZh": "aac，2 声道，48000 Hz。",
+        "at": []
+      },
+      {
+        "id": "loudness",
+        "gate": "Loudness / 响度",
+        "status": "PASS",
+        "reasonEn": "-14.2 LUFS integrated, true peak -1.9 dBFS.",
+        "reasonZh": "响度 -14.2 LUFS，真峰值 -1.9 dBFS。",
+        "at": []
+      },
+      {
+        "id": "silence",
+        "gate": "Silence / 静音段",
+        "status": "PASS",
+        "reasonEn": "No silent stretch: there is sound under the whole cut.",
+        "reasonZh": "没有静音段，全程有声音。",
+        "at": []
+      },
+      {
+        "id": "black",
+        "gate": "Black Frames / 黑帧",
+        "status": "PASS",
+        "reasonEn": "No unplanned black frames.",
+        "reasonZh": "没有计划外的黑帧。",
+        "at": []
+      },
+      {
+        "id": "frozen",
+        "gate": "Frozen Picture / 画面静止",
+        "status": "PASS",
+        "reasonEn": "The picture keeps moving.",
+        "reasonZh": "画面一直在动。",
+        "at": []
+      },
+      {
+        "id": "exposure",
+        "gate": "Brightness / 明暗",
+        "status": "PASS",
+        "reasonEn": "Mean brightness 0.56, saturation 0.58.",
+        "reasonZh": "平均亮度 0.56，饱和度 0.58。",
+        "at": []
+      },
+      {
+        "id": "opening",
+        "gate": "Opening 1.5 s / 开场 1.5 秒",
+        "status": "PASS",
+        "reasonEn": "A face reads from 0.0s (head 43% of the frame height).",
+        "reasonZh": "0.0s 起就能看清脸（头占画面高度 43%）。",
+        "at": []
+      },
+      {
+        "id": "captionFace",
+        "gate": "Captions on Faces / 字幕压脸",
+        "status": "PASS",
+        "reasonEn": "No caption covers a face.",
+        "reasonZh": "没有字幕压到脸。",
+        "at": []
+      }
+    ],
+    "metrics": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "durationSec": 6,
+      "sizeMB": 1.13,
+      "bitrateKbps": 1577,
+      "loudnessLufs": -14.2,
+      "loudnessRange": 1.4,
+      "truePeakDb": -1.9,
+      "silentSec": 0,
+      "brightness": 0.564,
+      "saturation": 0.585,
+      "openingBrightness": 0.491,
+      "openingHeadShare": 0.425,
+      "openingFaceReadsAtSec": 0
+    }
+  },
+  "shareability": {
+    "status": "WARN",
+    "checks": [
+      {
+        "gate": "Opening Frame / 开场画面",
+        "status": "PASS",
+        "reasonEn": "A character is on screen in the opening shot.",
+        "reasonZh": "开场镜头里就有角色。",
+        "shots": []
+      },
+      {
+        "gate": "Hook Text / 钩子文字",
+        "status": "WARN",
+        "reasonEn": "No hookText. One line on screen in the first seconds tells a muted viewer what the video is about.",
+        "reasonZh": "没有 hookText。前几秒用一行字说清楚看点，静音刷到也能懂。",
+        "shots": []
+      },
+      {
+        "gate": "Captions / 字幕",
+        "status": "PASS",
+        "reasonEn": "Captions are on.",
+        "reasonZh": "字幕已开启。",
+        "shots": []
+      },
+      {
+        "gate": "Sound / 声音",
+        "status": "PASS",
+        "reasonEn": "The cut is never silent (score, effects or voice).",
+        "reasonZh": "全程有声音（配乐、音效或语音）。",
+        "shots": []
+      },
+      {
+        "gate": "Pacing / 换画面频率",
+        "status": "PASS",
+        "reasonEn": "Median shot length 3.0s.",
+        "reasonZh": "镜头时长中位数 3.0 秒。",
+        "shots": []
+      },
+      {
+        "gate": "Places / 场景集中度",
+        "status": "PASS",
+        "reasonEn": "1 place(s); 100% of cuts stay in the same place.",
+        "reasonZh": "1 个场景，100% 的剪辑留在同一场景。",
+        "shots": []
+      },
+      {
+        "gate": "Cast / 角色数量",
+        "status": "PASS",
+        "reasonEn": "1 cast member(s).",
+        "reasonZh": "1 个角色。",
+        "shots": []
+      },
+      {
+        "gate": "Ending / 结尾互动",
+        "status": "INFO",
+        "reasonEn": "The ending does not invite a reply. End on a question that fits the story, or a reason to wait for part 2.",
+        "reasonZh": "结尾没有互动点。建议用一个贴合剧情的提问收尾，或留一个等下集的理由。",
+        "shots": []
+      }
+    ],
+    "metrics": {
+      "shots": 2,
+      "totalSec": 6,
+      "medianShotSec": 3,
+      "places": 1,
+      "samePlaceCutShare": 1,
+      "closeUpShare": 0,
+      "togetherShare": 0,
+      "cast": 1
+    }
+  },
+  "copy": {
+    "lang": "en",
+    "titles": [
+      "multi-glb-neighborhood"
+    ],
+    "description": "",
+    "hashtags": [
+      "#roblox",
+      "#robloxstory",
+      "#robloxanimation",
+      "#robloxedit",
+      "#shorts"
+    ],
+    "commentPrompt": "",
+    "pinnedComment": "",
+    "platforms": [
+      {
+        "id": "tiktok",
+        "label": "TikTok",
+        "title": "multi-glb-neighborhood",
+        "titleMax": null,
+        "titleTooLong": false,
+        "cover": "cover.jpg",
+        "note": "Set cover.jpg as the cover; the profile grid crops it to the centre."
+      },
+      {
+        "id": "shorts",
+        "label": "YouTube Shorts",
+        "title": "multi-glb-neighborhood",
+        "titleMax": 100,
+        "titleTooLong": false,
+        "cover": "cover.jpg",
+        "note": "The title is the only text most viewers see: put the hook in it."
+      },
+      {
+        "id": "reels",
+        "label": "Instagram Reels",
+        "title": "multi-glb-neighborhood",
+        "titleMax": null,
+        "titleTooLong": false,
+        "cover": "cover.jpg",
+        "note": "Set cover.jpg as the cover; the profile grid crops it to the centre."
+      }
+    ],
+    "other": null
+  },
+  "files": {
+    "cover": "C:\\Users\\jmonteja\\roblox-style-video\\out\\multi-glb-neighborhood\\publish\\cover.jpg",
+    "cover3x4": "C:\\Users\\jmonteja\\roblox-style-video\\out\\multi-glb-neighborhood\\publish\\cover_3x4.jpg",
+    "coverClean": "C:\\Users\\jmonteja\\roblox-style-video\\out\\multi-glb-neighborhood\\publish\\cover_clean.jpg",
+    "openingStrip": "C:\\Users\\jmonteja\\roblox-style-video\\out\\multi-glb-neighborhood\\publish\\opening_strip.jpg",
+    "contactSheet": "C:\\Users\\jmonteja\\roblox-style-video\\out\\multi-glb-neighborhood\\publish\\contact_sheet.jpg",
+    "markdown": "C:\\Users\\jmonteja\\roblox-style-video\\out\\multi-glb-neighborhood\\publish\\publish.md",
+    "json": "C:\\Users\\jmonteja\\roblox-style-video\\out\\multi-glb-neighborhood\\publish\\publish.json"
+  },
+  "status": "WARN"
+}

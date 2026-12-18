@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Microsoft YaHei,58,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,-1,0,0,0,100,100,1,0,1,4,2,2,115,115,320,1
+Style: CaptionLat,Microsoft YaHei,46,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,-1,0,0,0,100,100,0,0,1,4,2,2,115,115,320,1
+Style: CaptionEn,Microsoft YaHei,35,&H00F1F5F9,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,3,2,2,115,115,320,1
+Style: BubbleBox,Microsoft YaHei,20,&H00FFFFFF,&H00FFFFFF,&H00303030,&H64000000,0,0,0,0,100,100,0,0,1,2,3,7,0,0,0,1
+Style: BubbleText,Microsoft YaHei,38,&H00262626,&H00262626,&H00FFFFFF,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: Title,Microsoft YaHei,72,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,2,0,1,5,3,5,40,40,0,1
+Style: TitleSub,Microsoft YaHei,36,&H00E2E8F0,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,3,0,5,40,40,0,1
+Style: Hook,Microsoft YaHei,60,&H0015CCFA,&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,6,3,8,115,115,154,1
+Style: Bar,Microsoft YaHei,20,&H0015CCFA,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Sticker,Microsoft YaHei,64,&H0015CCFA,&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,6,4,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 6,0:00:00.05,0:00:03.50,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The festival\Nlight is fading.\NNoob races aboard!
+Dialogue: 6,0:00:03.65,0:00:07.10,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The festival\Nlight is fading.\NNoob races aboard!
+Dialogue: 6,0:00:07.25,0:00:10.70,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}At the plaza,\Nfriends send Noob\Ntoward the first\Nclue.
+Dialogue: 6,0:00:10.85,0:00:14.30,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}At the plaza,\Nfriends send Noob\Ntoward the first\Nclue.
+Dialogue: 6,0:00:14.45,0:00:17.90,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}A shop team\Npoints toward\Nthe missing power.
+Dialogue: 6,0:00:18.05,0:00:21.50,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}A shop team\Npoints toward\Nthe missing power.
+Dialogue: 6,0:00:21.65,0:00:25.10,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The search\Ncontinues\Nbetween the\Nshelves.
+Dialogue: 6,0:00:25.25,0:00:28.70,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The search\Ncontinues\Nbetween the\Nshelves.
+Dialogue: 6,0:00:28.85,0:00:32.30,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}At the neon tower,\Nthe spark\Nflickers again.
+Dialogue: 6,0:00:32.45,0:00:35.90,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}At the neon tower,\Nthe spark\Nflickers again.
+Dialogue: 6,0:00:36.05,0:00:39.50,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}A sleepy room\Nhides the\Nnext direction.
+Dialogue: 6,0:00:39.65,0:00:43.10,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}A sleepy room\Nhides the\Nnext direction.
+Dialogue: 6,0:00:43.25,0:00:46.70,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}Across the sky\Ncourse, the\Ntiny spark hangs\Non.
+Dialogue: 6,0:00:46.85,0:00:50.30,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}Across the sky\Ncourse, the\Ntiny spark hangs\Non.
+Dialogue: 6,0:00:50.45,0:00:53.90,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The plaza crew\Ncheers Noob\Nonward.
+Dialogue: 6,0:00:54.05,0:00:57.50,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The plaza crew\Ncheers Noob\Nonward.
+Dialogue: 6,0:00:57.65,0:01:01.10,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}A cafe team\Nspots a\Nglimmer in the\Ndistance.
+Dialogue: 6,0:01:01.25,0:01:04.70,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}A cafe team\Nspots a\Nglimmer in the\Ndistance.
+Dialogue: 6,0:01:04.85,0:01:08.30,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}On the runway,\Neveryone\Njoins the search.
+Dialogue: 6,0:01:08.45,0:01:11.90,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}In the kitchen,\Nthe spark\Nbegins to dim.
+Dialogue: 6,0:01:12.05,0:01:15.50,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}From the\Nwatchtower: a\Nlight beyond the\Nbridge!
+Dialogue: 6,0:01:15.65,0:01:19.10,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The street\Nteam clears a\Npath for Noob.
+Dialogue: 6,0:01:19.25,0:01:22.70,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}Even the dark\Nhallway cannot\Nstop the crew.
+Dialogue: 6,0:01:22.85,0:01:26.30,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The lava\Nbridge is the\Nhardest crossing\Nyet.
+Dialogue: 6,0:01:26.45,0:01:29.90,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}At school,\Nnew friends\Nsolve the final\Nclue.
+Dialogue: 6,0:01:30.05,0:01:33.50,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The sand court\Nerupts with\Nencouragement.
+Dialogue: 6,0:01:33.65,0:01:37.10,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}At the studio,\Nthe spark\Nnearly goes out.
+Dialogue: 6,0:01:37.25,0:01:40.70,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}A house full\Nof friends\Nkeeps hope alive.
+Dialogue: 6,0:01:40.85,0:01:44.30,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The cafe team\Nshares one\Nmore bright idea.
+Dialogue: 6,0:01:44.45,0:01:47.90,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}In the park,\NNoob finds\Nthe way forward.
+Dialogue: 6,0:01:48.05,0:01:51.50,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The forest\Nfriends reveal\Nthe hidden path.
+Dialogue: 6,0:01:51.65,0:01:55.10,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}The city\Nrallies\Nbehind the little\Nspark.
+Dialogue: 6,0:01:55.25,0:01:58.70,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}Back in the\Nbedroom, the\Nlight grows\Nstronger.
+Dialogue: 6,0:01:58.85,0:02:02.30,Title,,0,0,0,,{\fad(160,220)\pos(360,384)\fs59}Together at\Nschool, everyone\Nsaves the\Nfestival!

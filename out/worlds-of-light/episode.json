@@ -1,0 +1,2362 @@
+{
+  "slug": "worlds_of_light",
+  "titleEn": "Worlds of Light",
+  "titleZh": "Worlds of Light",
+  "tone": "adventure",
+  "captions": "en",
+  "fps": 24,
+  "rig": "r6",
+  "environmentSeed": "worlds-of-light",
+  "audio": {
+    "mood": "upbeat"
+  },
+  "cast": [
+    {
+      "id": "noob",
+      "name": "Noob",
+      "theme3d": "noob",
+      "face": "smile"
+    },
+    {
+      "id": "guest",
+      "name": "Guest",
+      "theme3d": "guest",
+      "face": "smile"
+    },
+    {
+      "id": "bacon",
+      "name": "Bacon",
+      "theme3d": "bacon",
+      "face": "smile"
+    },
+    {
+      "id": "builderman",
+      "name": "Builderman",
+      "theme3d": "builderman",
+      "face": "smile"
+    },
+    {
+      "id": "obby",
+      "name": "Obby",
+      "theme3d": "obby",
+      "face": "smile"
+    },
+    {
+      "id": "y2k",
+      "name": "Y2k",
+      "theme3d": "y2k",
+      "face": "smile"
+    },
+    {
+      "id": "chef",
+      "name": "Chef",
+      "theme3d": "chef",
+      "face": "smile"
+    },
+    {
+      "id": "base-gray",
+      "name": "Base Gray",
+      "theme3d": "base-gray",
+      "face": "smile"
+    },
+    {
+      "id": "police",
+      "name": "Police",
+      "theme3d": "police",
+      "face": "smile"
+    },
+    {
+      "id": "zombie",
+      "name": "Zombie",
+      "theme3d": "zombie",
+      "face": "smile"
+    },
+    {
+      "id": "clerk",
+      "name": "Clerk",
+      "theme3d": "clerk",
+      "face": "smile"
+    },
+    {
+      "id": "commuter",
+      "name": "Commuter",
+      "theme3d": "commuter",
+      "face": "smile"
+    },
+    {
+      "id": "theo",
+      "name": "Theo",
+      "theme3d": "theo",
+      "face": "smile"
+    },
+    {
+      "id": "doctor",
+      "name": "Doctor",
+      "theme3d": "doctor",
+      "face": "smile"
+    },
+    {
+      "id": "nurse",
+      "name": "Nurse",
+      "theme3d": "nurse",
+      "face": "happy"
+    },
+    {
+      "id": "firefighter",
+      "name": "Firefighter",
+      "theme3d": "firefighter",
+      "face": "determined"
+    },
+    {
+      "id": "police_officer",
+      "name": "Police Officer",
+      "theme3d": "police_officer",
+      "face": "deadpan"
+    },
+    {
+      "id": "astronaut",
+      "name": "Astronaut",
+      "theme3d": "astronaut",
+      "face": "star_eyes"
+    },
+    {
+      "id": "chef_pro",
+      "name": "Head Chef",
+      "theme3d": "chef_pro",
+      "face": "grin"
+    },
+    {
+      "id": "delivery_rider",
+      "name": "Delivery Rider",
+      "theme3d": "delivery_rider",
+      "face": "nervous"
+    },
+    {
+      "id": "farmer",
+      "name": "Farmer",
+      "theme3d": "farmer",
+      "face": "happy"
+    },
+    {
+      "id": "office_worker",
+      "name": "Office Worker",
+      "theme3d": "office_worker",
+      "face": "deadpan"
+    },
+    {
+      "id": "ceo",
+      "name": "Big Boss",
+      "theme3d": "ceo",
+      "face": "smirk"
+    },
+    {
+      "id": "scientist",
+      "name": "Mad Scientist",
+      "theme3d": "scientist",
+      "face": "evil"
+    },
+    {
+      "id": "student_boy",
+      "name": "Schoolboy",
+      "theme3d": "student_boy",
+      "face": "smile"
+    },
+    {
+      "id": "student_girl",
+      "name": "Sailor Uniform",
+      "theme3d": "student_girl",
+      "face": "cute"
+    },
+    {
+      "id": "graduate",
+      "name": "Graduate",
+      "theme3d": "graduate",
+      "face": "joy_tears"
+    },
+    {
+      "id": "nerd",
+      "name": "Study Nerd",
+      "theme3d": "nerd",
+      "face": "thinking"
+    },
+    {
+      "id": "skater",
+      "name": "Skater",
+      "theme3d": "skater",
+      "face": "cool"
+    },
+    {
+      "id": "gamer",
+      "name": "Gamer",
+      "theme3d": "gamer",
+      "face": "sus"
+    },
+    {
+      "id": "tracksuit",
+      "name": "Tracksuit Bro",
+      "theme3d": "tracksuit",
+      "face": "man_face"
+    },
+    {
+      "id": "puffer",
+      "name": "Winter Puffer",
+      "theme3d": "puffer",
+      "face": "chill"
+    },
+    {
+      "id": "idol",
+      "name": "Stage Idol",
+      "theme3d": "idol",
+      "face": "wink"
+    },
+    {
+      "id": "baller",
+      "name": "Hooper",
+      "theme3d": "baller",
+      "face": "determined"
+    },
+    {
+      "id": "grandma",
+      "name": "Grandma",
+      "theme3d": "grandma",
+      "face": "happy"
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa",
+      "theme3d": "grandpa",
+      "face": "chill"
+    },
+    {
+      "id": "ninja",
+      "name": "Ninja",
+      "theme3d": "ninja",
+      "face": "determined"
+    },
+    {
+      "id": "pirate",
+      "name": "Pirate Captain",
+      "theme3d": "pirate",
+      "face": "evil"
+    },
+    {
+      "id": "knight",
+      "name": "Knight",
+      "theme3d": "knight",
+      "face": "determined"
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "theme3d": "wizard",
+      "face": "thinking"
+    },
+    {
+      "id": "witch",
+      "name": "Witch",
+      "theme3d": "witch",
+      "face": "evil"
+    },
+    {
+      "id": "vampire",
+      "name": "Vampire",
+      "theme3d": "vampire",
+      "face": "smirk"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "theme3d": "skeleton",
+      "face": "dead"
+    },
+    {
+      "id": "robot",
+      "name": "Robot",
+      "theme3d": "robot",
+      "face": "surprised"
+    },
+    {
+      "id": "alien",
+      "name": "Alien",
+      "theme3d": "alien",
+      "face": "sus"
+    },
+    {
+      "id": "zombie_cop",
+      "name": "Zombie Cop",
+      "theme3d": "zombie_cop",
+      "face": "sick"
+    },
+    {
+      "id": "cowboy",
+      "name": "Cowboy",
+      "theme3d": "cowboy",
+      "face": "smirk"
+    },
+    {
+      "id": "viking",
+      "name": "Viking",
+      "theme3d": "viking",
+      "face": "rage"
+    },
+    {
+      "id": "hanfu_scholar",
+      "name": "Hanfu Scholar",
+      "theme3d": "hanfu_scholar",
+      "face": "chill"
+    },
+    {
+      "id": "qipao_lady",
+      "name": "Qipao",
+      "theme3d": "qipao_lady",
+      "face": "smile"
+    },
+    {
+      "id": "kungfu",
+      "name": "Kung Fu Master",
+      "theme3d": "kungfu",
+      "face": "determined"
+    },
+    {
+      "id": "superhero",
+      "name": "Superhero",
+      "theme3d": "superhero",
+      "face": "determined"
+    },
+    {
+      "id": "villain",
+      "name": "Supervillain",
+      "theme3d": "villain",
+      "face": "evil"
+    },
+    {
+      "id": "king",
+      "name": "King",
+      "theme3d": "king",
+      "face": "smirk"
+    },
+    {
+      "id": "princess",
+      "name": "Princess",
+      "theme3d": "princess",
+      "face": "heart_eyes"
+    },
+    {
+      "id": "angel",
+      "name": "Angel",
+      "theme3d": "angel",
+      "face": "happy"
+    },
+    {
+      "id": "devil",
+      "name": "Little Devil",
+      "theme3d": "devil",
+      "face": "evil"
+    },
+    {
+      "id": "fairy",
+      "name": "Fairy",
+      "theme3d": "fairy",
+      "face": "star_eyes"
+    },
+    {
+      "id": "cat_kid",
+      "name": "Cat Hoodie",
+      "theme3d": "cat_kid",
+      "face": "cute"
+    },
+    {
+      "id": "bunny_kid",
+      "name": "Bunny Onesie",
+      "theme3d": "bunny_kid",
+      "face": "happy"
+    },
+    {
+      "id": "bear_kid",
+      "name": "Bear Onesie",
+      "theme3d": "bear_kid",
+      "face": "smile"
+    },
+    {
+      "id": "dino_kid",
+      "name": "Dino Hoodie",
+      "theme3d": "dino_kid",
+      "face": "laugh"
+    },
+    {
+      "id": "propeller_kid",
+      "name": "Propeller Kid",
+      "theme3d": "propeller_kid",
+      "face": "laugh"
+    },
+    {
+      "id": "santa",
+      "name": "Santa",
+      "theme3d": "santa",
+      "face": "laugh"
+    },
+    {
+      "id": "snowman",
+      "name": "Snow Buddy",
+      "theme3d": "snowman",
+      "face": "happy"
+    },
+    {
+      "id": "pumpkin",
+      "name": "Pumpkin Kid",
+      "theme3d": "pumpkin",
+      "face": "evil"
+    },
+    {
+      "id": "party",
+      "name": "Party Kid",
+      "theme3d": "party",
+      "face": "star_eyes"
+    },
+    {
+      "id": "sprout_kid",
+      "name": "Little Sprout",
+      "theme3d": "sprout_kid",
+      "face": "cute"
+    }
+  ],
+  "assets": {
+    "spark": {
+      "description": "A glowing golden festival light",
+      "parts": [
+        {
+          "shape": "sphere",
+          "size": [
+            0.19
+          ],
+          "color": "#ffe36e",
+          "material": "glow"
+        }
+      ]
+    }
+  },
+  "backdrops": {
+    "subway_car": {
+      "base": "subway_car"
+    },
+    "adoption_plaza": {
+      "base": "adoption_plaza"
+    },
+    "convenience_store": {
+      "base": "convenience_store"
+    },
+    "supermarket_aisle": {
+      "base": "supermarket_aisle"
+    },
+    "neon_tower": {
+      "base": "neon_tower"
+    },
+    "bedroom": {
+      "base": "bedroom"
+    },
+    "obby_sky": {
+      "base": "obby_sky"
+    },
+    "plaza": {
+      "base": "plaza"
+    },
+    "cafe": {
+      "base": "cafe"
+    },
+    "runway": {
+      "base": "runway"
+    },
+    "kitchen": {
+      "base": "kitchen"
+    },
+    "watchtower": {
+      "base": "watchtower"
+    },
+    "street": {
+      "base": "street"
+    },
+    "hotel_corridor": {
+      "base": "hotel_corridor"
+    },
+    "lava_bridge": {
+      "base": "lava_bridge"
+    },
+    "classroom": {
+      "base": "classroom"
+    },
+    "sand_court": {
+      "base": "sand_court"
+    },
+    "studio": {
+      "base": "studio"
+    }
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "backdrop": "subway_car",
+      "durationSec": 3.6,
+      "role": "subway car",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "guest",
+          "noob",
+          "bacon"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "guest",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "bacon",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The festival light is fading. Noob races aboard!",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The festival light is fading. Noob races aboard!"
+    },
+    {
+      "id": "shot_02",
+      "backdrop": "subway_car",
+      "durationSec": 3.6,
+      "role": "subway car",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "builderman",
+          "noob",
+          "obby"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "builderman",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "obby",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The festival light is fading. Noob races aboard!",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The festival light is fading. Noob races aboard!"
+    },
+    {
+      "id": "shot_03",
+      "backdrop": "adoption_plaza",
+      "durationSec": 3.6,
+      "role": "adoption plaza",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "y2k",
+          "noob",
+          "chef"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "y2k",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "chef",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "At the plaza, friends send Noob toward the first clue.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "At the plaza, friends send Noob toward the first clue."
+    },
+    {
+      "id": "shot_04",
+      "backdrop": "adoption_plaza",
+      "durationSec": 3.6,
+      "role": "adoption plaza",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "base-gray",
+          "noob",
+          "police"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "base-gray",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "police",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "At the plaza, friends send Noob toward the first clue.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "At the plaza, friends send Noob toward the first clue."
+    },
+    {
+      "id": "shot_05",
+      "backdrop": "convenience_store",
+      "durationSec": 3.6,
+      "role": "convenience store",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "zombie",
+          "noob",
+          "clerk"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "zombie",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "clerk",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "A shop team points toward the missing power.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "A shop team points toward the missing power."
+    },
+    {
+      "id": "shot_06",
+      "backdrop": "convenience_store",
+      "durationSec": 3.6,
+      "role": "convenience store",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "commuter",
+          "noob",
+          "theo"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "commuter",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "theo",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "A shop team points toward the missing power.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "A shop team points toward the missing power."
+    },
+    {
+      "id": "shot_07",
+      "backdrop": "supermarket_aisle",
+      "durationSec": 3.6,
+      "role": "supermarket aisle",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "doctor",
+          "noob",
+          "nurse"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "doctor",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "nurse",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The search continues between the shelves.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The search continues between the shelves."
+    },
+    {
+      "id": "shot_08",
+      "backdrop": "supermarket_aisle",
+      "durationSec": 3.6,
+      "role": "supermarket aisle",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "firefighter",
+          "noob",
+          "police_officer"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "firefighter",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "police_officer",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The search continues between the shelves.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The search continues between the shelves."
+    },
+    {
+      "id": "shot_09",
+      "backdrop": "neon_tower",
+      "durationSec": 3.6,
+      "role": "neon tower",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "astronaut",
+          "noob",
+          "chef_pro"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "astronaut",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "chef_pro",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "At the neon tower, the spark flickers again.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "At the neon tower, the spark flickers again."
+    },
+    {
+      "id": "shot_10",
+      "backdrop": "neon_tower",
+      "durationSec": 3.6,
+      "role": "neon tower",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "delivery_rider",
+          "noob",
+          "farmer"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "delivery_rider",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "farmer",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "At the neon tower, the spark flickers again.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "At the neon tower, the spark flickers again."
+    },
+    {
+      "id": "shot_11",
+      "backdrop": "bedroom",
+      "durationSec": 3.6,
+      "role": "bedroom",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "office_worker",
+          "noob",
+          "ceo"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "office_worker",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "ceo",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "A sleepy room hides the next direction.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "A sleepy room hides the next direction."
+    },
+    {
+      "id": "shot_12",
+      "backdrop": "bedroom",
+      "durationSec": 3.6,
+      "role": "bedroom",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "scientist",
+          "noob",
+          "student_boy"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "scientist",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "student_boy",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "A sleepy room hides the next direction.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "A sleepy room hides the next direction."
+    },
+    {
+      "id": "shot_13",
+      "backdrop": "obby_sky",
+      "durationSec": 3.6,
+      "role": "obby sky",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "student_girl",
+          "noob",
+          "graduate"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "student_girl",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "graduate",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "Across the sky course, the tiny spark hangs on.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "Across the sky course, the tiny spark hangs on."
+    },
+    {
+      "id": "shot_14",
+      "backdrop": "obby_sky",
+      "durationSec": 3.6,
+      "role": "obby sky",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "nerd",
+          "noob",
+          "skater"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "nerd",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "skater",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "Across the sky course, the tiny spark hangs on.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "Across the sky course, the tiny spark hangs on."
+    },
+    {
+      "id": "shot_15",
+      "backdrop": "plaza",
+      "durationSec": 3.6,
+      "role": "plaza",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "gamer",
+          "noob",
+          "tracksuit"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "gamer",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "tracksuit",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The plaza crew cheers Noob onward.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The plaza crew cheers Noob onward."
+    },
+    {
+      "id": "shot_16",
+      "backdrop": "plaza",
+      "durationSec": 3.6,
+      "role": "plaza",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "puffer",
+          "noob",
+          "idol"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "puffer",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "idol",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The plaza crew cheers Noob onward.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The plaza crew cheers Noob onward."
+    },
+    {
+      "id": "shot_17",
+      "backdrop": "cafe",
+      "durationSec": 3.6,
+      "role": "cafe",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "baller",
+          "noob",
+          "grandma"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "baller",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "grandma",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "A cafe team spots a glimmer in the distance.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "A cafe team spots a glimmer in the distance."
+    },
+    {
+      "id": "shot_18",
+      "backdrop": "cafe",
+      "durationSec": 3.6,
+      "role": "cafe",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "grandpa",
+          "noob",
+          "ninja"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "grandpa",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "ninja",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "A cafe team spots a glimmer in the distance.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "A cafe team spots a glimmer in the distance."
+    },
+    {
+      "id": "shot_19",
+      "backdrop": "runway",
+      "durationSec": 3.6,
+      "role": "runway",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "pirate",
+          "noob",
+          "knight"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "pirate",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "knight",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "On the runway, everyone joins the search.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "On the runway, everyone joins the search."
+    },
+    {
+      "id": "shot_20",
+      "backdrop": "kitchen",
+      "durationSec": 3.6,
+      "role": "kitchen",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "wizard",
+          "noob",
+          "witch"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "wizard",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "witch",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "In the kitchen, the spark begins to dim.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "In the kitchen, the spark begins to dim."
+    },
+    {
+      "id": "shot_21",
+      "backdrop": "watchtower",
+      "durationSec": 3.6,
+      "role": "watchtower",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "vampire",
+          "noob",
+          "skeleton"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "vampire",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "skeleton",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "From the watchtower: a light beyond the bridge!",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "From the watchtower: a light beyond the bridge!"
+    },
+    {
+      "id": "shot_22",
+      "backdrop": "street",
+      "durationSec": 3.6,
+      "role": "street",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "robot",
+          "noob",
+          "alien"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "robot",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "alien",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The street team clears a path for Noob.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The street team clears a path for Noob."
+    },
+    {
+      "id": "shot_23",
+      "backdrop": "hotel_corridor",
+      "durationSec": 3.6,
+      "role": "hotel corridor",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "zombie_cop",
+          "noob",
+          "cowboy"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "zombie_cop",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "cowboy",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "Even the dark hallway cannot stop the crew.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "Even the dark hallway cannot stop the crew."
+    },
+    {
+      "id": "shot_24",
+      "backdrop": "lava_bridge",
+      "durationSec": 3.6,
+      "role": "lava bridge",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "viking",
+          "noob",
+          "hanfu_scholar"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "viking",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "hanfu_scholar",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The lava bridge is the hardest crossing yet.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The lava bridge is the hardest crossing yet."
+    },
+    {
+      "id": "shot_25",
+      "backdrop": "classroom",
+      "durationSec": 3.6,
+      "role": "classroom",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "qipao_lady",
+          "noob",
+          "kungfu"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "qipao_lady",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "kungfu",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "At school, new friends solve the final clue.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "At school, new friends solve the final clue."
+    },
+    {
+      "id": "shot_26",
+      "backdrop": "sand_court",
+      "durationSec": 3.6,
+      "role": "sand court",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "superhero",
+          "noob",
+          "villain"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "superhero",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "villain",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The sand court erupts with encouragement.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The sand court erupts with encouragement."
+    },
+    {
+      "id": "shot_27",
+      "backdrop": "studio",
+      "durationSec": 3.6,
+      "role": "studio",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "king",
+          "noob",
+          "princess"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "king",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "princess",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "At the studio, the spark nearly goes out.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "At the studio, the spark nearly goes out."
+    },
+    {
+      "id": "shot_28",
+      "backdrop": "kit_stage",
+      "environment": "suburban_house",
+      "durationSec": 3.6,
+      "role": "suburban house",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "angel",
+          "noob",
+          "devil"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "angel",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "devil",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "A house full of friends keeps hope alive.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "A house full of friends keeps hope alive."
+    },
+    {
+      "id": "shot_29",
+      "backdrop": "kit_stage",
+      "environment": "cozy_cafe",
+      "durationSec": 3.6,
+      "role": "cozy cafe",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "fairy",
+          "noob",
+          "cat_kid"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "fairy",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "cat_kid",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The cafe team shares one more bright idea.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The cafe team shares one more bright idea."
+    },
+    {
+      "id": "shot_30",
+      "backdrop": "kit_stage",
+      "environment": "park",
+      "durationSec": 3.6,
+      "role": "park",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "bunny_kid",
+          "noob",
+          "bear_kid"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "bunny_kid",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "bear_kid",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "In the park, Noob finds the way forward.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "In the park, Noob finds the way forward."
+    },
+    {
+      "id": "shot_31",
+      "backdrop": "kit_stage",
+      "environment": "forest",
+      "durationSec": 3.6,
+      "role": "forest",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "dino_kid",
+          "noob",
+          "propeller_kid"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "dino_kid",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "propeller_kid",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The forest friends reveal the hidden path.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The forest friends reveal the hidden path."
+    },
+    {
+      "id": "shot_32",
+      "backdrop": "kit_stage",
+      "environment": "city_street",
+      "durationSec": 3.6,
+      "role": "city street",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "santa",
+          "noob",
+          "snowman"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "santa",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "snowman",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The city rallies behind the little spark.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The city rallies behind the little spark."
+    },
+    {
+      "id": "shot_33",
+      "backdrop": "kit_stage",
+      "environment": "bedroom",
+      "durationSec": 3.6,
+      "role": "bedroom",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "pumpkin",
+          "noob",
+          "party"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "pumpkin",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "party",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "Back in the bedroom, the light grows stronger.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "Back in the bedroom, the light grows stronger."
+    },
+    {
+      "id": "shot_34",
+      "backdrop": "kit_stage",
+      "environment": "classroom",
+      "durationSec": 3.6,
+      "role": "classroom",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "sprout_kid",
+          "noob"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "sprout_kid",
+          "pos": [
+            -0.525,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "dance"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0.525,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "dance",
+          "handPropR": "spark"
+        }
+      ],
+      "titleCard": {
+        "en": "Together at school, everyone saves the festival!",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "Together at school, everyone saves the festival!"
+    }
+  ]
+}

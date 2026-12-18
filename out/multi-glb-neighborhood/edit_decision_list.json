@@ -1,0 +1,44 @@
+{
+  "title": "multi-glb-neighborhood",
+  "durationSec": 6,
+  "fps": 24,
+  "render": {
+    "quality": "high",
+    "plates": "540x960@24fps",
+    "delivery": "1080x1920@24fps"
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0,
+      "end": 3,
+      "duration": 3,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Establish the neighborhood",
+      "camera": "",
+      "cameraZh": "",
+      "grade": "",
+      "dialogue": [],
+      "plates": 72
+    },
+    {
+      "shot": 2,
+      "start": 3,
+      "end": 6,
+      "duration": 3,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "Move closer to the driveway",
+      "camera": "",
+      "cameraZh": "",
+      "grade": "",
+      "dialogue": [],
+      "plates": 72
+    }
+  ]
+}

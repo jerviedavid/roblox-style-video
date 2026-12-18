@@ -1,0 +1,124 @@
+{
+  "title": "Worlds of Light",
+  "durationSec": 25.2,
+  "fps": 24,
+  "render": {
+    "quality": "draft",
+    "plates": "270x480@8fps",
+    "delivery": "720x1280@24fps"
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0,
+      "end": 3.6,
+      "duration": 3.6,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "suburban house",
+      "camera": "wide shot, eye-level, 28mm lens, lateral truck right",
+      "cameraZh": "远景/全景，平视，28mm，横移向右",
+      "grade": "",
+      "dialogue": [],
+      "plates": 30
+    },
+    {
+      "shot": 2,
+      "start": 3.6,
+      "end": 7.2,
+      "duration": 3.6,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "cozy cafe",
+      "camera": "wide shot, eye-level, 28mm lens, slow dolly push-in",
+      "cameraZh": "远景/全景，平视，28mm，缓慢推近",
+      "grade": "",
+      "dialogue": [],
+      "plates": 30
+    },
+    {
+      "shot": 3,
+      "start": 7.2,
+      "end": 10.8,
+      "duration": 3.6,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "park",
+      "camera": "wide shot, eye-level, 28mm lens, lateral truck right",
+      "cameraZh": "远景/全景，平视，28mm，横移向右",
+      "grade": "",
+      "dialogue": [],
+      "plates": 30
+    },
+    {
+      "shot": 4,
+      "start": 10.8,
+      "end": 14.4,
+      "duration": 3.6,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "forest",
+      "camera": "wide shot, eye-level, 28mm lens, slow dolly push-in",
+      "cameraZh": "远景/全景，平视，28mm，缓慢推近",
+      "grade": "",
+      "dialogue": [],
+      "plates": 30
+    },
+    {
+      "shot": 5,
+      "start": 14.4,
+      "end": 18,
+      "duration": 3.6,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "city street",
+      "camera": "wide shot, eye-level, 28mm lens, lateral truck right",
+      "cameraZh": "远景/全景，平视，28mm，横移向右",
+      "grade": "",
+      "dialogue": [],
+      "plates": 30
+    },
+    {
+      "shot": 6,
+      "start": 18,
+      "end": 21.6,
+      "duration": 3.6,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "bedroom",
+      "camera": "wide shot, eye-level, 28mm lens, slow dolly push-in",
+      "cameraZh": "远景/全景，平视，28mm，缓慢推近",
+      "grade": "",
+      "dialogue": [],
+      "plates": 30
+    },
+    {
+      "shot": 7,
+      "start": 21.6,
+      "end": 25.2,
+      "duration": 3.6,
+      "transitionIn": {
+        "type": "cut",
+        "sec": 0
+      },
+      "role": "classroom",
+      "camera": "wide shot, eye-level, 28mm lens, lateral truck right",
+      "cameraZh": "远景/全景，平视，28mm，横移向右",
+      "grade": "",
+      "dialogue": [],
+      "plates": 30
+    }
+  ]
+}

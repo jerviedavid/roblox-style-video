@@ -1,0 +1,553 @@
+{
+  "slug": "worlds_of_light_sets",
+  "titleEn": "Worlds of Light",
+  "titleZh": "Worlds of Light",
+  "tone": "adventure",
+  "captions": "en",
+  "fps": 24,
+  "rig": "r6",
+  "environmentSeed": "worlds-of-light",
+  "audio": {
+    "mood": "upbeat"
+  },
+  "cast": [
+    {
+      "id": "noob",
+      "name": "Noob",
+      "theme3d": "noob",
+      "face": "smile"
+    },
+    {
+      "id": "angel",
+      "name": "Angel",
+      "theme3d": "angel",
+      "face": "happy"
+    },
+    {
+      "id": "devil",
+      "name": "Little Devil",
+      "theme3d": "devil",
+      "face": "evil"
+    },
+    {
+      "id": "fairy",
+      "name": "Fairy",
+      "theme3d": "fairy",
+      "face": "star_eyes"
+    },
+    {
+      "id": "cat_kid",
+      "name": "Cat Hoodie",
+      "theme3d": "cat_kid",
+      "face": "cute"
+    },
+    {
+      "id": "bunny_kid",
+      "name": "Bunny Onesie",
+      "theme3d": "bunny_kid",
+      "face": "happy"
+    },
+    {
+      "id": "bear_kid",
+      "name": "Bear Onesie",
+      "theme3d": "bear_kid",
+      "face": "smile"
+    },
+    {
+      "id": "dino_kid",
+      "name": "Dino Hoodie",
+      "theme3d": "dino_kid",
+      "face": "laugh"
+    },
+    {
+      "id": "propeller_kid",
+      "name": "Propeller Kid",
+      "theme3d": "propeller_kid",
+      "face": "laugh"
+    },
+    {
+      "id": "santa",
+      "name": "Santa",
+      "theme3d": "santa",
+      "face": "laugh"
+    },
+    {
+      "id": "snowman",
+      "name": "Snow Buddy",
+      "theme3d": "snowman",
+      "face": "happy"
+    },
+    {
+      "id": "pumpkin",
+      "name": "Pumpkin Kid",
+      "theme3d": "pumpkin",
+      "face": "evil"
+    },
+    {
+      "id": "party",
+      "name": "Party Kid",
+      "theme3d": "party",
+      "face": "star_eyes"
+    },
+    {
+      "id": "sprout_kid",
+      "name": "Little Sprout",
+      "theme3d": "sprout_kid",
+      "face": "cute"
+    }
+  ],
+  "assets": {
+    "spark": {
+      "description": "A glowing golden festival light",
+      "parts": [
+        {
+          "shape": "sphere",
+          "size": [
+            0.19
+          ],
+          "color": "#ffe36e",
+          "material": "glow"
+        }
+      ]
+    }
+  },
+  "backdrops": {
+    "subway_car": {
+      "base": "subway_car"
+    },
+    "adoption_plaza": {
+      "base": "adoption_plaza"
+    },
+    "convenience_store": {
+      "base": "convenience_store"
+    },
+    "supermarket_aisle": {
+      "base": "supermarket_aisle"
+    },
+    "neon_tower": {
+      "base": "neon_tower"
+    },
+    "bedroom": {
+      "base": "bedroom"
+    },
+    "obby_sky": {
+      "base": "obby_sky"
+    },
+    "plaza": {
+      "base": "plaza"
+    },
+    "cafe": {
+      "base": "cafe"
+    },
+    "runway": {
+      "base": "runway"
+    },
+    "kitchen": {
+      "base": "kitchen"
+    },
+    "watchtower": {
+      "base": "watchtower"
+    },
+    "street": {
+      "base": "street"
+    },
+    "hotel_corridor": {
+      "base": "hotel_corridor"
+    },
+    "lava_bridge": {
+      "base": "lava_bridge"
+    },
+    "classroom": {
+      "base": "classroom"
+    },
+    "sand_court": {
+      "base": "sand_court"
+    },
+    "studio": {
+      "base": "studio"
+    }
+  },
+  "shots": [
+    {
+      "id": "shot_28",
+      "backdrop": "kit_stage",
+      "environment": "suburban_house",
+      "durationSec": 3.6,
+      "role": "suburban house",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "angel",
+          "noob",
+          "devil"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "angel",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "devil",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "A house full of friends keeps hope alive.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "A house full of friends keeps hope alive."
+    },
+    {
+      "id": "shot_29",
+      "backdrop": "kit_stage",
+      "environment": "cozy_cafe",
+      "durationSec": 3.6,
+      "role": "cozy cafe",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "fairy",
+          "noob",
+          "cat_kid"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "fairy",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "cat_kid",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The cafe team shares one more bright idea.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The cafe team shares one more bright idea."
+    },
+    {
+      "id": "shot_30",
+      "backdrop": "kit_stage",
+      "environment": "park",
+      "durationSec": 3.6,
+      "role": "park",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "bunny_kid",
+          "noob",
+          "bear_kid"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "bunny_kid",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "bear_kid",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "In the park, Noob finds the way forward.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "In the park, Noob finds the way forward."
+    },
+    {
+      "id": "shot_31",
+      "backdrop": "kit_stage",
+      "environment": "forest",
+      "durationSec": 3.6,
+      "role": "forest",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "dino_kid",
+          "noob",
+          "propeller_kid"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "dino_kid",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "propeller_kid",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The forest friends reveal the hidden path.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The forest friends reveal the hidden path."
+    },
+    {
+      "id": "shot_32",
+      "backdrop": "kit_stage",
+      "environment": "city_street",
+      "durationSec": 3.6,
+      "role": "city street",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "santa",
+          "noob",
+          "snowman"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "santa",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "snowman",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "The city rallies behind the little spark.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "The city rallies behind the little spark."
+    },
+    {
+      "id": "shot_33",
+      "backdrop": "kit_stage",
+      "environment": "bedroom",
+      "durationSec": 3.6,
+      "role": "bedroom",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "pumpkin",
+          "noob",
+          "party"
+        ],
+        "move": "push_in",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "pumpkin",
+          "pos": [
+            -1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "walk",
+          "handPropR": "spark"
+        },
+        {
+          "castId": "party",
+          "pos": [
+            1.05,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "shrug"
+        }
+      ],
+      "titleCard": {
+        "en": "Back in the bedroom, the light grows stronger.",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "Back in the bedroom, the light grows stronger."
+    },
+    {
+      "id": "shot_34",
+      "backdrop": "kit_stage",
+      "environment": "classroom",
+      "durationSec": 3.6,
+      "role": "classroom",
+      "camera": {
+        "size": "ws",
+        "subject": [
+          "sprout_kid",
+          "noob"
+        ],
+        "move": "truck_right",
+        "intensity": 0.3
+      },
+      "actors": [
+        {
+          "castId": "sprout_kid",
+          "pos": [
+            -0.525,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "dance"
+        },
+        {
+          "castId": "noob",
+          "pos": [
+            0.525,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "pose": "dance",
+          "handPropR": "spark"
+        }
+      ],
+      "titleCard": {
+        "en": "Together at school, everyone saves the festival!",
+        "sec": 3.5,
+        "position": "top"
+      },
+      "actionEn": "Together at school, everyone saves the festival!"
+    }
+  ]
+}
