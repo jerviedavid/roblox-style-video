@@ -32,3 +32,24 @@ voice, captions, sound and story-authoring workflow. The command renders
 frames 0 through `N - 1` at 30 fps; ensure the soundtrack matches that length.
 The isolated workspace is gitignored. Neither this runner nor its npm install
 changes the root `package.json`, scripts, or Roblox renderer.
+
+## Portable Claude.ai chat upload
+
+To create a compact, standalone upload (the original plugin, bundled renderer,
+tools and pinned dependencies, without generated frames or installed packages):
+
+```powershell
+python pipelines\vintage\cloud\build_bundle.py
+```
+
+Upload `pipelines/vintage/vintage-claude-upload.zip` to Claude.ai with **Create
+and edit files** enabled and ask it to follow the included
+`CLAUDE_INSTRUCTIONS.md`. The ZIP can be extracted without the repository.
+Claude's code-execution environment still needs Node/npm, ffmpeg, browser
+system libraries, and permission to install Playwright Chromium; a chat upload
+alone does not guarantee a render. Try the 12-frame sample first and use
+short segments for longer videos. Claude's [documented chat upload
+formats](https://support.claude.com/en/articles/8241126-upload-files-to-claude)
+do not explicitly include ZIP: if the attachment is rejected, use Claude Code
+cloud with the repository instead. The archive is generated locally and
+gitignored.
