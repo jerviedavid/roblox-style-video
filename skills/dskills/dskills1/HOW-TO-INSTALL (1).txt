@@ -1,0 +1,39 @@
+LUMENSTICK STUDIO - ANIMATION PLUGINS FOR CLAUDE
+
+Files in this folder:
+  2D-Vintage-Animation.plugin   flat 2D cartoon characters in a hand-painted 3D world
+  Vox-Style-Animation.plugin    paper-collage explainers (cut-outs, tape, grain, big headlines)
+  2D-Modern-Animation.plugin    cinematic stick figures (needs the aiTrends 2D Studio plugin, see below)
+
+You need the Claude desktop app (Windows or Mac) with a paid plan, and you'll use the Code tab.
+
+INSTALL
+1. Download the .plugin file for the style you want. Don't unzip it.
+2. Open the Claude desktop app and add the .plugin file as a plugin (upload it in the
+   app's plugin settings).
+3. Restart the app.
+
+FIRST VIDEO
+1. Open the Code tab and choose an empty folder for your videos.
+2. Type:  set up the animation studio
+   Claude checks your computer and installs what's needed (Node.js, Python, ffmpeg).
+   Click "allow" when it asks.
+3. Drag your voiceover (mp3/wav) into the chat, or paste a script, and type for example:
+     Make a 2D vintage animation from this voiceover, 9:16 for Shorts.
+     Make a Vox style animation from this script.
+4. Wait for the finished MP4, two thumbnails and the title/description/hashtags.
+   Ask for changes in plain words ("the music is too loud", "bigger captions").
+
+No voiceover? Paste a script and a free AI voice ("Andrew") is made for you.
+
+TIPS
+- Don't let your PC sleep while it renders. Sleep freezes the render.
+- Record your voice clean, with no music. The plugin adds music.
+- Start with a 30-60 second Short.
+
+2D MODERN
+The 2D Modern style runs on the aiTrends 2D Studio plugin, made by aiTrends.
+Install that plugin from its creator first, then install 2D-Modern-Animation.plugin.
+
+License: MIT (c) 2026 Lumenstick Studio. Third-party notices are inside each plugin (licenses/).
+The Vox style uses Remotion: free for individuals and teams of up to 3, larger companies need a Remotion license.
