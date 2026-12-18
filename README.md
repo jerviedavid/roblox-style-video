@@ -17,6 +17,20 @@ Turn a script into a **Roblox-style video**. This Agent Skill for Claude Code, C
 
 ## From script to finished video
 
+For the separately downloaded 2D Vintage animation plugin, use the
+[isolated vintage pipeline](pipelines/vintage/README.md); it does not modify
+the Roblox video workflow below.
+The [isolated blocky 3D pipeline](pipelines/blocky/README.md) runs the separate
+`dskills2` story studio without changing either pipeline.
+The identical `dskills1` blocky package has its own
+[isolated studio](pipelines/blocky-dskills1/README.md).
+The archival [Vintage Dossier pipeline](pipelines/dossier/README.md) runs its
+own Remotion studio independently of those animation pipelines.
+The [Pinoy Animated Shorts pipeline](pipelines/pinoy/README.md) runs the
+`skill1rick` studio in another independent workspace.
+The [cartoon short pipeline](pipelines/cartoon-short/README.md) runs the
+`skill2rick` 2D-card/3D-world renderer in its own workspace.
+
 *The Last Cake* is a 45-second comedy told in 23 shots. Follow the cake from the café counter to a character’s hand in the [screenplay](examples/director-last-cake/script.txt), then see the close-ups and reactions in the [shot list](examples/director-last-cake/shotlist.md).
 
 1. **Write and cast.** Describe the set, dialogue and action. Choose consistent R6 or R15 looks. The director plans camera moves, blocking and timing.

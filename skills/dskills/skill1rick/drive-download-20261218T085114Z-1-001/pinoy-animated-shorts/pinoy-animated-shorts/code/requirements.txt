@@ -1,0 +1,4 @@
+# Python tools (voice timing, sound effects, contact sheets). Install once:  pip install -r requirements.txt
+faster-whisper>=1.0
+numpy
+pillow

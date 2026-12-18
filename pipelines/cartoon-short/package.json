@@ -1,0 +1,9 @@
+{
+  "name": "cartoon-short-pipeline",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.56.1",
+    "three": "0.160.0"
+  }
+}

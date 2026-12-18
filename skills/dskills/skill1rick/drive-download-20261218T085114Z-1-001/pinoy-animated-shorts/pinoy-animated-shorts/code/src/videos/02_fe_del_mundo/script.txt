@@ -1,0 +1,13 @@
+[hook@0.0] Inilagay niya ang mga premature na baby… sa basket ng labahan.
+[barrio@4.0] Sa probinsya, walang kuryente. Walang ospital na malapit.
+[saksakan@7.6] At ang incubator? Kailangan ng saksakan.
+[build@10.6] Kaya si Dr. Fe del Mundo, kumuha ng dalawang bamboo basket. Isinuksok niya ang maliit sa loob ng malaki. Pinalibutan niya ng hot water bottles.
+[doubt@20.6] Sabi ng iba: "Doktor ka ba talaga?" "Labada 'yan, hindi ospital!" "Mamamatay sa lamig 'yang bata!"
+[cold@27.6] At tama sila sa isang bagay: ang premature na baby, hindi kayang painitin ang sarili niya.
+[time@33.6] Isang oras. Isang gabi. Isang buong linggo.
+[warm@36.8] Pero ang loob ng basket… nanatiling mainit. At ang baby? Lumaban. Nabuhay.
+[thermos@41.6] Kasi ang dalawang basket, parang thermos ng kape mo: ang hangin sa pagitan, kinukulong ang init. Ang bote, nagbibigay. Walang kuryente. Walang makina. Kawayan lang.
+[laughed@51.6] Ang doktor na pinagtawanan?
+[news@53.6] Siya ang naging unang babaeng National Scientist ng Pilipinas. Nabuhay pa siya hanggang 99.
+[laundry@59.4] Yung mga tumawa? Ginagamit pa rin nila ang basket nila… sa labahan.
+[END@63.6]
