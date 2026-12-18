@@ -30,6 +30,10 @@ The [Pinoy Animated Shorts pipeline](pipelines/pinoy/README.md) runs the
 `skill1rick` studio in another independent workspace.
 The [cartoon short pipeline](pipelines/cartoon-short/README.md) runs the
 `skill2rick` 2D-card/3D-world renderer in its own workspace.
+To package a pipeline for a Claude.ai chat, follow the
+[portable pipeline skill](skills/portable-pipeline-zip/SKILL.md); the
+[Vintage upload ZIP](pipelines/vintage/vintage-claude-upload.zip) is the
+verified example, subject to Claude.ai's file-type and runtime limits.
 
 *The Last Cake* is a 45-second comedy told in 23 shots. Follow the cake from the café counter to a character’s hand in the [screenplay](examples/director-last-cake/script.txt), then see the close-ups and reactions in the [shot list](examples/director-last-cake/shotlist.md).
 

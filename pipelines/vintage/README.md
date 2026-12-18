@@ -51,5 +51,8 @@ alone does not guarantee a render. Try the 12-frame sample first and use
 short segments for longer videos. Claude's [documented chat upload
 formats](https://support.claude.com/en/articles/8241126-upload-files-to-claude)
 do not explicitly include ZIP: if the attachment is rejected, use Claude Code
-cloud with the repository instead. The archive is generated locally and
-gitignored.
+cloud with the repository instead. The archive is committed alongside the
+builder so it can also be downloaded directly. Rebuild and commit the archive
+after changing the portable runner or instructions. For other pipelines, follow the
+[portable packaging skill](../../skills/portable-pipeline-zip/SKILL.md);
+they are not automatically portable.

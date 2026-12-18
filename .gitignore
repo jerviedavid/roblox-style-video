@@ -13,7 +13,6 @@ tmp/
 pipelines/vintage/workspace/
 pipelines/vintage/__pycache__/
 pipelines/vintage/cloud/__pycache__/
-pipelines/vintage/vintage-claude-upload.zip
 pipelines/blocky/workspace/
 pipelines/blocky/__pycache__/
 pipelines/blocky-dskills1/workspace/
