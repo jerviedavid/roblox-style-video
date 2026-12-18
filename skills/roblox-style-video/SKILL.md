@@ -1,7 +1,7 @@
 ---
 name: roblox-style-video
 description: |
-  Roblox video generation for R6/R15 blocky avatars: generate 9:16 shorts, storyboards, offline MP4/GIF animatics, I2V/T2V prompts, and anti-drift checks.
+  Roblox video generation and topic-to-film direction for R6/R15 blocky avatars: turn a one-line topic into an original cinematic story, screenplay, multi-shot episode, storyboard, offline MP4/GIF, I2V/T2V prompts, and anti-drift checks.
   Use when the user asks to create a new video in this project, or wants a Roblox R6/R15 9:16 animatic, blocky 3D character shorts, machinima, Obby / Brookhaven / DOORS templates, Blender & Roblox Studio .luau export, character turnaround sheets, Douyin/Xiaohongshu/TikTok or YouTube Shorts, or prompts to prevent five human fingers / Lego C-claws in Kling (可灵), Seedance/Jimeng (即梦), Hailuo MiniMax (海螺), Wan (通义万相), Sora, or Runway, or to fix inconsistent Roblox characters, Lego studs, Minecraft voxels, realistic faces, or R15 joint loss.
   中文触发词包括 Roblox 视频生成、罗布乐思 R6 动画与竖屏分镜本地渲染、方块人竖屏短视频分镜、Obby 跑酷/Brookhaven/DOORS 与 Bacon Hair 小剧场、Luau 导出 Studio、眼神表演控制、防五指（防长五根人类手指）、防乐高积木凸点 C 型爪与 AI 视频防串味提示词。
 license: MIT
@@ -177,8 +177,7 @@ PROP cake "草莓蛋糕 / strawberry cake": cylinder 0.34x0.2 cream | cylinder 0
 PROP shades "墨镜 / sunglasses": box 0.34x0.07x0.03 black glossy
 SET cafe: base=none sky=#fde68a,#fff7ed floor=wood_planks:#c69260,#b6824f wall=#fef3c7,#fde68a
 PLACE counter @0,0,-0.7 id=counter set=cafe        PLACE stool @1.2,0,-0.2 id=stool1 seat=true set=cafe
-CAST: mo=commuter:Mo:grin:shirt=#14b8a6:pants=navy:hair=brown, noob=noob:Noob:deadpan:wear=shades@face
-PLACE cake counter      [action mo run -> counter]      [give mo cake]      [action noob sit -> stool1]      [drop mo]
+CAST: mo=commuter:Mo:grin:shirt=#14b8a6:pants=navy:hair=brown, noob=noob:Noob:deadpan:wear=shades@facePLACE cake counter      [action mo run -> counter]      [give mo cake]      [action noob sit -> stool1]      [drop mo]
 ```
 
 - Parts: `box sphere ellipsoid cylinder capsule cone torus wedge` (+ aliases), size `WxHxD`, `@x,y,z`, `rot=`, any colour (English/中文 name, `#hex`), material (`wood metal glass neon …`), pattern (`stripes checker dots`), `glow`; a word naming another PROP nests it. Without `@` a part rests on the ground.
@@ -357,8 +356,7 @@ Use `environment.assets[]` to place multiple GLB files in one scene. Reuse a GLB
     "camera": {
       "position": [0, 4.0, 10.5],
       "target": [0, 2.0, -1.4],
-      "fovFactor": 2.0
-    }
+      "fovFactor": 2.0    }
   }
 }
 ```
