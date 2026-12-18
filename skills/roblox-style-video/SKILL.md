@@ -1,7 +1,7 @@
 ---
 name: roblox-style-video
 description: |
-  Roblox video generation for R6/R15 blocky avatars: generate 9:16 shorts, storyboards, offline MP4/GIF animatics, I2V/T2V prompts, and anti-drift checks.
+  Roblox video generation and topic-to-film direction for R6/R15 blocky avatars: turn a one-line topic into an original cinematic story, screenplay, multi-shot episode, storyboard, offline MP4/GIF, I2V/T2V prompts, and anti-drift checks.
   Use when the user asks to create a new video in this project, or wants a Roblox R6/R15 9:16 animatic, blocky 3D character shorts, machinima, Obby / Brookhaven / DOORS templates, Blender & Roblox Studio .luau export, character turnaround sheets, Douyin/Xiaohongshu/TikTok or YouTube Shorts, or prompts to prevent five human fingers / Lego C-claws in Kling (可灵), Seedance/Jimeng (即梦), Hailuo MiniMax (海螺), Wan (通义万相), Sora, or Runway, or to fix inconsistent Roblox characters, Lego studs, Minecraft voxels, realistic faces, or R15 joint loss.
   中文触发词包括 Roblox 视频生成、罗布乐思 R6 动画与竖屏分镜本地渲染、方块人竖屏短视频分镜、Obby 跑酷/Brookhaven/DOORS 与 Bacon Hair 小剧场、Luau 导出 Studio、眼神表演控制、防五指（防长五根人类手指）、防乐高积木凸点 C 型爪与 AI 视频防串味提示词。
 license: MIT
@@ -34,6 +34,40 @@ A vague "Roblox character" prompt gives a video model too little to go on, so it
 8. **First-frame I2V anchor**: render or generate a turnaround sheet and shot keyframes first whenever several shots must keep the same clothes and face.
 
 **Prompt-writing principle / 写法原则.** Describe what should be on screen. Words like "no fingers", "zero studs" or "严禁乐高凸点" put the very thing you want to avoid in front of the model, so keep the positive prompt to positive descriptions and put every unwanted feature in the negative prompt, which `shot_compiler.mjs` and `avatar_spec.mjs` already write for you. Use the rescue patches in `drift_check.mjs` when a render still drifts.
+
+## Topic-Only Story-to-Video Mode / 一句话主题自动成片模式
+
+When a user asks to create a story, short film, or video from a topic (for example, "Create a cinematic Roblox story about a lost lantern and generate the video"), treat that as a request to run the complete story-to-video workflow. Do not make the user paste a long production prompt or ask them to repeat the standards in this skill.
+
+**Short invocation:**
+
+```text
+Use $roblox-style-video. Create an original cinematic Roblox short about: [TOPIC]. Write the story, direct every scene, and generate the video.
+```
+
+A topic alone is enough. Unless the user specifies otherwise, use these defaults:
+- Format: vertical 9:16, 1080×1920 delivery, 24 fps; use the repository's supported quality profiles and render draft before high quality.
+- Duration: target about 60 seconds; follow an explicitly requested duration and let the story determine shot count.
+- Visual style: authentic blocky Roblox R6 by default, cinematic finish, consistent character identity and environment seed.
+- Story presentation: English narration using the configured chipmunk Chatterbox voice reference by default; use dialogue or a combination when the story benefits from it. Honor explicit voice/language preferences.
+- Creative direction: original story, multiple story-appropriate locations when useful, expressive acting, motivated camera coverage, cinematic lighting, purposeful edits, and sound design.
+
+**Required execution order:**
+1. Read `references/story-director-standard.md`, `references/story-design.md`, and `references/cinematography-and-editing.md`. Inspect any reference video the user attached or explicitly named. If it is not accessible, say so; never invent a breakdown.
+2. Develop an original premise, protagonist goal, stakes, conflict, escalating complications, meaningful turn/reversal, climax, and satisfying ending. Do not copy a reference's plot, characters, dialogue, or exact shot sequence.
+3. Create a character bible and scene/location plan. Lock each character's visual DNA and performance DNA before directing.
+4. Write the screenplay/story beats, then run `scripts/director.mjs` to produce `episode.json` and `shotlist.md`. Do not hand-author a replacement schema or bypass the existing director unless a supported feature requires it.
+5. Review the shot list before rendering. Ensure each shot has a distinct narrative purpose, motivated framing and movement, clear blocking, continuity, reactions, and coverage. New locations need establishing coverage. Dialogue obeys screen direction and the 180-degree rule. Avoid repetitive shots and arbitrary camera changes.
+6. Generate narration/audio and measured timing when narration is used. Keep narration separate from character dialogue. Author visual events against the actual audio timeline, not estimated speech duration.
+7. Run `scripts/drift_check.mjs`; fix actionable story, acting, camera, continuity, asset, or readability warnings.
+8. Render a draft with `scripts/render_preview.mjs`, inspect the MP4/storyboard/contact sheet, fix visible issues, and render the final version at the best practical quality.
+9. Save every deliverable under a new topic-specific episode folder. Never overwrite another episode. Report the exact output paths, duration, shot count, assets, validation status, and any blockers.
+
+**Minimum deliverables for a full video request:** story/premise, screenplay, character bible, episode JSON, director shot list, asset manifest, validation report, storyboard/contact sheet, draft render, and final MP4. Do not claim a render, asset, or validation exists unless it was actually produced and checked.
+
+**Clarification policy:** Do not ask a multi-question intake form. Infer sensible creative details from the topic and defaults above. Ask one question only when a missing detail blocks execution (for example, an unavailable required reference file or a required choice between incompatible output formats).
+
+The detailed creative and technical standards are maintained in `references/story-director-standard.md`; this file is the default authority for topic-led story production.
 
 ## Seven Production Modes / 七种工作模式
 
@@ -143,8 +177,7 @@ PROP cake "草莓蛋糕 / strawberry cake": cylinder 0.34x0.2 cream | cylinder 0
 PROP shades "墨镜 / sunglasses": box 0.34x0.07x0.03 black glossy
 SET cafe: base=none sky=#fde68a,#fff7ed floor=wood_planks:#c69260,#b6824f wall=#fef3c7,#fde68a
 PLACE counter @0,0,-0.7 id=counter set=cafe        PLACE stool @1.2,0,-0.2 id=stool1 seat=true set=cafe
-CAST: mo=commuter:Mo:grin:shirt=#14b8a6:pants=navy:hair=brown, noob=noob:Noob:deadpan:wear=shades@face
-PLACE cake counter      [action mo run -> counter]      [give mo cake]      [action noob sit -> stool1]      [drop mo]
+CAST: mo=commuter:Mo:grin:shirt=#14b8a6:pants=navy:hair=brown, noob=noob:Noob:deadpan:wear=shades@facePLACE cake counter      [action mo run -> counter]      [give mo cake]      [action noob sit -> stool1]      [drop mo]
 ```
 
 - Parts: `box sphere ellipsoid cylinder capsule cone torus wedge` (+ aliases), size `WxHxD`, `@x,y,z`, `rot=`, any colour (English/中文 name, `#hex`), material (`wood metal glass neon …`), pattern (`stripes checker dots`), `glow`; a word naming another PROP nests it. Without `@` a part rests on the ground.
@@ -177,8 +210,7 @@ music ducking.
 {
   "narration": {
     "enabled": true,
-    "provider": "chatterbox",
-    "voiceId": "chipmunk",
+    "provider": "chatterbox",    "voiceId": "chipmunk",
     "language": "en",
     "speed": 1.0,
     "segments": [
@@ -324,8 +356,7 @@ Use `environment.assets[]` to place multiple GLB files in one scene. Reuse a GLB
     "camera": {
       "position": [0, 4.0, 10.5],
       "target": [0, 2.0, -1.4],
-      "fovFactor": 2.0
-    }
+      "fovFactor": 2.0    }
   }
 }
 ```
@@ -357,7 +388,6 @@ node scripts/export_roblox_studio.mjs --spec ./my-episode/episode.json --out ./m
 > **I2V First-Frame Anchor Best Practice (Local 3D vs. External Video Models)**: When feeding first-frame turnarounds or shot keyframes into external I2V engines (Kling, Seedance/Jimeng, Hailuo, Wan, Sora, Runway), prefer `--backend blender` true polygon-mesh turnarounds, native Roblox Studio captures, or high-fidelity T2I Roblox turnarounds (`avatar_spec.mjs`) rather than low-res placeholder frames so external video diffusion models inherit authentic Roblox proportions, crisp micro-bevels, and official face geometry.
 
 ## Quality and Honesty Boundaries / 质量与边界说明
-
 - **Self-contained local 3D video generation first.** `scripts/render_preview.mjs --spec <episode.json> --out-dir <dir>` directly renders real playable `.mp4` (H.264 + AAC audio) and `.gif` blocky 3D animations offline with zero external accounts or APIs. Optional prompt compilation (`shot_compiler.mjs`) is also included for users who wish to feed first-frame keyframes into external I2V models.
 - **Zero external npm dependencies.** All Node.js scripts use standard library modules only (`fs`, `path`, `zlib`, `child_process`, `os`), paired with Windows PowerShell `System.Drawing` and `ffmpeg` (with libass for captions) for board composition, editing and H.264 MP4 encoding.
 - **Local render cost is real.** The renderer is a CPU ray-marcher that animates every delivered frame: an 80 s episode takes roughly 7 min at `draft` on an 8-thread laptop and grows with plate resolution and AA at `standard` / `high` / `ultra` (the shot list prints an estimate). Say so before long renders and offer `draft` first.
