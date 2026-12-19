@@ -1,0 +1,21 @@
+{
+  "name": "lumenstick-2d-vintage",
+  "version": "1.0.0",
+  "description": "2D Vintage Animation: flat 2D cartoon characters in a colourful hand-painted 3D world. Bring a voiceover or a script and get a finished MP4 with music, captions, two thumbnails and post text.",
+  "author": {
+    "name": "Lumenstick Studio"
+  },
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "animation",
+    "voiceover",
+    "cartoon",
+    "vox",
+    "explainer",
+    "remotion",
+    "three.js",
+    "youtube shorts",
+    "faceless channel"
+  ]
+}

@@ -1,9 +1,18 @@
 # Isolated 2D Vintage video pipeline
 
 This pipeline uses the bundled `skills/dskills/dskills1/2D-Vintage-Animation.plugin`
-without installing it into the existing Roblox-style video pipeline. The plugin
-is a Claude plugin, but its self-contained example can render locally with
-Python 3.10+, Node.js 18+, npm, ffmpeg and Playwright Chromium.
+without installing it into the existing Roblox-style video pipeline. The
+Vintage plugin and authored video project are included under `workspace/`.
+The plugin is a Claude plugin, but its self-contained example can render
+locally with Python 3.10+, Node.js 18+, npm, ffmpeg and Playwright Chromium.
+
+The included project is **The Moon That Followed Us**. Its finished vertical
+video is `workspace/video/out/the_moon_that_followed_us.mp4`. The checked-in
+workspace contains source files and this final video; local Python/Node
+environments, generated audio stems, voice references, frame sequences, and
+other render intermediates are excluded. In particular, `zd3.wav` is not
+distributed. Supply a voice reference you have permission to use if generating
+a new cloned narration.
 
 From the repository root on Windows:
 
@@ -11,10 +20,12 @@ From the repository root on Windows:
 python pipelines\vintage\pipeline.py sample
 ```
 
-The first run extracts the plugin into `pipelines/vintage/workspace/plugin`,
-scaffolds `pipelines/vintage/workspace/video`, and installs its own npm
-dependencies and browser. It then renders the first 60 frames (2 seconds) of
-the bundled example to `pipelines/vintage/workspace/video/out/vintage-sample.mp4`.
+If the included plugin or project is absent, setup extracts the plugin into
+`pipelines/vintage/workspace/plugin` and scaffolds
+`pipelines/vintage/workspace/video`. Setup installs the project's npm
+dependencies and browser as needed. It then renders the first 60 frames (2
+seconds) of the bundled example to
+`pipelines/vintage/workspace/video/out/vintage-sample.mp4`.
 This sample has no voice or music because the plugin bundles only an example
 animation and word timings, not the original voice recording.
 
@@ -30,8 +41,9 @@ Omit `--audio` for a silent render. The output is
 `skills/2d-vintage-animation/SKILL.md` in the extracted plugin for the full
 voice, captions, sound and story-authoring workflow. The command renders
 frames 0 through `N - 1` at 30 fps; ensure the soundtrack matches that length.
-The isolated workspace is gitignored. Neither this runner nor its npm install
-changes the root `package.json`, scripts, or Roblox renderer.
+the workspace's local environments and generated render intermediates are
+gitignored. Neither this runner nor its npm install changes the root
+`package.json`, scripts, or Roblox renderer.
 
 ## Portable Claude.ai chat upload
 

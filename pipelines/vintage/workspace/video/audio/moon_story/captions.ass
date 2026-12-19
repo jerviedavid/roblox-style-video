@@ -1,0 +1,147 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00180F14,&H96000000,-1,0,0,0,100,100,1,0,1,7,4,2,60,60,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}JUN{\c&HFFFFFF&} WAS SURE
+Dialogue: 0,0:00:00.30,0:00:00.50,Cap,,0,0,0,,JUN {\c&H00F5FF&}WAS{\c&HFFFFFF&} SURE
+Dialogue: 0,0:00:00.50,0:00:00.80,Cap,,0,0,0,,JUN WAS {\c&H00F5FF&}SURE{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.80,0:00:01.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THE{\c&HFFFFFF&} MOON WAS
+Dialogue: 0,0:00:01.02,0:00:01.20,Cap,,0,0,0,,THE {\c&H00F5FF&}MOON{\c&HFFFFFF&} WAS
+Dialogue: 0,0:00:01.20,0:00:01.44,Cap,,0,0,0,,THE MOON {\c&H00F5FF&}WAS{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.44,0:00:01.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}FOLLOWING{\c&HFFFFFF&} HER
+Dialogue: 0,0:00:01.82,0:00:02.51,Cap,,0,0,0,,FOLLOWING {\c&H00F5FF&}HER{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.52,0:00:02.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}FROM{\c&HFFFFFF&} THE PARK
+Dialogue: 0,0:00:02.64,0:00:02.80,Cap,,0,0,0,,FROM {\c&H00F5FF&}THE{\c&HFFFFFF&} PARK
+Dialogue: 0,0:00:02.80,0:00:03.04,Cap,,0,0,0,,FROM THE {\c&H00F5FF&}PARK{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.04,0:00:03.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}BENCH{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.58,0:00:03.64,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}IT{\c&HFFFFFF&} PEEKED OVER
+Dialogue: 0,0:00:03.64,0:00:04.00,Cap,,0,0,0,,{\fscx97\fscy97}IT {\c&H00F5FF&}PEEKED{\c&HFFFFFF&} OVER
+Dialogue: 0,0:00:04.00,0:00:04.16,Cap,,0,0,0,,{\fscx97\fscy97}IT PEEKED {\c&H00F5FF&}OVER{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.16,0:00:04.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}HER{\c&HFFFFFF&} SHOULDER
+Dialogue: 0,0:00:04.32,0:00:05.15,Cap,,0,0,0,,HER {\c&H00F5FF&}SHOULDER{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.20,0:00:05.38,Cap,,0,0,0,,{\fscx68\fscy68\t(0,90,\fscx84\fscy84)}{\c&H00F5FF&}SHE{\c&HFFFFFF&} HURRIED DOWN
+Dialogue: 0,0:00:05.38,0:00:05.78,Cap,,0,0,0,,{\fscx84\fscy84}SHE {\c&H00F5FF&}HURRIED{\c&HFFFFFF&} DOWN
+Dialogue: 0,0:00:05.78,0:00:06.00,Cap,,0,0,0,,{\fscx84\fscy84}SHE HURRIED {\c&H00F5FF&}DOWN{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.00,0:00:06.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THE{\c&HFFFFFF&} PIER
+Dialogue: 0,0:00:06.14,0:00:06.76,Cap,,0,0,0,,THE {\c&H00F5FF&}PIER{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.76,0:00:06.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THE{\c&HFFFFFF&} MOON CAME
+Dialogue: 0,0:00:06.84,0:00:07.06,Cap,,0,0,0,,THE {\c&H00F5FF&}MOON{\c&HFFFFFF&} CAME
+Dialogue: 0,0:00:07.06,0:00:07.56,Cap,,0,0,0,,THE MOON {\c&H00F5FF&}CAME{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.56,0:00:08.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}TOO{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.02,0:00:08.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}HER{\c&HFFFFFF&} BROTHER
+Dialogue: 0,0:00:08.10,0:00:08.48,Cap,,0,0,0,,HER {\c&H00F5FF&}BROTHER{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.48,0:00:08.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}KITO{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.70,0:00:08.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}HAD{\c&HFFFFFF&} A TEST
+Dialogue: 0,0:00:08.88,0:00:08.96,Cap,,0,0,0,,HAD {\c&H00F5FF&}A{\c&HFFFFFF&} TEST
+Dialogue: 0,0:00:08.96,0:00:09.67,Cap,,0,0,0,,HAD A {\c&H00F5FF&}TEST{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.84,0:00:09.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}HE{\c&HFFFFFF&} POINTED AT
+Dialogue: 0,0:00:09.94,0:00:10.32,Cap,,0,0,0,,HE {\c&H00F5FF&}POINTED{\c&HFFFFFF&} AT
+Dialogue: 0,0:00:10.32,0:00:10.48,Cap,,0,0,0,,HE POINTED {\c&H00F5FF&}AT{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.48,0:00:10.62,Cap,,0,0,0,,{\fscx68\fscy68\t(0,90,\fscx84\fscy84)}{\c&H00F5FF&}THE{\c&HFFFFFF&} NEARBY TREES
+Dialogue: 0,0:00:10.62,0:00:10.94,Cap,,0,0,0,,{\fscx84\fscy84}THE {\c&H00F5FF&}NEARBY{\c&HFFFFFF&} TREES
+Dialogue: 0,0:00:10.94,0:00:11.38,Cap,,0,0,0,,{\fscx84\fscy84}THE NEARBY {\c&H00F5FF&}TREES{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.38,0:00:11.80,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}AS{\c&HFFFFFF&} THEY WALKED
+Dialogue: 0,0:00:11.80,0:00:11.98,Cap,,0,0,0,,{\fscx97\fscy97}AS {\c&H00F5FF&}THEY{\c&HFFFFFF&} WALKED
+Dialogue: 0,0:00:11.98,0:00:12.70,Cap,,0,0,0,,{\fscx97\fscy97}AS THEY {\c&H00F5FF&}WALKED{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.70,0:00:12.76,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}THE{\c&HFFFFFF&} TREES SLID
+Dialogue: 0,0:00:12.76,0:00:13.12,Cap,,0,0,0,,{\fscx97\fscy97}THE {\c&H00F5FF&}TREES{\c&HFFFFFF&} SLID
+Dialogue: 0,0:00:13.12,0:00:13.66,Cap,,0,0,0,,{\fscx97\fscy97}THE TREES {\c&H00F5FF&}SLID{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.66,0:00:13.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}PAST{\c&HFFFFFF&} THE MOON
+Dialogue: 0,0:00:13.92,0:00:14.18,Cap,,0,0,0,,PAST {\c&H00F5FF&}THE{\c&HFFFFFF&} MOON
+Dialogue: 0,0:00:14.18,0:00:14.85,Cap,,0,0,0,,PAST THE {\c&H00F5FF&}MOON{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.88,0:00:14.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}BUT{\c&HFFFFFF&} THE MOON
+Dialogue: 0,0:00:14.98,0:00:15.08,Cap,,0,0,0,,BUT {\c&H00F5FF&}THE{\c&HFFFFFF&} MOON
+Dialogue: 0,0:00:15.08,0:00:15.34,Cap,,0,0,0,,BUT THE {\c&H00F5FF&}MOON{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.34,0:00:15.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}BARELY{\c&HFFFFFF&} MOVED
+Dialogue: 0,0:00:15.90,0:00:16.79,Cap,,0,0,0,,BARELY {\c&H00F5FF&}MOVED{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.88,0:00:16.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THEN{\c&HFFFFFF&} A CLOUD
+Dialogue: 0,0:00:16.96,0:00:17.12,Cap,,0,0,0,,THEN {\c&H00F5FF&}A{\c&HFFFFFF&} CLOUD
+Dialogue: 0,0:00:17.12,0:00:17.54,Cap,,0,0,0,,THEN A {\c&H00F5FF&}CLOUD{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.54,0:00:17.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}COVERED{\c&HFFFFFF&} IT
+Dialogue: 0,0:00:17.88,0:00:18.30,Cap,,0,0,0,,COVERED {\c&H00F5FF&}IT{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.30,0:00:18.50,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}AND{\c&HFFFFFF&} ITS SILVER
+Dialogue: 0,0:00:18.50,0:00:18.66,Cap,,0,0,0,,{\fscx97\fscy97}AND {\c&H00F5FF&}ITS{\c&HFFFFFF&} SILVER
+Dialogue: 0,0:00:18.66,0:00:19.00,Cap,,0,0,0,,{\fscx97\fscy97}AND ITS {\c&H00F5FF&}SILVER{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.00,0:00:19.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}PATH{\c&HFFFFFF&} VANISHED
+Dialogue: 0,0:00:19.32,0:00:19.90,Cap,,0,0,0,,PATH {\c&H00F5FF&}VANISHED{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.90,0:00:20.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}FROM{\c&HFFFFFF&} THE LAKE
+Dialogue: 0,0:00:20.26,0:00:20.40,Cap,,0,0,0,,FROM {\c&H00F5FF&}THE{\c&HFFFFFF&} LAKE
+Dialogue: 0,0:00:20.40,0:00:21.03,Cap,,0,0,0,,FROM THE {\c&H00F5FF&}LAKE{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.14,0:00:21.30,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}WHEN{\c&HFFFFFF&} THE CLOUD
+Dialogue: 0,0:00:21.30,0:00:21.42,Cap,,0,0,0,,{\fscx97\fscy97}WHEN {\c&H00F5FF&}THE{\c&HFFFFFF&} CLOUD
+Dialogue: 0,0:00:21.42,0:00:21.74,Cap,,0,0,0,,{\fscx97\fscy97}WHEN THE {\c&H00F5FF&}CLOUD{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.74,0:00:22.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}DRIFTED{\c&HFFFFFF&} AWAY
+Dialogue: 0,0:00:22.08,0:00:22.78,Cap,,0,0,0,,DRIFTED {\c&H00F5FF&}AWAY{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.78,0:00:22.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THE{\c&HFFFFFF&} PATH
+Dialogue: 0,0:00:22.82,0:00:23.10,Cap,,0,0,0,,THE {\c&H00F5FF&}PATH{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.10,0:00:24.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}RETURNED{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.04,0:00:24.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}STRETCHING{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.26,0:00:24.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}TOWARD{\c&HFFFFFF&} THEIR
+Dialogue: 0,0:00:24.64,0:00:24.84,Cap,,0,0,0,,TOWARD {\c&H00F5FF&}THEIR{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.84,0:00:25.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}FEET{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.60,0:00:25.72,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}THE{\c&HFFFFFF&} MOON ISN'T
+Dialogue: 0,0:00:25.72,0:00:26.02,Cap,,0,0,0,,{\fscx97\fscy97}THE {\c&H00F5FF&}MOON{\c&HFFFFFF&} ISN'T
+Dialogue: 0,0:00:26.02,0:00:26.42,Cap,,0,0,0,,{\fscx97\fscy97}THE MOON {\c&H00F5FF&}ISN'T{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.42,0:00:26.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}IN{\c&HFFFFFF&} THE WATER
+Dialogue: 0,0:00:26.58,0:00:26.66,Cap,,0,0,0,,IN {\c&H00F5FF&}THE{\c&HFFFFFF&} WATER
+Dialogue: 0,0:00:26.66,0:00:27.16,Cap,,0,0,0,,IN THE {\c&H00F5FF&}WATER{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.16,0:00:27.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}KITO{\c&HFFFFFF&} SAID
+Dialogue: 0,0:00:27.38,0:00:27.68,Cap,,0,0,0,,KITO {\c&H00F5FF&}SAID{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.68,0:00:27.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}IT{\c&HFFFFFF&} IS SO
+Dialogue: 0,0:00:27.94,0:00:28.54,Cap,,0,0,0,,IT {\c&H00F5FF&}IS{\c&HFFFFFF&} SO
+Dialogue: 0,0:00:28.54,0:00:28.84,Cap,,0,0,0,,IT IS {\c&H00F5FF&}SO{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.84,0:00:29.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}FAR{\c&HFFFFFF&} AWAY THAT
+Dialogue: 0,0:00:29.16,0:00:29.48,Cap,,0,0,0,,FAR {\c&H00F5FF&}AWAY{\c&HFFFFFF&} THAT
+Dialogue: 0,0:00:29.48,0:00:30.00,Cap,,0,0,0,,FAR AWAY {\c&H00F5FF&}THAT{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.00,0:00:30.14,Cap,,0,0,0,,{\fscx68\fscy68\t(0,90,\fscx84\fscy84)}{\c&H00F5FF&}OUR{\c&HFFFFFF&} STEPS BARELY
+Dialogue: 0,0:00:30.14,0:00:30.36,Cap,,0,0,0,,{\fscx84\fscy84}OUR {\c&H00F5FF&}STEPS{\c&HFFFFFF&} BARELY
+Dialogue: 0,0:00:30.36,0:00:30.90,Cap,,0,0,0,,{\fscx84\fscy84}OUR STEPS {\c&H00F5FF&}BARELY{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.90,0:00:31.30,Cap,,0,0,0,,{\fscx73\fscy73\t(0,90,\fscx90\fscy90)}{\c&H00F5FF&}CHANGE{\c&HFFFFFF&} WHERE IT
+Dialogue: 0,0:00:31.30,0:00:31.56,Cap,,0,0,0,,{\fscx90\fscy90}CHANGE {\c&H00F5FF&}WHERE{\c&HFFFFFF&} IT
+Dialogue: 0,0:00:31.56,0:00:31.66,Cap,,0,0,0,,{\fscx90\fscy90}CHANGE WHERE {\c&H00F5FF&}IT{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.66,0:00:31.94,Cap,,0,0,0,,{\fscx63\fscy63\t(0,90,\fscx77\fscy77)}{\c&H00F5FF&}APPEARS{\c&HFFFFFF&} IN THE SKY
+Dialogue: 0,0:00:31.94,0:00:32.08,Cap,,0,0,0,,{\fscx77\fscy77}APPEARS {\c&H00F5FF&}IN{\c&HFFFFFF&} THE SKY
+Dialogue: 0,0:00:32.08,0:00:32.16,Cap,,0,0,0,,{\fscx77\fscy77}APPEARS IN {\c&H00F5FF&}THE{\c&HFFFFFF&} SKY
+Dialogue: 0,0:00:32.16,0:00:32.91,Cap,,0,0,0,,{\fscx77\fscy77}APPEARS IN THE {\c&H00F5FF&}SKY{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.16,0:00:33.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THAT{\c&HFFFFFF&} SHINING
+Dialogue: 0,0:00:33.44,0:00:33.78,Cap,,0,0,0,,THAT {\c&H00F5FF&}SHINING{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.78,0:00:34.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}PATH{\c&HFFFFFF&} IS ITS
+Dialogue: 0,0:00:34.04,0:00:34.28,Cap,,0,0,0,,PATH {\c&H00F5FF&}IS{\c&HFFFFFF&} ITS
+Dialogue: 0,0:00:34.28,0:00:34.44,Cap,,0,0,0,,PATH IS {\c&H00F5FF&}ITS{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.44,0:00:34.66,Cap,,0,0,0,,{\fscx71\fscy71\t(0,90,\fscx87\fscy87)}{\c&H00F5FF&}LIGHT{\c&HFFFFFF&} REFLECTED
+Dialogue: 0,0:00:34.66,0:00:35.14,Cap,,0,0,0,,{\fscx87\fscy87}LIGHT {\c&H00F5FF&}REFLECTED{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.14,0:00:35.30,Cap,,0,0,0,,{\fscx73\fscy73\t(0,90,\fscx90\fscy90)}{\c&H00F5FF&}ON{\c&HFFFFFF&} THE RIPPLING
+Dialogue: 0,0:00:35.30,0:00:35.40,Cap,,0,0,0,,{\fscx90\fscy90}ON {\c&H00F5FF&}THE{\c&HFFFFFF&} RIPPLING
+Dialogue: 0,0:00:35.40,0:00:35.70,Cap,,0,0,0,,{\fscx90\fscy90}ON THE {\c&H00F5FF&}RIPPLING{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.70,0:00:36.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}LAKE{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.66,0:00:37.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}JUN{\c&HFFFFFF&} LOOKED UP
+Dialogue: 0,0:00:37.02,0:00:37.38,Cap,,0,0,0,,JUN {\c&H00F5FF&}LOOKED{\c&HFFFFFF&} UP
+Dialogue: 0,0:00:37.38,0:00:37.90,Cap,,0,0,0,,JUN LOOKED {\c&H00F5FF&}UP{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.90,0:00:38.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}SHE{\c&HFFFFFF&} WAVED TO
+Dialogue: 0,0:00:38.12,0:00:38.60,Cap,,0,0,0,,SHE {\c&H00F5FF&}WAVED{\c&HFFFFFF&} TO
+Dialogue: 0,0:00:38.60,0:00:38.84,Cap,,0,0,0,,SHE WAVED {\c&H00F5FF&}TO{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.84,0:00:38.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THE{\c&HFFFFFF&} MOON
+Dialogue: 0,0:00:38.96,0:00:39.54,Cap,,0,0,0,,THE {\c&H00F5FF&}MOON{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.54,0:00:39.62,Cap,,0,0,0,,{\fscx68\fscy68\t(0,90,\fscx84\fscy84)}{\c&H00F5FF&}IT{\c&HFFFFFF&} COULDN'T WAVE
+Dialogue: 0,0:00:39.62,0:00:39.96,Cap,,0,0,0,,{\fscx84\fscy84}IT {\c&H00F5FF&}COULDN'T{\c&HFFFFFF&} WAVE
+Dialogue: 0,0:00:39.96,0:00:40.10,Cap,,0,0,0,,{\fscx84\fscy84}IT COULDN'T {\c&H00F5FF&}WAVE{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.10,0:00:40.40,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}BACK{\c&HFFFFFF&} OF COURSE
+Dialogue: 0,0:00:40.40,0:00:40.60,Cap,,0,0,0,,{\fscx97\fscy97}BACK {\c&H00F5FF&}OF{\c&HFFFFFF&} COURSE
+Dialogue: 0,0:00:40.60,0:00:41.30,Cap,,0,0,0,,{\fscx97\fscy97}BACK OF {\c&H00F5FF&}COURSE{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.30,0:00:41.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}BUT{\c&HFFFFFF&} THE WATER
+Dialogue: 0,0:00:41.52,0:00:41.66,Cap,,0,0,0,,BUT {\c&H00F5FF&}THE{\c&HFFFFFF&} WATER
+Dialogue: 0,0:00:41.66,0:00:41.90,Cap,,0,0,0,,BUT THE {\c&H00F5FF&}WATER{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.90,0:00:42.42,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}WINKED{\c&HFFFFFF&} AND JUN
+Dialogue: 0,0:00:42.42,0:00:42.60,Cap,,0,0,0,,{\fscx97\fscy97}WINKED {\c&H00F5FF&}AND{\c&HFFFFFF&} JUN
+Dialogue: 0,0:00:42.60,0:00:42.96,Cap,,0,0,0,,{\fscx97\fscy97}WINKED AND {\c&H00F5FF&}JUN{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.96,0:00:43.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}DECIDED{\c&HFFFFFF&} THAT
+Dialogue: 0,0:00:43.40,0:00:43.64,Cap,,0,0,0,,DECIDED {\c&H00F5FF&}THAT{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.64,0:00:44.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}COUNTED{\c&HFFFFFF&}
