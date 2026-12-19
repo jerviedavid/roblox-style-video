@@ -1,0 +1,117 @@
+# Snx Blender pipeline for the rskill2 downloads
+
+This isolated pipeline runs the locally downloaded `snx-style` skill and its
+camera and 3D-check sister skills. It discovers the HDRIs and ambientCG
+textures under `skills/dskills/rskill2` and keeps all scene builds, frame
+renders, reviews, and finished videos under its own ignored `workspace`
+directory. It does not modify the main Roblox renderer or the extracted skill.
+
+## Requirements
+
+- Blender 4.2 or newer
+- FFmpeg
+- Python 3 with Pillow and NumPy
+- The Roblox Starter Rig and HD Faces required by the Snx skill
+- A recorded narration file and its word timings JSON
+
+The supplied HDRIs and texture maps are detected automatically. The local
+VDB effects and model archives remain available in the assets folder, but
+aren't placed into a scene automatically: each one needs an intentional
+placement and timing in the scene script. The skill's setup check reports
+required assets that still need to be supplied. The rig download is not
+included in this repository; do not redistribute its files.
+
+## Set up
+
+From the repository root in PowerShell:
+
+```powershell
+python pipelines\snx-rskill2\pipeline.py init
+python pipelines\snx-rskill2\pipeline.py prepare-assets
+python pipelines\snx-rskill2\pipeline.py setup
+python pipelines\snx-rskill2\pipeline.py check
+```
+
+`init` writes `pipelines\snx-rskill2\workspace\snx_config.json`. It points
+`assets_dir` at the local rskill2 download folder and stores project output in
+`pipelines\snx-rskill2\workspace\project`. If Blender is not on `PATH`, edit
+the `blender` value in the config to its full executable path. If your assets
+are elsewhere, pass `--assets-dir` to `init` or edit `assets_dir`.
+`prepare-assets` expands the nested Quaternius and KayKit animation packs into
+short-path folders under `skills\dskills\rskill2\_snx_extracted` so the skill's
+automatic asset search can find them on Windows. It does not modify or delete
+the original archives.
+
+The default config and output folders are ignored by Git. To use a different
+config, pass `--config <path>` to each command. A different skill checkout can
+be selected with `--skill-root <snx-style-skills-main-folder>`.
+`setup` installs Pillow and NumPy into an isolated `.venv` under the project
+folder and runs the skill's setup check. Blender and the licensed rig/faces
+must still be installed or configured separately.
+
+Preview renders default to 50% of the configured width and height. On a
+CPU-limited machine, set `preview_resolution_percent` in
+`workspace\snx_config.json` to a lower integer (for example `10`) to make
+preview generation faster. The fast preview uses one Eevee sample and disables
+ray tracing. Set `preview_frame_step` to a positive integer greater than `1`
+to render fewer frames and hold each rendered frame until the next sample;
+this makes review renders faster but less smooth. Final renders always use
+full resolution and every frame. The example town uses 48 crowd characters by
+default; lower `crowd_count` (or set it to `0`) in the config to reduce scene
+build time and memory use.
+
+## Preview, review, render
+
+The included town scene is an example build. Use your own original scene
+script and narration for a publishable video. A word-timing file should be a
+JSON list of `{ "word": "...", "start": 0.0, "end": 0.2 }` objects (or an
+object with a `words` list), with time values in seconds from the start of the
+rendered segment.
+
+Build a scene independently, if desired:
+
+```powershell
+python pipelines\snx-rskill2\pipeline.py build --name my-short --scene C:\path\to\scene.py
+```
+
+Render a low-resolution preview with captions and narration:
+
+```powershell
+python pipelines\snx-rskill2\pipeline.py generate `
+  --name my-short `
+  --audio C:\path\to\narration.wav `
+  --words C:\path\to\timeline_words.json `
+  --end-frame 1093
+```
+
+The preview MP4, contact sheet, and generated `.blend` are printed by the
+command. Review both the video and contact sheet. Final rendering requires the
+same reviewed scene, audio, timings, frame range, and config:
+
+```powershell
+python pipelines\snx-rskill2\pipeline.py generate `
+  --name my-short `
+  --blend C:\path\to\the\printed\scene.blend `
+  --audio C:\path\to\narration.wav `
+  --words C:\path\to\timeline_words.json `
+  --end-frame 1093 `
+  --quality final `
+  --approve-preview
+```
+
+Before a final render, the pipeline runs the Snx camera QA and 3D intersection
+checks; any failure stops the render. Review the first, middle, and last frame
+of each shot after rendering as required by the skill. Final MP4s are written
+to `workspace\project\renders`; preview MP4s and contact sheets are written to
+`workspace\project\reviews`.
+
+Use `--start-frame` when rendering a segment from a later point in the scene.
+The `--end-frame` is explicit to avoid accidentally rendering the wrong
+duration. Scene duration and frame rate must match the narration word timings.
+
+To turn a longer scene into a complete short, `render_retimed.py` samples its
+entire frame range evenly into the desired output-frame count. For example,
+300 output frames at 30 fps make a 10-second video. Point the renderer at a
+dedicated frame folder, then assemble and join those frames with narration as
+above; keep the assembly config at 30 fps and the word timings within 10
+seconds.

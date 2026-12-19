@@ -30,6 +30,8 @@ The [Pinoy Animated Shorts pipeline](pipelines/pinoy/README.md) runs the
 `skill1rick` studio in another independent workspace.
 The [cartoon short pipeline](pipelines/cartoon-short/README.md) runs the
 `skill2rick` 2D-card/3D-world renderer in its own workspace.
+The [Snx Blender pipeline](pipelines/snx-rskill2/README.md) runs the separately
+downloaded Snx style skills with the local rskill2 HDRIs and textures.
 To package a pipeline for a Claude.ai chat, follow the
 [portable pipeline skill](skills/portable-pipeline-zip/SKILL.md); the
 [Vintage upload ZIP](pipelines/vintage/vintage-claude-upload.zip) is the
