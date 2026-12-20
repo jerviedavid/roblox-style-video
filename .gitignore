@@ -10,23 +10,15 @@ node_modules/
 *.log
 tmp/
 .temp/
-# Keep Vintage source and the finished short; ignore local setup and render intermediates.
+# Keep local environments, dependency installs, caches, and regenerable frame intermediates out of Git.
 pipelines/vintage/workspace/chatterbox-env/
-pipelines/vintage/workspace/planning/
 pipelines/vintage/workspace/**/.venv/
+pipelines/vintage/workspace/**/__pycache__/
 pipelines/vintage/workspace/video/node_modules/
 pipelines/vintage/workspace/video/frames/
 pipelines/vintage/workspace/video/work/
 pipelines/vintage/workspace/video/stills/
 pipelines/vintage/workspace/video/thumb/
-pipelines/vintage/workspace/video/out/*
-!pipelines/vintage/workspace/video/out/the_moon_that_followed_us.mp4
-pipelines/vintage/workspace/video/**/*.wav
-pipelines/vintage/workspace/video/**/*.mp3
-pipelines/vintage/workspace/video/.ready
-pipelines/vintage/workspace/video/script.txt
-pipelines/vintage/workspace/video/voice_spoken.txt
-pipelines/vintage/workspace/**/__pycache__/
 pipelines/vintage/__pycache__/
 pipelines/vintage/cloud/__pycache__/
 pipelines/blocky/workspace/

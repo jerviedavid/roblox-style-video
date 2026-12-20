@@ -1,0 +1,84 @@
+{
+  "pipeline": "Vintage 2D Animation",
+  "source_of_truth": [
+    "pipelines/vintage/workspace/video/web/cast.js",
+    "pipelines/vintage/workspace/video/web/toonbase.js",
+    "pipelines/vintage/workspace/video/web/main.js"
+  ],
+  "characters": {
+    "available_templates": [
+      "jun",
+      "kito"
+    ],
+    "customization": "The renderer supports custom color palettes and styling through web/cast.js; new cast designs require implementation work."
+  },
+  "expressions": [
+    "neutral",
+    "stern",
+    "grin",
+    "laugh",
+    "whistle",
+    "nervous",
+    "shock",
+    "relief",
+    "relief_open",
+    "dazed",
+    "pained",
+    "smile",
+    "smile_closed",
+    "lick",
+    "sad",
+    "sadlook",
+    "hope",
+    "soft",
+    "closed"
+  ],
+  "character_poses": [
+    "hang",
+    "string",
+    "stringLow",
+    "clutch",
+    "heart",
+    "reach",
+    "photo",
+    "open",
+    "seat",
+    "up",
+    "wave",
+    "hip",
+    "cheek",
+    "sad"
+  ],
+  "held_props": [
+    "photo"
+  ],
+  "effect_cards": [
+    "burst",
+    "puff",
+    "stars",
+    "sparkle",
+    "dream",
+    "rain",
+    "heart",
+    "crack",
+    "mug",
+    "sunny",
+    "shield",
+    "leaf",
+    "glow"
+  ],
+  "existing_environment": [
+    "grassy park and flower beds",
+    "lakeshore and open water",
+    "stone shoreline and paved paths",
+    "wooden bench and lampposts",
+    "wooden pier",
+    "trees, bushes, distant hills, and small houses"
+  ],
+  "production_limits": [
+    "The set is a single built-in lakeside park; other locations require custom environment work.",
+    "The listed characters, poses, props, and effect cards are renderer capabilities, not separate downloadable image/model files.",
+    "Do not assume an unlisted prop or character exists. Mark requested additions as custom work.",
+    "Use the existing 9:16, 1080 x 1920, 30 fps composition unless the brief explicitly changes it."
+  ]
+}
