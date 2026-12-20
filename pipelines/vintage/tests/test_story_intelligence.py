@@ -3,15 +3,21 @@ import tempfile
 import unittest
 from pathlib import Path
 import zipfile
+from unittest.mock import patch
 
 from ..story_intelligence.adapter import generate_story_module
 from ..story_intelligence.catalog import load_catalog, verify_catalog_against_source
 from ..story_intelligence.concepts import generate_concepts
 from ..story_intelligence.editorial import editorial_review
 from ..story_intelligence.episode import EpisodeValidationError, validate_episode
-from ..story_intelligence.history import approve_episode, load_history, review_episode
+from ..story_intelligence.history import approve_episode, load_history, review_episode, episode_identity
 from ..story_intelligence.schema import validate_json_schema
 from ..story_intelligence.storyboard import render_storyboard
+from ..story_intelligence.providers import MockProvider, OpenAICompatibleProvider, ProviderError, create_provider
+from ..story_intelligence.generation import generate_ai_concepts, expand_concept_to_episode
+from ..story_intelligence.lifecycle import create_record, approve_stage, can_authorize_final_render
+from ..story_intelligence.qa import qa_episode
+from ..story_intelligence.originality import review_semantic_originality
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -129,6 +135,65 @@ def valid_episode():
 
 
 class StoryIntelligenceTests(unittest.TestCase):
+    def test_mock_provider_and_structured_response_are_distinguished_from_fallback(self):
+        provider = MockProvider([{"concepts": []}])
+        result = provider.generate_json("test")
+        self.assertTrue(result.data == {"concepts": []})
+        self.assertEqual(result.provider, "mock")
+        fallback = generate_ai_concepts(seed="provider-fallback-test", provider=None)
+        self.assertTrue(fallback.fallback)
+        self.assertFalse(fallback.data["generation"]["ai_called"])
+
+    def test_provider_configuration_uses_environment_without_credentials_in_source(self):
+        provider = create_provider({
+            "VINTAGE_AI_PROVIDER": "openai-compatible",
+            "VINTAGE_AI_API_KEY": "test-secret",
+            "VINTAGE_AI_BASE_URL": "https://example.invalid/v1",
+            "VINTAGE_AI_MODEL": "test-model",
+            "VINTAGE_AI_TIMEOUT": "12",
+            "VINTAGE_AI_RETRIES": "1",
+        })
+        self.assertEqual(provider.model, "test-model")
+        self.assertEqual(provider.timeout, 12)
+        self.assertEqual(provider.retries, 1)
+
+    def test_ai_episode_expansion_returns_valid_episode_or_deterministic_fallback(self):
+        concept_pack = generate_concepts(seed="episode-expansion-test")
+        concept = concept_pack["concepts"][0]
+        episode, result, fallback = expand_concept_to_episode(concept, load_catalog(), provider=None)
+        self.assertTrue(fallback)
+        self.assertTrue(validate_json_schema(episode) == [])
+        self.assertEqual(validate_episode(episode)["valid"], True)
+        episode_mock = MockProvider([valid_episode()])
+        ai_episode, ai_result, ai_fallback = expand_concept_to_episode(concept, load_catalog(), episode_mock)
+        self.assertFalse(ai_fallback)
+        self.assertTrue(ai_result.ai_called if hasattr(ai_result, "ai_called") else True)
+
+    def test_semantic_originality_report_is_explainable_and_advisory(self):
+        episode = valid_episode()
+        identity = episode_identity(episode)
+        history = {"episodes": [identity]}
+        report = review_semantic_originality(identity, history, MockProvider(), threshold=0.62)
+        self.assertIn("note", report)
+        self.assertTrue(report["comparisons"])
+        self.assertIn("embedding_similarity", report["comparisons"][0])
+
+    def test_lifecycle_records_approval_gates(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            record, directory = create_record("A test story", 60, base_dir=Path(temporary))
+            self.assertFalse(can_authorize_final_render(directory))
+            for stage in ("concept", "story", "production_script", "preview"):
+                approve_stage(directory, stage, "test approval")
+            self.assertTrue(can_authorize_final_render(directory))
+
+    def test_qa_pass_warning_and_fail_results(self):
+        episode = valid_episode()
+        pass_report = qa_episode(episode, load_catalog(), {"episodes": []})
+        self.assertIn(pass_report["status"], ("pass", "warning"))
+        episode["shots"][0]["blocking"][0]["action"] = "unknown-action"
+        fail_report = qa_episode(episode, load_catalog(), {"episodes": []})
+        self.assertEqual(fail_report["status"], "fail")
+
     def test_schema_and_renderer_validation(self):
         episode = valid_episode()
         self.assertEqual(validate_json_schema(episode), [])

@@ -1,5 +1,30 @@
 # Vintage Story Intelligence authoring workflow
 
+## V3 AI production workflow
+
+Set the optional provider environment variables before running `story-intel generate`:
+
+```powershell
+$env:VINTAGE_AI_PROVIDER = "openai-compatible"
+$env:VINTAGE_AI_API_KEY = "your-key"
+$env:VINTAGE_AI_BASE_URL = "https://api.openai.com/v1"
+$env:VINTAGE_AI_MODEL = "gpt-4o-mini"
+$env:VINTAGE_AI_TIMEOUT = "60"
+$env:VINTAGE_AI_RETRIES = "2"
+```
+
+Compatible `/chat/completions` and `/embeddings` endpoints can be used. The provider implementation uses environment variables only; credentials are not stored in source or records. `--provider none` or a provider failure clearly marks deterministic fallback and does not claim that an AI call occurred.
+
+```powershell
+python pipelines\vintage\pipeline.py story-intel generate --topic "a friendship repaired by listening" --seconds 60 --seed stable-one
+python pipelines\vintage\pipeline.py story-intel semantic-review path\to\episode.json
+python pipelines\vintage\pipeline.py story-intel qa path\to\episode.json
+python pipelines\vintage\pipeline.py story-intel preview path\to\episode.json --frames 12 --encode
+```
+
+Generated concepts and complete episodes are stored in lifecycle production directories under `workspace/planning/story-intelligence/productions/<episode-id>/`. Lifecycle approvals are explicit. The system never publishes or performs a final render automatically.
+
+
 The story-intelligence tools plan stories and validate declarative episode
 specifications. They do not call an AI service, write the finished script, or
 edit the renderer. Pass a generated scriptwriter prompt to the AI tool you

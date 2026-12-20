@@ -8,6 +8,17 @@ The project is initially the bundled **65.43-second example**, not your own stor
 
 ## Story intelligence
 
+Optional AI provider variables:
+
+```bash
+export VINTAGE_AI_PROVIDER=openai-compatible
+export VINTAGE_AI_API_KEY=your-key
+export VINTAGE_AI_BASE_URL=https://api.openai.com/v1
+export VINTAGE_AI_MODEL=gpt-4o-mini
+```
+
+Do not put credentials in the ZIP or committed files. Use `--provider none` for deterministic fallback. An AI call or preview render is not reported as successful unless the provider or renderer actually completes.
+
 The ZIP also contains `story_intelligence/`, an asset-aware planning and
 validation toolset. Before asking an external writing model for a script, run:
 

@@ -70,6 +70,8 @@ python pipelines\vintage\pipeline.py story-intel storyboard path\to\episode.json
 python pipelines\vintage\pipeline.py story-intel adapt path\to\episode.json
 ```
 
+V3 additionally adds a configurable OpenAI-compatible AI provider, AI concept/episode expansion, dependency-free or embedding semantic originality reports, production lifecycle records, QA reports, isolated preview renders, and explicit approval stages. AI provider credentials remain in environment variables. No provider call or successful preview is inferred when fallback or an error occurs.
+
 See [`story_intelligence/AUTHORING.md`](story_intelligence/AUTHORING.md) for
 the approval workflow and capability limits. The JSON Schema, machine-readable
 asset catalog, approved history, and five catalog-grounded example concepts

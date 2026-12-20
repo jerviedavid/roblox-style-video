@@ -2,6 +2,8 @@
 
 import re
 
+from .embeddings import EmbeddingSimilarity
+
 
 FIELD_WEIGHTS = {
     "narrative_engine_id": 0.14,
@@ -75,6 +77,66 @@ def review_originality(candidate, history, threshold=0.62):
         "comparisons": comparisons,
         "note": "Advisory originality signal only; it is not an automatic copyright, policy, or monetization verdict.",
     }
+
+
+def review_semantic_originality(candidate, history, embedding_provider=None, threshold=0.62):
+    """Explainable originality report combining structure, language, and optional embeddings."""
+    lexical = review_originality(candidate, history, threshold)
+    embedding = EmbeddingSimilarity(embedding_provider)
+    candidate_text = _candidate_text(candidate)
+    detailed = []
+    for comparison, previous in zip(lexical["comparisons"], history.get("episodes", [])):
+        previous_text = _history_text(previous)
+        vector_score = embedding.score(candidate_text, previous_text)
+        hook_score = _jaccard(
+            _semantic_tokens(str(candidate.get("hook_text", candidate.get("hook_category", "")))),
+            _semantic_tokens(str(previous.get("hook_text", previous.get("hook_category", "")))),
+        )
+        structure_score = sum(comparison["field_scores"].get(field, 0)
+                              for field in ("narrative_engine_id", "narrative_structure", "ending_type")) / 300
+        character_setting_score = max(
+            comparison["field_scores"].get("main_character", 0),
+            comparison["field_scores"].get("environment", 0),
+        ) / 100
+        combined = round((0.45 * vector_score + 0.30 * comparison["similarity_score"] / 100
+                          + 0.15 * structure_score + 0.10 * hook_score) * 100)
+        reasons = list(comparison["reasons"])
+        if vector_score >= 0.72:
+            reasons.append(f"semantic embedding or term-vector overlap is high ({round(vector_score * 100)}%)")
+        if hook_score >= 0.75:
+            reasons.append("opening-hook language overlaps strongly")
+        detailed.append({
+            **comparison,
+            "similarity_score": combined,
+            "above_threshold": combined >= round(threshold * 100),
+            "embedding_similarity": round(vector_score * 100),
+            "plot_structure_similarity": round(structure_score * 100),
+            "character_setting_similarity": round(character_setting_score * 100),
+            "hook_similarity": round(hook_score * 100),
+            "reasons": reasons,
+        })
+    detailed.sort(key=lambda item: item["similarity_score"], reverse=True)
+    top = detailed[0] if detailed else None
+    return {
+        "status": "review_required" if top and top["above_threshold"] else "no_high_similarity_match",
+        "most_similar": top,
+        "comparisons": detailed,
+        "method": "structural_jaccard_plus_optional_embedding_and_hook_analysis",
+        "embedding_provider": embedding_provider.name if embedding_provider else "dependency-free term vector",
+        "note": "Advisory originality signal only; it is not copyright, policy, or monetization clearance.",
+    }
+
+
+def _candidate_text(candidate):
+    return " ".join(str(candidate.get(field, "")) for field in
+                     ("premise", "central_conflict", "twist", "resolution",
+                      "narrative_engine", "archetype", "hook_text", "hook_category"))
+
+
+def _history_text(record):
+    return " ".join(str(record.get(field, "")) for field in
+                    ("premise", "central_conflict", "twist", "resolution",
+                     "narrative_engine", "archetype", "hook_text", "hook_category"))
 
 
 def normalize_episode(episode):

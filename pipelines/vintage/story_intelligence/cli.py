@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -10,9 +11,15 @@ from .catalog import CATALOG_PATH, discover_catalog, load_catalog, verify_catalo
 from .concepts import PACKS_DIR, generate_concepts, write_concept_pack
 from .editorial import editorial_review
 from .episode import load_episode, validate_episode
-from .history import HISTORY_PATH, approve_episode, load_history, review_episode
+from .history import HISTORY_PATH, approve_episode, load_history, review_episode, episode_identity
 from .hooks import HOOK_LIBRARY
 from .storyboard import write_storyboard
+from .providers import create_provider, ProviderError
+from .generation import generate_ai_concepts, expand_concept_to_episode
+from .lifecycle import create_record, save_record, update_record, approve_stage, reject_stage, can_authorize_final_render, LIFECYCLE_DIR
+from .qa import qa_episode
+from .rendering import render_preview, encode_preview_mp4
+from .originality import review_semantic_originality
 
 
 PACKAGE_DIR = Path(__file__).resolve().parent
@@ -44,6 +51,9 @@ def main(argv=None, renderer_root=None, history_path=HISTORY_PATH, catalog_path=
     review = commands.add_parser("review", help="Run originality and editorial quality reviews")
     review.add_argument("episode", type=Path)
 
+    semantic = commands.add_parser("semantic-review", help="Run embedding or dependency-free semantic originality review")
+    semantic.add_argument("episode", type=Path)
+
     approve = commands.add_parser("approve", help="Append an explicitly approved episode to history")
     approve.add_argument("episode", type=Path)
     approve.add_argument("--confirm", action="store_true", help="Confirm human editorial review before recording history")
@@ -60,10 +70,89 @@ def main(argv=None, renderer_root=None, history_path=HISTORY_PATH, catalog_path=
 
     history = commands.add_parser("history", help="List approved episode history")
     commands.add_parser("hooks", help="List hook mechanisms and the evaluation rubric")
+
+    generate = commands.add_parser("generate", help="AI-generate concepts and create a deterministic or AI complete episode")
+    generate.add_argument("--topic", help="Creative brief or story topic")
+    generate.add_argument("--seconds", type=int, default=60)
+    generate.add_argument("--seed")
+    generate.add_argument("--provider", choices=["openai-compatible", "none"], default=None)
+    generate.add_argument("--concept-index", type=int, default=0)
+    generate.add_argument("--output-root", type=Path)
+
+    qa = commands.add_parser("qa", help="Run structured automated quality assurance")
+    qa.add_argument("episode", type=Path)
+    qa.add_argument("--preview", type=Path)
+
+    preview = commands.add_parser("preview", help="Generate and render an isolated preview without overwriting the sample")
+    preview.add_argument("episode", type=Path)
+    preview.add_argument("--frames", type=int, default=12)
+    preview.add_argument("--project-root", type=Path)
+    preview.add_argument("--encode", action="store_true")
+
+    stage = commands.add_parser("approve-stage", help="Explicitly approve or reject a lifecycle stage")
+    stage.add_argument("directory", type=Path)
+    stage.add_argument("stage", choices=["concept", "story", "production_script", "preview", "final_render_authorization"])
+    stage.add_argument("--reject", action="store_true")
+    stage.add_argument("--note", default="")
     args = parser.parse_args(argv)
 
     if args.command == "hooks":
         print(json.dumps({"hooks": HOOK_LIBRARY}, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "generate":
+        catalog = load_catalog(catalog_path) if catalog_path else load_catalog()
+        _verify_if_available(catalog, renderer_root)
+        provider = None
+        if args.provider != "none":
+            try:
+                provider = create_provider()
+            except ProviderError as error:
+                provider = None
+                provider_error = str(error)
+        else:
+            provider_error = "AI provider disabled with --provider none"
+        pack_result = generate_ai_concepts(args.topic, args.seconds, args.seed,
+                                          history_path, catalog, provider)
+        pack = pack_result.data
+        if args.output_root:
+            destination = write_concept_pack(pack, args.output_root)
+        else:
+            record, directory = create_record(args.topic, args.seconds, args.seed,
+                                              LIFECYCLE_DIR)
+            record["concepts"] = pack["concepts"]
+            record["ai"] = pack["generation"]
+            save_record(record, directory)
+            destination = directory
+
+        index = max(0, min(args.concept_index, len(pack["concepts"])-1))
+        selected = pack["concepts"][index]
+        episode, ai_result, fallback = expand_concept_to_episode(selected, catalog, provider)
+        if isinstance(destination, Path) and destination.is_dir():
+            episode_path = destination / "episode.json"
+        else:
+            episode_path = destination / "episode.json"
+        episode_path.parent.mkdir(parents=True, exist_ok=True)
+        episode_path.write_text(json.dumps(episode, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if isinstance(destination, Path) and (destination / "lifecycle.json").is_file():
+            from .lifecycle import update_record
+            record = update_record(destination, {
+                "selected_concept": selected,
+                "story_versions": [{"version": 1, "episode_id": episode["metadata"]["episode_id"], "path": str(episode_path)}],
+                "script_versions": [{"version": 1, "episode_id": episode["metadata"]["episode_id"], "path": str(episode_path)}],
+                "ai": pack["generation"],
+                "lifecycle": "story_and_script_generated",
+                "status": "generated",
+            })
+        print(json.dumps({
+            "generated": True,
+            "ai_called": bool(provider is not None and not fallback),
+            "used_fallback": fallback,
+            "episode_id": episode["metadata"]["episode_id"],
+            "episode": str(episode_path),
+            "concept_index": index,
+            "selected_title": selected["title"],
+            "generation": pack["generation"],
+        }, ensure_ascii=False, indent=2))
         return 0
     if args.command == "concepts":
         catalog = load_catalog(catalog_path) if catalog_path else load_catalog()
@@ -98,6 +187,17 @@ def main(argv=None, renderer_root=None, history_path=HISTORY_PATH, catalog_path=
         validate_episode(episode, catalog)
         result = editorial_review(episode, load_history(history_path), catalog)
         print(json.dumps(result, ensure_ascii=False, indent=2))
+    elif args.command == "semantic-review":
+        episode = load_episode(args.episode)
+        validate_episode(episode, catalog)
+        provider = None
+        if os.getenv("VINTAGE_EMBEDDING_PROVIDER") not in (None, "none", "off"):
+            try:
+                provider = create_provider()
+            except ProviderError:
+                provider = None
+        report = review_semantic_originality(episode_identity(episode), load_history(history_path), provider)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
     elif args.command == "approve":
         if not args.confirm:
             raise ValueError("Approval writes the tracked episode history; review first and pass --confirm")
@@ -132,6 +232,41 @@ def main(argv=None, renderer_root=None, history_path=HISTORY_PATH, catalog_path=
         validate_episode(episode, catalog)
         output = args.output or WORKSPACE / "planning" / "story-intelligence" / "adapted" / episode["metadata"]["episode_id"]
         print(f"Isolated renderer adapter: {write_adapter(episode, output, catalog)}")
+    elif args.command == "qa":
+        episode = load_episode(args.episode)
+        _verify_if_available(catalog, renderer_root)
+        preview = args.preview
+        report = qa_episode(episode, catalog, load_history(history_path), preview_output=preview)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    elif args.command == "preview":
+        episode = load_episode(args.episode)
+        _verify_if_available(catalog, renderer_root)
+        validate_episode(episode, catalog)
+        project_root = args.project_root
+        if project_root is None:
+            project_root = renderer_root.parent if renderer_root and Path(renderer_root).name == "web" else (WORKSPACE / "video")
+        work_dir, frames, error = render_preview(episode, project_root, count=args.frames, catalog=catalog)
+        output = None
+        if not error and args.encode:
+            output = encode_preview_mp4(work_dir, args.frames)
+        report = qa_episode(episode, catalog, load_history(history_path), preview_output=output,
+                            render_error=error)
+        lifecycle_dir = args.episode.parent
+        if (lifecycle_dir / "lifecycle.json").is_file():
+            update_record(lifecycle_dir, {
+                "preview": {"status": "rendered" if not error else "failed",
+                            "location": str(output if output else work_dir), "qa": report},
+                "qa_results": [{"stage": "preview", "report": report}],
+                "lifecycle": "preview_complete",
+            })
+        print(json.dumps({"work_dir": str(work_dir), "frames": [str(item) for item in frames] if frames else [],
+                          "mp4": str(output) if output else None, "qa": report}, ensure_ascii=False, indent=2))
+    elif args.command == "approve-stage":
+        record = reject_stage(args.directory, args.stage, args.note) if args.reject else approve_stage(args.directory, args.stage, args.note)
+        print(json.dumps({"episode_id": record["episode_id"], "stage": args.stage,
+                          "status": record["approvals"][args.stage]["status"],
+                          "final_render_authorized": can_authorize_final_render(args.directory)},
+                         ensure_ascii=False, indent=2))
     else:
         print(json.dumps(load_history(history_path), ensure_ascii=False, indent=2))
     return 0
