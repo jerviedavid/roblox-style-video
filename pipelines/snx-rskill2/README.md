@@ -115,3 +115,51 @@ entire frame range evenly into the desired output-frame count. For example,
 dedicated frame folder, then assemble and join those frames with narration as
 above; keep the assembly config at 30 fps and the word timings within 10
 seconds.
+
+## YouTube publishing compliance workflow
+
+Normal preview and draft renders are unchanged. For a final publish-ready
+workflow, add `--publish-ready` and the verified episode metadata flags:
+
+```powershell
+python pipelines\snx-rskill2\pipeline.py generate `
+  --name my-short `
+  --blend C:\path\to\scene.blend `
+  --audio C:\path\to\narration.wav `
+  --words C:\path\to\timeline_words.json `
+  --end-frame 1093 `
+  --quality final `
+  --approve-preview `
+  --publish-ready `
+  --title "My Original Short" `
+  --premise "Verified original story premise" `
+  --script C:\path\to\script.txt `
+  --storyboard C:\path\to\storyboard.pdf `
+  --story-date 2026-12-20 `
+  --watermark-reviewed `
+  --creative-contribution `
+  --distinct-narrative `
+  --repetitive-pattern-reviewed `
+  --human-review
+```
+
+This creates `workspace\project\08_ypp_evidence\` containing the production
+record, clean YouTube MP4, FFprobe report, evidence index, preflight report,
+and compliance markdown report. The normal `renders`/`reviews` outputs remain
+separate. `--publish-ready` does not upload or submit content and does not
+disable normal development rendering.
+
+Standalone compliance commands:
+
+```powershell
+python pipelines\snx-rskill2\compliance\youtube_export.py --input source.mp4 --orientation vertical
+python pipelines\snx-rskill2\compliance\export_validator.py --input clean.mp4 --width 1080 --height 1920 --fps 30 --watermark-review
+python pipelines\snx-rskill2\compliance\production_record.py --episode-id ep001 --title "Episode" --blend C:\path\to\scene.blend
+python pipelines\snx-rskill2\compliance\evidence_collector.py --episode-dir C:\path\to\08_ypp_evidence
+python pipelines\snx-rskill2\compliance\preflight_check.py --episode-dir C:\path\to\08_ypp_evidence --script C:\path\to\script.txt --blend C:\path\to\scene.blend
+```
+
+Edit `compliance\asset_licensing_register.json` for every externally sourced
+model, face, clothing, texture, animation, music, or SFX asset. Unknown or
+pending assets must be resolved before publishing. The licensing workflow,
+appeal guide, and appeal storyboard template are in `compliance\`.

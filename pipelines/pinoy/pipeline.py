@@ -8,6 +8,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from story_planner import create_plan, write_discovery_report
+
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = (ROOT / "skills" / "dskills" / "skill1rick"
@@ -111,6 +113,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("setup")
+    actions.add_parser("discover", help="Inventory the Pinoy studio's character, world, and media assets")
+    plan = actions.add_parser("plan", help="Create a unique, asset-aware brief and external-AI script prompt")
+    plan.add_argument("--topic", help="Optional subject or story direction")
+    plan.add_argument("--seed", help="Repeatable starting seed; saved plans are still kept unique")
+    plan.add_argument("--seconds", type=int, default=60, help="Target duration from 15 to 180 seconds (default: 60)")
+    plan.add_argument("--language", choices=("tl", "en"), default="tl", help="Script language: Tagalog (default) or English")
     actions.add_parser("sample", help="Render two seconds of the silent starter story")
     new_action = actions.add_parser("new", help="Copy the starter into an editable story")
     new_action.add_argument("story")
@@ -118,6 +126,15 @@ def main():
         command = actions.add_parser(action)
         command.add_argument("story")
     args = parser.parse_args()
+    if args.action == "discover":
+        print(f"Asset inventory ready: {write_discovery_report()}")
+        return
+    if args.action == "plan":
+        destination = create_plan(args.topic, args.seconds, args.language, args.seed)
+        print(f"Unique story brief: {destination / 'story-brief.md'}")
+        print(f"Asset inventory: {destination / 'asset-inventory.json'}")
+        print(f"External AI prompt: {destination / 'script-generation-prompt.md'}")
+        return
     setup()
     if args.action == "new":
         new(args.story)

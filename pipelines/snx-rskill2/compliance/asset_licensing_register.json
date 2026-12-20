@@ -1,0 +1,19 @@
+{
+  "register_version": 1,
+  "episode_id": "",
+  "assets": [
+    {
+      "asset_name": "Example: Unverified externally sourced asset",
+      "asset_type": "model|face|clothing|texture|animation|music|sound_effect|other",
+      "source_url_or_provider": "",
+      "creator_or_author": "unknown",
+      "license_name": "unknown",
+      "commercial_use_permission": "unknown",
+      "modification_permission": "unknown",
+      "attribution_requirement": "unknown",
+      "license_evidence_location": "",
+      "verification_status": "UNKNOWN",
+      "notes": "Replace or remove this example. Never mark freely downloadable assets as automatically commercially licensed."
+    }
+  ]
+}

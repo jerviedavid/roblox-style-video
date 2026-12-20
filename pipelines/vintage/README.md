@@ -17,8 +17,40 @@ a new cloned narration.
 From the repository root on Windows:
 
 ```powershell
+python pipelines\vintage\pipeline.py discover
+python pipelines\vintage\pipeline.py plan --topic "a friendship tested by a strange promise" --seconds 60
 python pipelines\vintage\pipeline.py sample
 ```
+
+## Asset discovery and story planning
+
+Start with `discover` to inventory the Vintage renderer's real built-in cast,
+expressions, poses, held props, effect cards, and existing lakeside environment.
+It reads the isolated project source (or the bundled kit if the project has not
+been copied yet) and writes
+`workspace/planning/asset-inventory.json`.
+
+Run `plan` before asking another AI to write narration. It combines a theme,
+character conflict, unusual visual motif, and an existing location into a
+distinct concept. It checks previously generated plans so repeated seeds still
+produce a new concept. The optional `--seed` makes a run reproducible when
+there is no saved-plan collision; `--topic` guides the subject without
+overriding the asset constraints. `--seconds` accepts 15–180 seconds.
+
+Each run creates a new folder under `workspace/planning/plans/` containing:
+
+- `story-brief.md`: logline, originality anchors, frame-based beat outline, and
+  ready-vs-custom asset readiness.
+- `asset-inventory.json`: machine-readable capabilities discovered from the
+  renderer source.
+- `script-generation-prompt.md`: copy-ready instructions for an external AI,
+  including the full inventory and rules against inventing unavailable assets.
+- `story-brief.json`: saved concept data used to avoid repeating past plans.
+
+The planner does not call an AI service, write the narration, or change the
+renderer's story files. Review the brief and pass the prompt to the AI tool you
+choose; if its script requests a new character, location, or prop, it must mark
+that as custom work or use an available alternative.
 
 If the included plugin or project is absent, setup extracts the plugin into
 `pipelines/vintage/workspace/plugin` and scaffolds

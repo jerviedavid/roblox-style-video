@@ -466,6 +466,17 @@ def main():
         action="store_true",
         help="Confirm that you reviewed the matching preview before starting the final render",
     )
+    generate.add_argument("--publish-ready", action="store_true", help="Create the clean YouTube export and compliance evidence for a final render")
+    generate.add_argument("--title", help="Episode title used in the production record")
+    generate.add_argument("--premise", help="Original story premise used in the production record")
+    generate.add_argument("--script", help="Path to the original script")
+    generate.add_argument("--storyboard", help="Path to the approved storyboard")
+    generate.add_argument("--story-date", help="Verified story creation date, YYYY-MM-DD")
+    generate.add_argument("--watermark-reviewed", action="store_true", help="Human confirmed no known third-party watermark or platform UI")
+    generate.add_argument("--creative-contribution", action="store_true", help="Human confirmed the episode has a distinct creative contribution")
+    generate.add_argument("--distinct-narrative", action="store_true", help="Human confirmed the episode has a distinct narrative")
+    generate.add_argument("--repetitive-pattern-reviewed", action="store_true", help="Human/editorial repetitive-pattern review completed")
+    generate.add_argument("--human-review", action="store_true", help="Human reviewer approved the final publishing workflow")
     args = parser.parse_args()
 
     if args.action == "init":
@@ -546,6 +557,66 @@ def main():
         args.end_frame,
         args.quality,
     )
+    if args.quality == "final" and args.publish_ready:
+        compliance_dir = project_dir(config) / "08_ypp_evidence"
+        compliance_dir.mkdir(parents=True, exist_ok=True)
+        orientation = "landscape" if int(config.get("width", 1080)) > int(config.get("height", 1920)) else "vertical"
+        youtube_video = compliance_dir / f"{name}_youtube.mp4"
+        run([
+            python_executable(config), PIPELINE / "compliance" / "youtube_export.py",
+            "--input", video, "--output", youtube_video, "--config", path,
+            "--orientation", orientation, "--fps", int(config.get("fps", 30)),
+        ])
+        validation = compliance_dir / "export_validation.json"
+        run([
+            python_executable(config), PIPELINE / "compliance" / "export_validator.py",
+            "--input", youtube_video, "--expected-path", youtube_video,
+            "--width", 1920 if orientation == "landscape" else 1080,
+            "--height", 1080 if orientation == "landscape" else 1920,
+            "--fps", int(config.get("fps", 30)), "--watermark-review", "--output", validation,
+        ])
+        run([
+            python_executable(config), PIPELINE / "compliance" / "production_record.py",
+            "--episode-id", name, "--title", args.title or name, "--premise", args.premise or "",
+            "--script", args.script or "", "--storyboard", args.storyboard or "", "--story-date", args.story_date or "",
+            "--blend", blend, "--scene-script", args.scene or "", "--audio", audio, "--words", words,
+            "--final-video", youtube_video, "--config", path, "--review-manifest", review_manifest,
+            "--output", compliance_dir / "production_record.json",
+        ])
+        evidence_args = [python_executable(config), PIPELINE / "compliance" / "evidence_collector.py", "--episode-dir", compliance_dir]
+        if args.script:
+            evidence_args += ["--script", args.script]
+        if args.storyboard:
+            evidence_args += ["--storyboard", args.storyboard]
+        if blend:
+            evidence_args += ["--blender", blend]
+        if args.scene:
+            evidence_args += ["--scene-script", args.scene]
+        evidence_args += ["--audio", audio, "--timeline", words, "--validation", validation]
+        run(evidence_args)
+        preflight_args = [
+            python_executable(config), PIPELINE / "compliance" / "preflight_check.py",
+            "--episode-dir", compliance_dir, "--production-record", compliance_dir / "production_record.json",
+            "--licensing-register", PIPELINE / "compliance" / "asset_licensing_register.json",
+            "--validation-report", validation,
+        ]
+        if args.script:
+            preflight_args += ["--script", args.script]
+        if args.storyboard:
+            preflight_args += ["--storyboard", args.storyboard]
+        preflight_args += ["--blend", blend, "--audio", audio, "--final-video", youtube_video]
+        if args.watermark_reviewed:
+            preflight_args += ["--no-watermarks"]
+        if args.creative_contribution:
+            preflight_args += ["--creative-contribution"]
+        if args.distinct_narrative:
+            preflight_args += ["--distinct-narrative"]
+        if args.repetitive_pattern_reviewed:
+            preflight_args += ["--repetitive-pattern-review"]
+        if args.human_review:
+            preflight_args += ["--human-review"]
+        run(preflight_args)
+        print(f"Publishing compliance evidence: {compliance_dir}")
     if args.quality == "preview":
         sheet = video.parent / f"{name}_contact_sheet.jpg"
         run(
