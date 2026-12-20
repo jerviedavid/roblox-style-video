@@ -1,17 +1,33 @@
 """Portable Vintage renderer. Run from the extracted upload folder."""
 
 import argparse
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
+STORY_INTELLIGENCE = ROOT / "story_intelligence"
+STORY_HISTORY = STORY_INTELLIGENCE / "episodes.portable.json"
+STORY_CATALOG = STORY_INTELLIGENCE / "assets.portable.json"
 NPM = "npm.cmd" if sys.platform == "win32" else "npm"
 NPX = "npx.cmd" if sys.platform == "win32" else "npx"
+
+
+def format_render_time(seconds):
+    whole_seconds = max(0, round(seconds))
+    hours, remainder = divmod(whole_seconds, 3600)
+    minutes, seconds_part = divmod(remainder, 60)
+    if hours:
+        return f"{hours}h {minutes}m {seconds_part}s"
+    if minutes:
+        return f"{minutes}m {seconds_part}s"
+    return f"{seconds:.1f}s"
 
 
 def run(*args, capture=False, env=None):
@@ -64,6 +80,7 @@ def render(start, count, audio=None, output=None):
     end = start + count - 1
     env = os.environ.copy()
     env.setdefault("SWIFTSHADER", "1")
+    render_started = time.monotonic()
     run("node", "render.mjs", frames, f"{start}-{end}", env=env)
     output = output or ROOT / "out" / f"vintage-{start}-{end}.mp4"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -78,7 +95,27 @@ def render(start, count, audio=None, output=None):
         command.extend(["-c:a", "aac", "-b:a", "192k", "-t", str(count / 30)])
     command.extend(["-movflags", "+faststart", output])
     run(*command)
+    elapsed_seconds = time.monotonic() - render_started
+    render_time = format_render_time(elapsed_seconds)
+    timing_path = output.with_suffix(".render.json")
+    timing_path.write_text(
+        json.dumps(
+            {
+                "output": str(output),
+                "start_frame": start,
+                "frame_count": count,
+                "frame_rate": 30,
+                "total_render_seconds": round(elapsed_seconds, 3),
+                "total_render_time": render_time,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     print(f"Video ready: {output} ({output.stat().st_size / 1024 / 1024:.1f} MiB)")
+    print(f"Total render time: {render_time} (frames + encoding)")
+    print(f"Render timing details: {timing_path}")
     if output.stat().st_size > 30_000_000:
         print("Claude.ai downloads are limited to 30 MB per file; render shorter frame ranges.")
 
@@ -90,13 +127,20 @@ def main():
     actions.add_parser("setup")
     sample = actions.add_parser("sample", help="Render 12 silent example frames")
     sample.add_argument("--frames", type=int, default=12)
+    intelligence = actions.add_parser("story-intel", help="Use structured story intelligence and episode tools")
+    intelligence.add_argument("story_args", nargs=argparse.REMAINDER)
     command = actions.add_parser("render", help="Render the authored story, or a range of frames")
     command.add_argument("--start", type=int, default=0)
     command.add_argument("--frames", type=int, help="Number of consecutive frames (default: rest of story)")
     command.add_argument("--audio", type=Path, help="Final soundtrack, matching the complete story length")
     command.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if args.action == "doctor":
+    if args.action == "story-intel":
+        from story_intelligence.cli import main as story_intelligence_main
+
+        story_intelligence_main(args.story_args, renderer_root=ROOT / "web",
+                                history_path=STORY_HISTORY, catalog_path=STORY_CATALOG)
+    elif args.action == "doctor":
         doctor()
     elif args.action == "setup":
         prepare()

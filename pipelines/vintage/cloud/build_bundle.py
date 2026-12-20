@@ -50,6 +50,11 @@ def main():
         add(bundle, "vintage-claude/package-lock.json", LOCK.read_bytes())
         for name in ("runner.py", "CLAUDE_INSTRUCTIONS.md"):
             add(bundle, f"vintage-claude/{name}", (HERE / name).read_bytes())
+        story_intelligence = HERE.parent / "story_intelligence"
+        for path in sorted(story_intelligence.rglob("*")):
+            if path.is_file() and path.suffix in (".py", ".json", ".md"):
+                relative = path.relative_to(story_intelligence).as_posix()
+                add(bundle, f"vintage-claude/story_intelligence/{relative}", path.read_bytes())
     print(f"Upload this ZIP to Claude.ai: {OUTPUT} ({OUTPUT.stat().st_size:,} bytes)")
 
 

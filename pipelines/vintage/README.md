@@ -52,14 +52,42 @@ renderer's story files. Review the brief and pass the prompt to the AI tool you
 choose; if its script requests a new character, location, or prop, it must mark
 that as custom work or use an available alternative.
 
+## Story intelligence and episode planning
+
+For a richer story workflow, use `story-intel`. It generates five materially
+different concepts from verified Vintage capabilities, compares them with
+approved episode history, supplies external-scriptwriter prompts, validates
+episode JSON, and exports a shot-by-shot storyboard plus an isolated renderer
+adapter. It does not call an AI service or edit renderer code.
+
+```powershell
+python pipelines\vintage\pipeline.py story-intel discover
+python pipelines\vintage\pipeline.py story-intel hooks
+python pipelines\vintage\pipeline.py story-intel concepts --topic "a gentle mystery about a paper boat" --seconds 60
+python pipelines\vintage\pipeline.py story-intel validate path\to\episode.json --audio path\to\final-mix.wav
+python pipelines\vintage\pipeline.py story-intel review path\to\episode.json
+python pipelines\vintage\pipeline.py story-intel storyboard path\to\episode.json
+python pipelines\vintage\pipeline.py story-intel adapt path\to\episode.json
+```
+
+See [`story_intelligence/AUTHORING.md`](story_intelligence/AUTHORING.md) for
+the approval workflow and capability limits. The JSON Schema, machine-readable
+asset catalog, approved history, and five catalog-grounded example concepts
+are in `story_intelligence/`. Similarity results are advisory, not a copyright
+or monetization verdict. Narration, dialogue, music, and sound effects remain
+external mix cues.
+
 If the included plugin or project is absent, setup extracts the plugin into
 `pipelines/vintage/workspace/plugin` and scaffolds
 `pipelines/vintage/workspace/video`. Setup installs the project's npm
 dependencies and browser as needed. It then renders the first 60 frames (2
 seconds) of the bundled example to
 `pipelines/vintage/workspace/video/out/vintage-sample.mp4`.
-This sample has no voice or music because the plugin bundles only an example
-animation and word timings, not the original voice recording.
+This short clip is silent. The local renderer's included story is 1,358 frames
+(45.27 seconds at 30 fps); the separately packaged portable plugin example is
+1,963 frames (65.43 seconds). These are different source-kit versions and are
+not interchangeable durations. `sample --frames` renders only the requested
+leading frames and does not replace the bundled story source.
 
 To make a longer, authored video, edit the isolated project's `web/story.js`
 and `web/main.js`, adjust its `N` frame count, and run:
@@ -73,6 +101,12 @@ Omit `--audio` for a silent render. The output is
 `skills/2d-vintage-animation/SKILL.md` in the extracted plugin for the full
 voice, captions, sound and story-authoring workflow. The command renders
 frames 0 through `N - 1` at 30 fps; ensure the soundtrack matches that length.
+After rendering and encoding, it prints the total elapsed time and saves the
+exact seconds and readable duration in
+`pipelines/vintage/workspace/video/out/vintage-video.render.json`. This timing
+covers frame rendering and video encoding, but not setup or dependency
+installation. The portable cloud runner records the same timing beside its
+output video.
 the workspace's local environments and generated render intermediates are
 gitignored. Neither this runner nor its npm install changes the root
 `package.json`, scripts, or Roblox renderer.
@@ -97,6 +131,7 @@ formats](https://support.claude.com/en/articles/8241126-upload-files-to-claude)
 do not explicitly include ZIP: if the attachment is rejected, use Claude Code
 cloud with the repository instead. The archive is committed alongside the
 builder so it can also be downloaded directly. Rebuild and commit the archive
-after changing the portable runner or instructions. For other pipelines, follow the
+after changing the portable runner, instructions, or story-intelligence
+package. For other pipelines, follow the
 [portable packaging skill](../../skills/portable-pipeline-zip/SKILL.md);
 they are not automatically portable.

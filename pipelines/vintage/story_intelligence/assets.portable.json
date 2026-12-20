@@ -1,0 +1,170 @@
+{
+  "catalog_version": 1,
+  "pipeline": "Vintage 2D Animation",
+  "source_of_truth": [
+    "web/cast.js",
+    "web/toonbase.js",
+    "web/paint.js",
+    "web/main.js"
+  ],
+  "characters": [
+    "leo",
+    "maya"
+  ],
+  "outfits": [
+    "leo",
+    "maya"
+  ],
+  "expressions": [
+    "neutral",
+    "stern",
+    "grin",
+    "laugh",
+    "whistle",
+    "nervous",
+    "shock",
+    "relief",
+    "relief_open",
+    "dazed",
+    "pained",
+    "smile",
+    "smile_closed",
+    "lick",
+    "sad",
+    "sadlook",
+    "hope",
+    "soft",
+    "closed"
+  ],
+  "character_modes": [
+    "bench",
+    "fall",
+    "march",
+    "push",
+    "sit",
+    "stand",
+    "stroll",
+    "swing"
+  ],
+  "arm_poses": [
+    "cheek",
+    "clutch",
+    "hang",
+    "heart",
+    "hip",
+    "open",
+    "photo",
+    "reach",
+    "sad",
+    "seat",
+    "string",
+    "stringLow",
+    "up",
+    "wave"
+  ],
+  "held_props": [
+    "photo"
+  ],
+  "effect_cards": [
+    "burst",
+    "crack",
+    "dream",
+    "glow",
+    "heart",
+    "leaf",
+    "mug",
+    "puff",
+    "rain",
+    "shield",
+    "sparkle",
+    "stars",
+    "sunny"
+  ],
+  "environment": {
+    "id": "lakeside_park",
+    "label": "Existing lakeside park",
+    "components": [
+      "painted grass ground",
+      "open lake and water",
+      "wooden lakeside bench",
+      "lampposts and glass lamps",
+      "bushes and flower beds",
+      "trees and distant park foliage",
+      "wooden pier",
+      "heart-shaped balloon",
+      "floating photo cards",
+      "glowing connection thread",
+      "floating brain",
+      "sky clouds",
+      "sun disc and halo",
+      "night sky stars"
+    ],
+    "world_state_fields": [
+      "balloon",
+      "mind",
+      "photos",
+      "thread"
+    ],
+    "world_state_controlled_objects": [
+      "balloon",
+      "brain",
+      "photo cards",
+      "connection thread"
+    ],
+    "world_state_prop_requirements": {
+      "balloon": "balloon",
+      "mind": "brain",
+      "photos": "photo_cards",
+      "thread": "connection_thread"
+    },
+    "world_object_ids": [
+      "balloon",
+      "brain",
+      "connection_thread",
+      "photo_cards"
+    ]
+  },
+  "lighting_presets": [
+    "day",
+    "golden",
+    "night",
+    "dusk",
+    "dawn"
+  ],
+  "camera": {
+    "fields": [
+      "pos",
+      "look",
+      "fov",
+      "roll"
+    ],
+    "projection": "perspective",
+    "movement": [
+      "hold",
+      "push",
+      "pull",
+      "pan",
+      "tilt",
+      "dolly",
+      "orbit",
+      "crane",
+      "tracking"
+    ],
+    "note": "The adapter interpolates position, look target, field of view, and roll between shot keys."
+  },
+  "audio": {
+    "playback": false,
+    "note": "Narration, dialogue, music, and sound effects are documented as mix cues; audio is mixed externally."
+  },
+  "source_hashes": {
+    "cast.js": "d9035ec79b2b1d1b53ec5f340cc66d88ba31d5de6c55355c0309ff5ff5d9269b",
+    "toonbase.js": "683c4294f1ab4c1f88756b9c1d8ad6bf10f86da47fbbe867a031291b1cf1930f",
+    "main.js": "f5077f466e158f99484008ce74b43171bc21aad2235227407f61092ecedb463f"
+  },
+  "production_limits": [
+    "Only leo, maya character cards are included; new cast designs require renderer work.",
+    "Only the lakeside park environment is built in; other locations require custom environment work.",
+    "Audio cues are planning data only; the renderer does not play narration, dialogue, music, or sound effects.",
+    "An asset listed in this catalog is a renderer capability, not a separate licensed media file."
+  ]
+}

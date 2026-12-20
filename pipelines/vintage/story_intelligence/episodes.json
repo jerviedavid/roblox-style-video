@@ -1,0 +1,32 @@
+{
+  "history_version": 1,
+  "episodes": [
+    {
+      "episode_id": "included-the-moon-that-followed-us",
+      "title": "The Moon That Followed Us",
+      "premise": "Two friends believe the moon follows them through a lakeside park, then discover its reflection in the water.",
+      "genre": "gentle friendship drama",
+      "archetype": "misunderstanding resolved by observing a natural phenomenon",
+      "narrative_engine": "curiosity about a moon that seems to follow the characters",
+      "narrative_engine_id": "perspective_investigation",
+      "hook_category": "visual_anomaly",
+      "main_character": "jun",
+      "character_motivations": ["understand the strange moon", "share a quiet moment with kito"],
+      "central_conflict": "the friends misread the moon's apparent movement as it follows them",
+      "antagonist_or_obstacle": "perspective and the moving viewpoint",
+      "environment": "lakeside_park",
+      "important_props": ["paper boats", "moon", "moon reflection"],
+      "emotional_arc": ["curiosity", "wonder", "reassurance", "shared delight"],
+      "major_turning_points": ["the moon appears to move", "nearby scenery changes the view", "cloud cover hides the moon", "the water reveals its reflection"],
+      "twist": "the moon was not following them; the reflection and viewpoint created the impression",
+      "resolution": "the friends wave to the moon and notice its reflection wink on the water",
+      "ending_type": "gentle visual button",
+      "narrative_structure": ["question", "investigation", "misleading explanation", "natural reveal", "shared wonder"],
+      "narration_structure": "question-hook, observation, explanation, reveal, warm closing",
+      "dialogue_signature": "wordless character reactions",
+      "distinctive_visual_moments": ["moon above the lake", "moon hidden by cloud", "silver reflection path", "paper boats drifting", "water sparkle"],
+      "narration_fingerprint": "",
+      "dialogue_fingerprint": ""
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 """Isolated runner for the bundled 2D Vintage animation plugin."""
 
 import argparse
+import json
 import re
 import subprocess
 import sys
+import time
 import zipfile
 from pathlib import Path
 
@@ -15,6 +17,17 @@ ARCHIVE = ROOT / "skills" / "dskills" / "dskills1" / "2D-Vintage-Animation.plugi
 WORKSPACE = ROOT / "pipelines" / "vintage" / "workspace"
 PLUGIN = WORKSPACE / "plugin"
 PROJECT = WORKSPACE / "video"
+
+
+def format_render_time(seconds):
+    whole_seconds = max(0, round(seconds))
+    hours, remainder = divmod(whole_seconds, 3600)
+    minutes, seconds_part = divmod(remainder, 60)
+    if hours:
+        return f"{hours}h {minutes}m {seconds_part}s"
+    if minutes:
+        return f"{minutes}m {seconds_part}s"
+    return f"{seconds:.1f}s"
 
 
 def run(*command, cwd=None):
@@ -55,6 +68,7 @@ def render(frames, output, audio):
         raise FileNotFoundError(f"Missing audio: {audio}")
 
     frame_dir = PROJECT / "frames"
+    render_started = time.monotonic()
     run("node", "render.mjs", frame_dir, f"0-{frames - 1}", cwd=PROJECT)
     output.parent.mkdir(parents=True, exist_ok=True)
     command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
@@ -65,7 +79,26 @@ def render(frames, output, audio):
     command.extend(["-frames:v", str(frames), "-c:v", "libx264", "-crf", "20", "-preset", "medium",
                     "-pix_fmt", "yuv420p", str(output.resolve())])
     run(*command, cwd=PROJECT)
+    elapsed_seconds = time.monotonic() - render_started
+    render_time = format_render_time(elapsed_seconds)
+    timing_path = output.resolve().with_suffix(".render.json")
+    timing_path.write_text(
+        json.dumps(
+            {
+                "output": str(output.resolve()),
+                "frame_count": frames,
+                "frame_rate": 30,
+                "total_render_seconds": round(elapsed_seconds, 3),
+                "total_render_time": render_time,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     print(f"Video ready: {output.resolve()}")
+    print(f"Total render time: {render_time} (frames + encoding)")
+    print(f"Render timing details: {timing_path}")
 
 
 def main():
@@ -81,8 +114,14 @@ def main():
     sample.add_argument("--frames", type=int, default=60)
     full = actions.add_parser("render", help="Render the entire authored story")
     full.add_argument("--audio", type=Path, help="Optional mixed soundtrack; without it the video is silent")
+    intelligence = actions.add_parser("story-intel", help="Use structured story intelligence and episode tools")
+    intelligence.add_argument("story_args", nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    if args.action == "discover":
+    if args.action == "story-intel":
+        from story_intelligence.cli import main as story_intelligence_main
+
+        story_intelligence_main(args.story_args, renderer_root=PROJECT / "web")
+    elif args.action == "discover":
         print(f"Asset inventory ready: {write_discovery_report()}")
     elif args.action == "plan":
         destination = create_plan(args.topic, args.seconds, args.seed)

@@ -1,0 +1,181 @@
+{
+  "catalog_version": 1,
+  "pipeline": "Vintage 2D Animation",
+  "source_of_truth": [
+    "web/cast.js",
+    "web/toonbase.js",
+    "web/paint.js",
+    "web/main.js"
+  ],
+  "characters": [
+    "jun",
+    "kito"
+  ],
+  "outfits": [
+    "jun",
+    "kito"
+  ],
+  "expressions": [
+    "neutral",
+    "stern",
+    "grin",
+    "laugh",
+    "whistle",
+    "nervous",
+    "shock",
+    "relief",
+    "relief_open",
+    "dazed",
+    "pained",
+    "smile",
+    "smile_closed",
+    "lick",
+    "sad",
+    "sadlook",
+    "hope",
+    "soft",
+    "closed"
+  ],
+  "character_modes": [
+    "bench",
+    "fall",
+    "march",
+    "push",
+    "sit",
+    "stand",
+    "stroll",
+    "swing"
+  ],
+  "arm_poses": [
+    "cheek",
+    "clutch",
+    "hang",
+    "heart",
+    "hip",
+    "open",
+    "photo",
+    "reach",
+    "sad",
+    "seat",
+    "string",
+    "stringLow",
+    "up",
+    "wave"
+  ],
+  "held_props": [
+    "photo"
+  ],
+  "effect_cards": [
+    "burst",
+    "crack",
+    "dream",
+    "glow",
+    "heart",
+    "leaf",
+    "mug",
+    "puff",
+    "rain",
+    "shield",
+    "sparkle",
+    "stars",
+    "sunny"
+  ],
+  "environment": {
+    "id": "lakeside_park",
+    "label": "Existing lakeside park",
+    "components": [
+      "painted grass ground",
+      "open lake and water",
+      "wooden lakeside bench",
+      "lampposts and glass lamps",
+      "bushes and flower beds",
+      "trees and distant park foliage",
+      "wooden pier",
+      "heart-shaped balloon",
+      "floating photo cards",
+      "glowing connection thread",
+      "moon",
+      "floating brain",
+      "passing moon cloud",
+      "moon reflection path",
+      "sky clouds",
+      "sun disc and halo",
+      "night sky stars"
+    ],
+    "world_state_fields": [
+      "balloon",
+      "covered",
+      "mind",
+      "photos",
+      "reflection",
+      "thread"
+    ],
+    "world_state_controlled_objects": [
+      "balloon",
+      "cloud cover",
+      "moon",
+      "paper boats",
+      "water reflection",
+      "connection thread"
+    ],
+    "world_state_prop_requirements": {
+      "balloon": "balloon",
+      "covered": "moon_cloud",
+      "mind": "moon",
+      "photos": "paper_boats",
+      "reflection": "moon_reflection",
+      "thread": "connection_thread"
+    },
+    "world_object_ids": [
+      "balloon",
+      "connection_thread",
+      "moon",
+      "moon_cloud",
+      "moon_reflection",
+      "paper_boats"
+    ]
+  },
+  "lighting_presets": [
+    "day",
+    "golden",
+    "night",
+    "dusk",
+    "dawn"
+  ],
+  "camera": {
+    "fields": [
+      "pos",
+      "look",
+      "fov",
+      "roll"
+    ],
+    "projection": "perspective",
+    "movement": [
+      "hold",
+      "push",
+      "pull",
+      "pan",
+      "tilt",
+      "dolly",
+      "orbit",
+      "crane",
+      "tracking"
+    ],
+    "note": "The adapter interpolates position, look target, field of view, and roll between shot keys."
+  },
+  "audio": {
+    "playback": false,
+    "note": "Narration, dialogue, music, and sound effects are documented as mix cues; audio is mixed externally."
+  },
+  "source_hashes": {
+    "cast.js": "6cc11b4d639454223fc0fa4cfc502d7a968c8eced42913885d9cb5a6c9417c84",
+    "toonbase.js": "6d807dde3de29e0133f27dd7beef4bdb0877581ad0cc413f58adecec2790f5e3",
+    "main.js": "cabbe47d2e26fc590e472cfdba6676bbf2c27f5d9fea77626a363bcd08fce34f"
+  },
+  "production_limits": [
+    "Only jun, kito character cards are included; new cast designs require renderer work.",
+    "Only the lakeside park environment is built in; other locations require custom environment work.",
+    "Audio cues are planning data only; the renderer does not play narration, dialogue, music, or sound effects.",
+    "An asset listed in this catalog is a renderer capability, not a separate licensed media file."
+  ]
+}

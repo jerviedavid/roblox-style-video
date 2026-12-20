@@ -1,0 +1,48 @@
+{
+  "history_version": 1,
+  "episodes": [
+    {
+      "episode_id": "bundled-why-is-it-so-hard-to-let-go",
+      "title": "Why Is It So Hard to Let Go?",
+      "premise": "Leo struggles to release a heart balloon that represents his attachment to a loved one, then chooses to move forward.",
+      "genre": "reflective emotional drama",
+      "archetype": "an inner emotional process becomes a visible metaphor",
+      "narrative_engine": "balloon, photos, and glowing threads visualize attachment and release",
+      "narrative_engine_id": "metaphorical_emotional_release",
+      "hook_category": "emotional_curiosity",
+      "main_character": "leo",
+      "character_motivations": ["understand why letting go feels difficult", "choose to move forward"],
+      "central_conflict": "Leo wants to hold on to a loved one and the future he imagined while beginning to accept loss.",
+      "antagonist_or_obstacle": "Grief, memories, and the hope that the past can return.",
+      "environment": "lakeside_park",
+      "important_props": ["balloon", "photo_cards", "connection_thread", "brain"],
+      "emotional_arc": ["attachment", "sadness", "acceptance", "hope"],
+      "major_turning_points": [
+        "Maya appears as a memory and fades",
+        "photos and connection threads represent memories and attachment",
+        "Leo revisits a happy memory at the pier",
+        "the light changes toward dawn as he accepts the loss"
+      ],
+      "twist": "Letting go does not mean that Leo stopped loving the person.",
+      "resolution": "Leo releases the balloon and walks toward the camera at sunrise.",
+      "ending_type": "forward-looking visual resolution",
+      "narrative_structure": [
+        "question about letting go",
+        "memories and emotional connections become visible",
+        "loss deepens",
+        "a happy memory reframes the past",
+        "acceptance and forward movement"
+      ],
+      "narration_structure": "opening question, explanation, metaphorical escalation, acceptance, affirming close",
+      "dialogue_signature": "reflective narration with visualized memories",
+      "distinctive_visual_moments": [
+        "a red heart balloon beside an empty seat",
+        "photos and glowing threads drifting away",
+        "a heart appearing before a floating brain",
+        "the balloon rising as Leo walks forward at dawn"
+      ],
+      "narration_fingerprint": "",
+      "dialogue_fingerprint": ""
+    }
+  ]
+}

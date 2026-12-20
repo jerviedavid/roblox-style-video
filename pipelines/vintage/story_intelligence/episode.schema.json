@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jerviedavid.github.io/roblox-style-video/vintage-episode.schema.json",
+  "title": "Vintage Episode Specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "metadata", "story", "assets", "hook", "audio", "beats", "shots", "ending"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["episode_id", "title", "fps", "duration_frames", "aspect_ratio", "audience"],
+      "properties": {
+        "episode_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "fps": { "const": 30 },
+        "duration_frames": { "type": "integer", "minimum": 1 },
+        "aspect_ratio": { "const": "9:16" },
+        "audience": { "const": "children_and_families_ages_4_9" }
+      }
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["premise", "genre", "archetype", "narrative_engine", "narrative_engine_id", "protagonist", "motivation", "conflict", "obstacle", "emotional_arc", "turning_points", "twist", "resolution", "ending_type", "narrative_structure", "visual_moments"],
+      "properties": {
+        "premise": { "type": "string", "minLength": 1 },
+        "genre": { "type": "string", "minLength": 1 },
+        "archetype": { "type": "string", "minLength": 1 },
+        "narrative_engine": { "type": "string", "minLength": 1 },
+        "narrative_engine_id": { "type": "string", "minLength": 1 },
+        "protagonist": { "type": "string", "minLength": 1 },
+        "motivation": { "type": "string", "minLength": 1 },
+        "conflict": { "type": "string", "minLength": 1 },
+        "obstacle": { "type": "string", "minLength": 1 },
+        "antagonist_or_obstacle": { "type": "string" },
+        "emotional_arc": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+        "turning_points": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+        "twist": { "type": "string", "minLength": 1 },
+        "resolution": { "type": "string", "minLength": 1 },
+        "ending_type": { "type": "string", "minLength": 1 },
+        "narrative_structure": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 1 } },
+        "narration_structure": { "type": "string", "minLength": 1 },
+        "dialogue_signature": { "type": "string" },
+        "distinctive_visual_moments": { "type": "array", "items": { "type": "string" } },
+        "visual_moments": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environment", "characters", "props", "effects"],
+      "properties": {
+        "environment": { "type": "string", "minLength": 1 },
+        "characters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "outfit"],
+            "properties": { "id": { "type": "string" }, "outfit": { "type": "string" } }
+          }
+        },
+        "props": { "type": "array", "items": { "type": "string" } },
+        "effects": { "type": "array", "items": { "type": "string" } },
+        "custom_requirements": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "mechanism", "text", "promise", "payoff_beat_id", "ratings"],
+      "properties": {
+        "category": { "type": "string", "minLength": 1 },
+        "mechanism": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "promise": { "type": "string", "minLength": 1 },
+        "payoff_beat_id": { "type": "string", "minLength": 1 },
+        "ratings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["immediate_comprehension", "curiosity_gap", "visual_impact", "story_relevance", "promise_payoff_consistency", "age_suitability"],
+          "properties": {
+            "immediate_comprehension": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "curiosity_gap": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "visual_impact": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "story_relevance": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "promise_payoff_consistency": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "age_suitability": { "type": "integer", "minimum": 1, "maximum": 5 }
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["narration", "dialogue", "sound_effect_cues", "music_cues", "duration_frames"],
+      "properties": {
+        "narration": { "type": "string" },
+        "dialogue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["speaker", "line"],
+            "properties": { "speaker": { "type": "string" }, "line": { "type": "string" } }
+          }
+        },
+        "sound_effect_cues": { "type": "array", "items": { "$ref": "#/$defs/audioCue" } },
+        "music_cues": { "type": "array", "items": { "$ref": "#/$defs/audioCue" } },
+        "duration_frames": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "start_frame", "end_frame", "purpose", "description", "hook_payoff"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "start_frame": { "type": "integer", "minimum": 0 },
+          "end_frame": { "type": "integer", "minimum": 1 },
+          "purpose": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "hook_payoff": { "type": "boolean" }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "start_frame", "end_frame", "purpose", "camera", "blocking", "narration", "dialogue", "sound_effects", "lighting", "depth_of_field", "effects", "transition", "continuity", "world_state"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "start_frame": { "type": "integer", "minimum": 0 },
+          "end_frame": { "type": "integer", "minimum": 1 },
+          "purpose": { "type": "string", "minLength": 1 },
+          "camera": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["angle", "movement", "position", "look_at", "fov", "roll", "end_position", "end_look_at", "end_fov", "end_roll"],
+            "properties": {
+              "angle": { "type": "string", "minLength": 1 },
+              "movement": { "type": "string", "minLength": 1 },
+              "position": { "$ref": "#/$defs/vector3" },
+              "look_at": { "$ref": "#/$defs/vector3" },
+              "end_position": { "$ref": "#/$defs/vector3" },
+              "end_look_at": { "$ref": "#/$defs/vector3" },
+              "fov": { "type": "number", "minimum": 20, "maximum": 70 },
+              "roll": { "type": "number", "minimum": -15, "maximum": 15 },
+              "end_fov": { "type": "number", "minimum": 20, "maximum": 70 },
+              "end_roll": { "type": "number", "minimum": -15, "maximum": 15 }
+            }
+          },
+          "blocking": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["character", "position", "expression", "action", "left_pose", "right_pose", "held_left", "held_right"],
+              "properties": {
+                "character": { "type": "string" },
+                "position": { "$ref": "#/$defs/vector3" },
+                "expression": { "type": "string" },
+                "action": { "type": "string" },
+                "left_pose": { "type": ["string", "null"] },
+                "right_pose": { "type": ["string", "null"] },
+                "held_left": { "type": ["string", "null"] },
+                "held_right": { "type": ["string", "null"] },
+                "facing": { "type": "number" },
+                "look": { "type": "number" },
+                "head_tilt": { "type": "number" },
+                "phase": { "type": "number" },
+                "seed": { "type": "integer" },
+                "ground": { "type": "number" },
+                "scale": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            }
+          },
+          "narration": { "type": "string" },
+          "dialogue": { "type": "array", "items": { "$ref": "#/$defs/dialogueLine" } },
+          "sound_effects": { "type": "array", "items": { "type": "string" } },
+          "lighting": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["preset", "target"],
+            "properties": {
+              "preset": { "type": "string" },
+              "to": { "type": ["string", "null"] },
+              "mix": { "type": "number", "minimum": 0, "maximum": 1 },
+              "target": { "$ref": "#/$defs/vector3" }
+            }
+          },
+          "depth_of_field": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["focus", "cInf"],
+            "properties": {
+              "focus": { "type": "number", "minimum": 0 },
+              "cInf": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["effect", "position", "start_frame", "end_frame"],
+              "properties": {
+                "effect": { "type": "string" },
+                "position": { "$ref": "#/$defs/vector3" },
+                "start_frame": { "type": "integer", "minimum": 0 },
+                "end_frame": { "type": "integer", "minimum": 1 },
+                "scale": { "type": "number", "exclusiveMinimum": 0 },
+                "color": { "type": "string" }
+              }
+            }
+          },
+          "transition": { "enum": ["cut", "flash"] },
+          "continuity": { "type": "array", "items": { "type": "string" } },
+          "world_state": { "type": "object" }
+        }
+      }
+    },
+    "ending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "resolution", "final_moment"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "resolution": { "type": "string", "minLength": 1 },
+        "final_moment": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "vector3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    },
+    "audioCue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frame", "cue"],
+      "properties": {
+        "frame": { "type": "integer", "minimum": 0 },
+        "cue": { "type": "string", "minLength": 1 }
+      }
+    },
+    "dialogueLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["speaker", "line"],
+      "properties": {
+        "speaker": { "type": "string", "minLength": 1 },
+        "line": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
