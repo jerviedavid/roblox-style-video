@@ -1,10 +1,10 @@
 {
   "episode_id": "vintage-paper-boat-kept-coming-back-v1",
   "topic": "a 60-second vertical mystery about a paper boat that keeps returning",
-  "status": "generated",
-  "lifecycle": "preview_complete",
+  "status": "final_rendered",
+  "lifecycle": "final_render_complete",
   "created_at": "2026-12-20T23:20:00+08:00",
-  "updated_at": "2026-12-20T15:41:00+00:00",
+  "updated_at": "2026-12-21T00:47:00+00:00",
   "seed": null,
   "duration_seconds": 60,
   "concepts": [
@@ -55,8 +55,8 @@
   ],
   "asset_inventory": "pipelines/vintage/workspace/planning/asset-inventory.json",
   "renderer": {
-    "status": "isolated_preview_only",
-    "configuration": "existing story adapter"
+    "status": "final_rendered_from_validated_preview",
+    "configuration": "existing story adapter with Chatterbox narration and burned ASS captions"
   },
   "preview": {
     "status": "rendered",
@@ -296,14 +296,39 @@
       "note": "Awaiting human review after preview inspection."
     },
     "final_render_authorization": {
-      "status": "pending",
-      "approved_at": null,
-      "note": "Not authorized and not requested automatically."
+      "status": "approved",
+      "approved_at": "2026-12-21T00:47:00+00:00",
+      "note": "User explicitly authorized generating the full narrated and subtitled video."
     }
   },
   "final_render": {
-    "status": "not_authorized",
-    "location": null
+    "status": "rendered",
+    "location": "pipelines/vintage/workspace/video/productions/vintage-paper-boat-kept-coming-back-v1/the_paper_boat_that_kept_coming_back_final.mp4",
+    "narration": {
+      "provider": "chatterbox",
+      "reference": "C:\\Users\\Jervie\\roblox-style-video\\assets\\library\\narration_voice\\chipmunk.wav",
+      "take": "pipelines/vintage/workspace/video/productions/vintage-paper-boat-kept-coming-back-v1/narration-take2/narration.wav",
+      "timeline": "pipelines/vintage/workspace/video/productions/vintage-paper-boat-kept-coming-back-v1/narration-take2/narration.timeline.json",
+      "duration_seconds": 59.53
+    },
+    "captions": {
+      "burned": true,
+      "ass": "pipelines/vintage/workspace/video/productions/vintage-paper-boat-kept-coming-back-v1/narration-take2/captions.ass",
+      "srt": "pipelines/vintage/workspace/video/productions/vintage-paper-boat-kept-coming-back-v1/narration-take2/subtitles_en.srt"
+    },
+    "qa": {
+      "duration_seconds": 60.0,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "frames": 1800,
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "integrated_loudness_lufs": -16.1,
+      "true_peak_dbfs": -1.9,
+      "black_intervals": 0,
+      "freeze_intervals": 0,
+      "sha256": "23AB90CEA485BA9F04FB523FFE8162F0635C5BE891CB60F01115A209042344A8"
+    }
   },
   "publication": {
     "status": "not_published",

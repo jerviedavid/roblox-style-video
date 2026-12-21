@@ -1,0 +1,155 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial Black,96,&H00FFFFFF,&H00FFFFFF,&H00180F14,&H96000000,-1,0,0,0,100,100,1,0,1,7,4,2,60,60,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}JUN{\c&HFFFFFF&} WAVED AS
+Dialogue: 0,0:00:00.26,0:00:00.80,Cap,,0,0,0,,JUN {\c&H00F5FF&}WAVED{\c&HFFFFFF&} AS
+Dialogue: 0,0:00:00.80,0:00:00.94,Cap,,0,0,0,,JUN WAVED {\c&H00F5FF&}AS{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.94,0:00:01.14,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}ONE{\c&HFFFFFF&} PAPER BOAT
+Dialogue: 0,0:00:01.14,0:00:01.42,Cap,,0,0,0,,{\fscx97\fscy97}ONE {\c&H00F5FF&}PAPER{\c&HFFFFFF&} BOAT
+Dialogue: 0,0:00:01.42,0:00:01.70,Cap,,0,0,0,,{\fscx97\fscy97}ONE PAPER {\c&H00F5FF&}BOAT{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.70,0:00:02.04,Cap,,0,0,0,,{\fscx73\fscy73\t(0,90,\fscx90\fscy90)}{\c&H00F5FF&}SAILED{\c&HFFFFFF&} INTO THE
+Dialogue: 0,0:00:02.04,0:00:02.34,Cap,,0,0,0,,{\fscx90\fscy90}SAILED {\c&H00F5FF&}INTO{\c&HFFFFFF&} THE
+Dialogue: 0,0:00:02.34,0:00:02.50,Cap,,0,0,0,,{\fscx90\fscy90}SAILED INTO {\c&H00F5FF&}THE{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.50,0:00:02.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}OPEN{\c&HFFFFFF&} WATER
+Dialogue: 0,0:00:02.76,0:00:03.59,Cap,,0,0,0,,OPEN {\c&H00F5FF&}WATER{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.72,0:00:04.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THEN{\c&HFFFFFF&} THE
+Dialogue: 0,0:00:04.20,0:00:04.66,Cap,,0,0,0,,THEN {\c&H00F5FF&}THE{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.66,0:00:05.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}IMPOSSIBLE{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.12,0:00:06.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}HAPPENED{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.20,0:00:06.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}IT{\c&HFFFFFF&} CAME BACK
+Dialogue: 0,0:00:06.42,0:00:06.64,Cap,,0,0,0,,IT {\c&H00F5FF&}CAME{\c&HFFFFFF&} BACK
+Dialogue: 0,0:00:06.64,0:00:07.57,Cap,,0,0,0,,IT CAME {\c&H00F5FF&}BACK{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.80,0:00:07.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}HE{\c&HFFFFFF&} TRIED THE
+Dialogue: 0,0:00:07.98,0:00:08.18,Cap,,0,0,0,,HE {\c&H00F5FF&}TRIED{\c&HFFFFFF&} THE
+Dialogue: 0,0:00:08.18,0:00:08.38,Cap,,0,0,0,,HE TRIED {\c&H00F5FF&}THE{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.38,0:00:08.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}OTHER{\c&HFFFFFF&} SIDE OF
+Dialogue: 0,0:00:08.54,0:00:08.76,Cap,,0,0,0,,OTHER {\c&H00F5FF&}SIDE{\c&HFFFFFF&} OF
+Dialogue: 0,0:00:08.76,0:00:08.90,Cap,,0,0,0,,OTHER SIDE {\c&H00F5FF&}OF{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.90,0:00:08.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THE{\c&HFFFFFF&} PIER
+Dialogue: 0,0:00:08.98,0:00:09.65,Cap,,0,0,0,,THE {\c&H00F5FF&}PIER{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.66,0:00:09.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THE{\c&HFFFFFF&} ROUTE
+Dialogue: 0,0:00:09.78,0:00:09.94,Cap,,0,0,0,,THE {\c&H00F5FF&}ROUTE{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.94,0:00:10.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}CHANGED{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.50,0:00:10.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}BUT{\c&HFFFFFF&} THE BOAT
+Dialogue: 0,0:00:10.72,0:00:10.84,Cap,,0,0,0,,BUT {\c&H00F5FF&}THE{\c&HFFFFFF&} BOAT
+Dialogue: 0,0:00:10.84,0:00:10.98,Cap,,0,0,0,,BUT THE {\c&H00F5FF&}BOAT{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.98,0:00:11.28,Cap,,0,0,0,,{\fscx73\fscy73\t(0,90,\fscx90\fscy90)}{\c&H00F5FF&}RETURNED{\c&HFFFFFF&} TO THE
+Dialogue: 0,0:00:11.28,0:00:11.46,Cap,,0,0,0,,{\fscx90\fscy90}RETURNED {\c&H00F5FF&}TO{\c&HFFFFFF&} THE
+Dialogue: 0,0:00:11.46,0:00:11.56,Cap,,0,0,0,,{\fscx90\fscy90}RETURNED TO {\c&H00F5FF&}THE{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.56,0:00:11.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}SAME{\c&HFFFFFF&} FRIENDS
+Dialogue: 0,0:00:11.76,0:00:12.69,Cap,,0,0,0,,SAME {\c&H00F5FF&}FRIENDS{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.10,0:00:13.34,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}A{\c&HFFFFFF&} THIRD LAUNCH
+Dialogue: 0,0:00:13.34,0:00:13.56,Cap,,0,0,0,,{\fscx97\fscy97}A {\c&H00F5FF&}THIRD{\c&HFFFFFF&} LAUNCH
+Dialogue: 0,0:00:13.56,0:00:13.88,Cap,,0,0,0,,{\fscx97\fscy97}A THIRD {\c&H00F5FF&}LAUNCH{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.88,0:00:14.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}POINTED{\c&HFFFFFF&} EVEN
+Dialogue: 0,0:00:14.22,0:00:14.50,Cap,,0,0,0,,POINTED {\c&H00F5FF&}EVEN{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.50,0:00:14.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}FARTHER{\c&HFFFFFF&} AWAY
+Dialogue: 0,0:00:14.78,0:00:15.63,Cap,,0,0,0,,FARTHER {\c&H00F5FF&}AWAY{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.72,0:00:15.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}JUN{\c&HFFFFFF&} STOPPED
+Dialogue: 0,0:00:15.84,0:00:16.22,Cap,,0,0,0,,JUN {\c&H00F5FF&}STOPPED{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.22,0:00:16.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}WATCHING{\c&HFFFFFF&} ONLY
+Dialogue: 0,0:00:16.62,0:00:17.06,Cap,,0,0,0,,WATCHING {\c&H00F5FF&}ONLY{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.06,0:00:17.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THE{\c&HFFFFFF&} LAKE
+Dialogue: 0,0:00:17.22,0:00:17.93,Cap,,0,0,0,,THE {\c&H00F5FF&}LAKE{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.98,0:00:18.26,Cap,,0,0,0,,{\fscx71\fscy71\t(0,90,\fscx87\fscy87)}{\c&H00F5FF&}SOMETHING{\c&HFFFFFF&} ABOUT
+Dialogue: 0,0:00:18.26,0:00:18.64,Cap,,0,0,0,,{\fscx87\fscy87}SOMETHING {\c&H00F5FF&}ABOUT{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.64,0:00:18.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}KITO{\c&HFFFFFF&} DID NOT
+Dialogue: 0,0:00:18.96,0:00:19.14,Cap,,0,0,0,,KITO {\c&H00F5FF&}DID{\c&HFFFFFF&} NOT
+Dialogue: 0,0:00:19.14,0:00:19.36,Cap,,0,0,0,,KITO DID {\c&H00F5FF&}NOT{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.36,0:00:19.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}MATCH{\c&HFFFFFF&} THE
+Dialogue: 0,0:00:19.68,0:00:19.82,Cap,,0,0,0,,MATCH {\c&H00F5FF&}THE{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.82,0:00:20.77,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}SURPRISE{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.06,0:00:21.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}WHENEVER{\c&HFFFFFF&} THE
+Dialogue: 0,0:00:21.34,0:00:21.58,Cap,,0,0,0,,WHENEVER {\c&H00F5FF&}THE{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.58,0:00:21.74,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}BOAT{\c&HFFFFFF&} CAME HOME
+Dialogue: 0,0:00:21.74,0:00:21.96,Cap,,0,0,0,,{\fscx97\fscy97}BOAT {\c&H00F5FF&}CAME{\c&HFFFFFF&} HOME
+Dialogue: 0,0:00:21.96,0:00:22.70,Cap,,0,0,0,,{\fscx97\fscy97}BOAT CAME {\c&H00F5FF&}HOME{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.70,0:00:22.86,Cap,,0,0,0,,{\fscx68\fscy68\t(0,90,\fscx84\fscy84)}{\c&H00F5FF&}KITO{\c&HFFFFFF&} GUARDED HIS
+Dialogue: 0,0:00:22.86,0:00:23.14,Cap,,0,0,0,,{\fscx84\fscy84}KITO {\c&H00F5FF&}GUARDED{\c&HFFFFFF&} HIS
+Dialogue: 0,0:00:23.14,0:00:23.36,Cap,,0,0,0,,{\fscx84\fscy84}KITO GUARDED {\c&H00F5FF&}HIS{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.36,0:00:24.19,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}HANDS{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.22,0:00:24.36,Cap,,0,0,0,,{\fscx68\fscy68\t(0,90,\fscx84\fscy84)}{\c&H00F5FF&}JUN{\c&HFFFFFF&} FOLLOWED THE
+Dialogue: 0,0:00:24.36,0:00:24.72,Cap,,0,0,0,,{\fscx84\fscy84}JUN {\c&H00F5FF&}FOLLOWED{\c&HFFFFFF&} THE
+Dialogue: 0,0:00:24.72,0:00:24.92,Cap,,0,0,0,,{\fscx84\fscy84}JUN FOLLOWED {\c&H00F5FF&}THE{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.92,0:00:25.12,Cap,,0,0,0,,{\fscx73\fscy73\t(0,90,\fscx90\fscy90)}{\c&H00F5FF&}CLUE{\c&HFFFFFF&} INSTEAD OF
+Dialogue: 0,0:00:25.12,0:00:25.44,Cap,,0,0,0,,{\fscx90\fscy90}CLUE {\c&H00F5FF&}INSTEAD{\c&HFFFFFF&} OF
+Dialogue: 0,0:00:25.44,0:00:25.56,Cap,,0,0,0,,{\fscx90\fscy90}CLUE INSTEAD {\c&H00F5FF&}OF{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.56,0:00:25.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THE{\c&HFFFFFF&} CURRENT
+Dialogue: 0,0:00:25.64,0:00:26.41,Cap,,0,0,0,,THE {\c&H00F5FF&}CURRENT{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.76,0:00:27.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THERE{\c&HFFFFFF&} IT WAS:
+Dialogue: 0,0:00:27.24,0:00:27.46,Cap,,0,0,0,,THERE {\c&H00F5FF&}IT{\c&HFFFFFF&} WAS:
+Dialogue: 0,0:00:27.46,0:00:28.08,Cap,,0,0,0,,THERE IT {\c&H00F5FF&}WAS:{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.08,0:00:28.16,Cap,,0,0,0,,{\fscx73\fscy73\t(0,90,\fscx90\fscy90)}{\c&H00F5FF&}A{\c&HFFFFFF&} GOLDEN THREAD
+Dialogue: 0,0:00:28.16,0:00:28.50,Cap,,0,0,0,,{\fscx90\fscy90}A {\c&H00F5FF&}GOLDEN{\c&HFFFFFF&} THREAD
+Dialogue: 0,0:00:28.50,0:00:28.80,Cap,,0,0,0,,{\fscx90\fscy90}A GOLDEN {\c&H00F5FF&}THREAD{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.80,0:00:29.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}RUNNING{\c&HFFFFFF&} FROM
+Dialogue: 0,0:00:29.48,0:00:29.74,Cap,,0,0,0,,RUNNING {\c&H00F5FF&}FROM{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.74,0:00:30.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}KITO{\c&HFFFFFF&} TO THE
+Dialogue: 0,0:00:30.02,0:00:30.30,Cap,,0,0,0,,KITO {\c&H00F5FF&}TO{\c&HFFFFFF&} THE
+Dialogue: 0,0:00:30.30,0:00:30.40,Cap,,0,0,0,,KITO TO {\c&H00F5FF&}THE{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.40,0:00:31.07,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}BOAT{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.28,0:00:31.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THE{\c&HFFFFFF&} LAKE HAD
+Dialogue: 0,0:00:31.34,0:00:31.50,Cap,,0,0,0,,THE {\c&H00F5FF&}LAKE{\c&HFFFFFF&} HAD
+Dialogue: 0,0:00:31.50,0:00:31.66,Cap,,0,0,0,,THE LAKE {\c&H00F5FF&}HAD{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.66,0:00:31.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}NEVER{\c&HFFFFFF&} BEEN
+Dialogue: 0,0:00:31.86,0:00:32.04,Cap,,0,0,0,,NEVER {\c&H00F5FF&}BEEN{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.04,0:00:32.28,Cap,,0,0,0,,{\fscx73\fscy73\t(0,90,\fscx90\fscy90)}{\c&H00F5FF&}PULLING{\c&HFFFFFF&} IT BACK
+Dialogue: 0,0:00:32.28,0:00:32.42,Cap,,0,0,0,,{\fscx90\fscy90}PULLING {\c&H00F5FF&}IT{\c&HFFFFFF&} BACK
+Dialogue: 0,0:00:32.42,0:00:33.19,Cap,,0,0,0,,{\fscx90\fscy90}PULLING IT {\c&H00F5FF&}BACK{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.78,0:00:34.06,Cap,,0,0,0,,{\fscx76\fscy76\t(0,90,\fscx93\fscy93)}{\c&H00F5FF&}KITO{\c&HFFFFFF&} WHISPERED
+Dialogue: 0,0:00:34.06,0:00:34.52,Cap,,0,0,0,,{\fscx93\fscy93}KITO {\c&H00F5FF&}WHISPERED{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.52,0:00:34.60,Cap,,0,0,0,,{\fscx68\fscy68\t(0,90,\fscx84\fscy84)}{\c&H00F5FF&}THAT{\c&HFFFFFF&} LETTING THE
+Dialogue: 0,0:00:34.60,0:00:34.82,Cap,,0,0,0,,{\fscx84\fscy84}THAT {\c&H00F5FF&}LETTING{\c&HFFFFFF&} THE
+Dialogue: 0,0:00:34.82,0:00:34.98,Cap,,0,0,0,,{\fscx84\fscy84}THAT LETTING {\c&H00F5FF&}THE{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.98,0:00:35.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}BOAT{\c&HFFFFFF&} GO MIGHT
+Dialogue: 0,0:00:35.16,0:00:35.38,Cap,,0,0,0,,BOAT {\c&H00F5FF&}GO{\c&HFFFFFF&} MIGHT
+Dialogue: 0,0:00:35.38,0:00:35.64,Cap,,0,0,0,,BOAT GO {\c&H00F5FF&}MIGHT{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.64,0:00:35.88,Cap,,0,0,0,,{\fscx73\fscy73\t(0,90,\fscx90\fscy90)}{\c&H00F5FF&}LOSE{\c&HFFFFFF&} THE MEMORY
+Dialogue: 0,0:00:35.88,0:00:36.04,Cap,,0,0,0,,{\fscx90\fscy90}LOSE {\c&H00F5FF&}THE{\c&HFFFFFF&} MEMORY
+Dialogue: 0,0:00:36.04,0:00:36.28,Cap,,0,0,0,,{\fscx90\fscy90}LOSE THE {\c&H00F5FF&}MEMORY{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.28,0:00:36.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}OF{\c&HFFFFFF&} TODAY
+Dialogue: 0,0:00:36.48,0:00:37.25,Cap,,0,0,0,,OF {\c&H00F5FF&}TODAY{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.60,0:00:37.78,Cap,,0,0,0,,{\fscx73\fscy73\t(0,90,\fscx90\fscy90)}{\c&H00F5FF&}JUN{\c&HFFFFFF&} ANSWERED BY
+Dialogue: 0,0:00:37.78,0:00:38.20,Cap,,0,0,0,,{\fscx90\fscy90}JUN {\c&H00F5FF&}ANSWERED{\c&HFFFFFF&} BY
+Dialogue: 0,0:00:38.20,0:00:38.40,Cap,,0,0,0,,{\fscx90\fscy90}JUN ANSWERED {\c&H00F5FF&}BY{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.40,0:00:38.70,Cap,,0,0,0,,{\fscx68\fscy68\t(0,90,\fscx84\fscy84)}{\c&H00F5FF&}POINTING{\c&HFFFFFF&} TO BOTH
+Dialogue: 0,0:00:38.70,0:00:38.88,Cap,,0,0,0,,{\fscx84\fscy84}POINTING {\c&H00F5FF&}TO{\c&HFFFFFF&} BOTH
+Dialogue: 0,0:00:38.88,0:00:39.06,Cap,,0,0,0,,{\fscx84\fscy84}POINTING TO {\c&H00F5FF&}BOTH{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.06,0:00:39.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}OF{\c&HFFFFFF&} THEM
+Dialogue: 0,0:00:39.22,0:00:39.97,Cap,,0,0,0,,OF {\c&H00F5FF&}THEM{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.90,0:00:50.38,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}THE{\c&HFFFFFF&} MEMORY WAS
+Dialogue: 0,0:00:50.38,0:00:50.66,Cap,,0,0,0,,{\fscx97\fscy97}THE {\c&H00F5FF&}MEMORY{\c&HFFFFFF&} WAS
+Dialogue: 0,0:00:50.66,0:00:50.86,Cap,,0,0,0,,{\fscx97\fscy97}THE MEMORY {\c&H00F5FF&}WAS{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.86,0:00:50.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}NOT{\c&HFFFFFF&} TIED TO
+Dialogue: 0,0:00:50.98,0:00:51.24,Cap,,0,0,0,,NOT {\c&H00F5FF&}TIED{\c&HFFFFFF&} TO
+Dialogue: 0,0:00:51.24,0:00:51.40,Cap,,0,0,0,,NOT TIED {\c&H00F5FF&}TO{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.40,0:00:52.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}PAPER{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.06,0:00:52.16,Cap,,0,0,0,,{\fscx79\fscy79\t(0,90,\fscx97\fscy97)}{\c&H00F5FF&}IT{\c&HFFFFFF&} WAS ALREADY
+Dialogue: 0,0:00:52.16,0:00:52.30,Cap,,0,0,0,,{\fscx97\fscy97}IT {\c&H00F5FF&}WAS{\c&HFFFFFF&} ALREADY
+Dialogue: 0,0:00:52.30,0:00:52.58,Cap,,0,0,0,,{\fscx97\fscy97}IT WAS {\c&H00F5FF&}ALREADY{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.58,0:00:52.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THEIRS{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.90,0:00:53.82,Cap,,0,0,0,,{\fscx73\fscy73\t(0,90,\fscx90\fscy90)}{\c&H00F5FF&}KITO{\c&HFFFFFF&} OPENED HIS
+Dialogue: 0,0:00:53.82,0:00:54.14,Cap,,0,0,0,,{\fscx90\fscy90}KITO {\c&H00F5FF&}OPENED{\c&HFFFFFF&} HIS
+Dialogue: 0,0:00:54.14,0:00:54.34,Cap,,0,0,0,,{\fscx90\fscy90}KITO OPENED {\c&H00F5FF&}HIS{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.34,0:00:55.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}HANDS{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.00,0:00:55.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}THE{\c&HFFFFFF&} THREAD
+Dialogue: 0,0:00:55.08,0:00:55.26,Cap,,0,0,0,,THE {\c&H00F5FF&}THREAD{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.26,0:00:55.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00F5FF&}SNAPPED{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.96,0:00:56.00,Cap,,0,0,0,,{\fscx63\fscy63\t(0,90,\fscx77\fscy77)}{\c&H00F5FF&}THE{\c&HFFFFFF&} BOAT SAILED ON
+Dialogue: 0,0:00:56.00,0:00:56.16,Cap,,0,0,0,,{\fscx77\fscy77}THE {\c&H00F5FF&}BOAT{\c&HFFFFFF&} SAILED ON
+Dialogue: 0,0:00:56.16,0:00:56.44,Cap,,0,0,0,,{\fscx77\fscy77}THE BOAT {\c&H00F5FF&}SAILED{\c&HFFFFFF&} ON
+Dialogue: 0,0:00:56.44,0:00:57.00,Cap,,0,0,0,,{\fscx77\fscy77}THE BOAT SAILED {\c&H00F5FF&}ON{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.00,0:00:57.08,Cap,,0,0,0,,{\fscx73\fscy73\t(0,90,\fscx90\fscy90)}{\c&H00F5FF&}AND{\c&HFFFFFF&} THE FRIENDS
+Dialogue: 0,0:00:57.08,0:00:57.16,Cap,,0,0,0,,{\fscx90\fscy90}AND {\c&H00F5FF&}THE{\c&HFFFFFF&} FRIENDS
+Dialogue: 0,0:00:57.16,0:00:57.42,Cap,,0,0,0,,{\fscx90\fscy90}AND THE {\c&H00F5FF&}FRIENDS{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.42,0:00:57.66,Cap,,0,0,0,,{\fscx71\fscy71\t(0,90,\fscx87\fscy87)}{\c&H00F5FF&}STAYED{\c&HFFFFFF&} TOGETHER
+Dialogue: 0,0:00:57.66,0:00:58.62,Cap,,0,0,0,,{\fscx87\fscy87}STAYED {\c&H00F5FF&}TOGETHER{\c&HFFFFFF&}

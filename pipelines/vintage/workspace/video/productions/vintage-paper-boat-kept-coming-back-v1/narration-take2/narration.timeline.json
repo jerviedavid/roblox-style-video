@@ -1,0 +1,105 @@
+{
+  "version": "1.0",
+  "duration": 59.53,
+  "timingSource": "synthesized-clips",
+  "audio": {
+    "path": "narration.wav",
+    "provider": "chatterbox",
+    "voice": "chipmunk",
+    "language": "en"
+  },
+  "segments": [
+    {
+      "text": "Jun waved as one paper boat sailed into the open water. Then the impossible happened. It came back.",
+      "emphasis": [
+        "paper boat",
+        "came back"
+      ],
+      "emotion": "curious",
+      "id": "opening_return",
+      "type": "narration",
+      "pauseAfterMs": 550,
+      "start": 0.0,
+      "end": 7.32
+    },
+    {
+      "text": "He tried the other side of the pier. The route changed, but the boat returned to the same friends.",
+      "emphasis": [
+        "other side",
+        "returned"
+      ],
+      "emotion": "playful investigation",
+      "id": "second_launch",
+      "type": "narration",
+      "pauseAfterMs": 650,
+      "start": 7.87,
+      "end": 12.55
+    },
+    {
+      "text": "A third launch pointed even farther away. Jun stopped watching only the lake. Something about Kito did not match the surprise.",
+      "emphasis": [
+        "third launch",
+        "Kito"
+      ],
+      "emotion": "suspicious",
+      "id": "repeated_test",
+      "type": "narration",
+      "pauseAfterMs": 500,
+      "start": 13.2,
+      "end": 20.68
+    },
+    {
+      "text": "Whenever the boat came home, Kito guarded his hands. Jun followed the clue instead of the current.",
+      "emphasis": [
+        "guarded his hands",
+        "clue"
+      ],
+      "emotion": "realization",
+      "id": "guarded_clue",
+      "type": "narration",
+      "pauseAfterMs": 850,
+      "start": 21.18,
+      "end": 26.26
+    },
+    {
+      "text": "There it was: a golden thread, running from Kito to the boat. The lake had never been pulling it back.",
+      "emphasis": [
+        "golden thread",
+        "never been"
+      ],
+      "emotion": "gentle reveal",
+      "id": "thread_reveal",
+      "type": "narration",
+      "pauseAfterMs": 900,
+      "start": 27.11,
+      "end": 32.87
+    },
+    {
+      "text": "Kito whispered that letting the boat go might lose the memory of today. Jun answered by pointing to both of them.",
+      "emphasis": [
+        "memory of today",
+        "both of them"
+      ],
+      "emotion": "empathetic",
+      "id": "fear",
+      "type": "narration",
+      "pauseAfterMs": 10600,
+      "start": 33.77,
+      "end": 39.69
+    },
+    {
+      "text": "The memory was not tied to paper. It was already theirs. Kito opened his hands. The thread snapped, the boat sailed on, and the friends stayed together.",
+      "emphasis": [
+        "not tied to paper",
+        "thread snapped",
+        "stayed together"
+      ],
+      "emotion": "warm resolution",
+      "id": "release",
+      "type": "narration",
+      "pauseAfterMs": 1200,
+      "start": 50.29,
+      "end": 58.33
+    }
+  ]
+}

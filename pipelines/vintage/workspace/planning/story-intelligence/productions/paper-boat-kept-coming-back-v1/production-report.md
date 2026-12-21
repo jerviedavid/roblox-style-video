@@ -25,11 +25,36 @@
    - Final result: pass; 18 pass, 0 warning, 0 fail.
 9. `python -m unittest pipelines.vintage.tests.test_render_timing pipelines.vintage.tests.test_story_intelligence -v`
    - Result: 19 tests passed.
+10. `python scripts\generate_narration.py --spec ...\narration-spec.json --out-dir ...\narration-take2`
+    - Result: seven Chatterbox 0.1.7 phrases cloned from `C:\Users\Jervie\roblox-style-video\assets\library\narration_voice\chipmunk.wav`.
+    - Narration: 143 authored words; 59.530 seconds including pauses.
+    - Final segment begins at 50.290 seconds, aligned with the visible thread release at frame 1510.
+11. `python -I ...\tools\words.py ...\narration.wav ...\words-raw.json en`
+    - Result: actual word timings extracted with faster-whisper; Jun/Kito names and punctuation corrected against the authored narration without changing timestamps.
+12. `python ...\tools\captions.py ...\words.json ...\captions.ass`
+    - Result: 61 caption chunks and 143 word-highlight events.
+13. `python ...\tools\srt.py ...\words.json ...\subtitles_en.srt`
+    - Result: 18 sentence-sized SRT cues.
+14. `ffmpeg ... subtitles=captions.ass ... loudnorm ...`
+    - Result: full narrated and subtitled H.264/AAC video.
+15. `python -m unittest tests.narration_tests -v`
+    - Result: 6 tests passed.
 
-## Unresolved human checks
+## Final deliverables
 
-- Review final story, sparse dialogue intent, and the visual emotional interpretation.
-- Mix and QA audio, then validate exact audio duration.
-- Confirm audio/media licensing and platform suitability.
-- Explicitly approve each lifecycle stage if desired.
-- Do not run or authorize final rendering until after human approval; no final render was performed or authorized.
+- Video: `pipelines/vintage/workspace/video/productions/vintage-paper-boat-keft-coming-back-v1/the_paper_boat_that_kept_coming_back_final.mp4`
+- Voice: `pipelines/vintage/workspace/video/productions/vintage-paper-boat-keft-coming-back-v1/narration-take2/narration.wav`
+- Timeline: `pipelines/vintage/workspace/video/productions/vintage-paper-boat-keft-coming-back-v1/narration-take2/narration.timeline.json`
+- Burned-caption source: `pipelines/vintage/workspace/video/productions/vintage-paper-boat-keft-coming-back-v1/narration-take2/captions.ass`
+- Upload captions: `pipelines/vintage/workspace/video/productions/vintage-paper-boat-keft-coming-back-v1/narration-take2/subtitles_en.srt`
+- Final QA contact sheet: `pipelines/vintage/workspace/video/productions/vintage-paper-boat-keft-coming-back-v1/final-contact-sheet.jpg`
+
+## Final video QA
+
+- 1080 x 1920, 30 fps, 1,800 frames, exactly 60.000 seconds.
+- H.264 picture; AAC narration at 48 kHz.
+- Integrated loudness: -16.1 LUFS; true peak: -1.9 dBFS.
+- Actual final contact sheet inspected: captions remain readable across the hook, reveal, release, and ending.
+- No black intervals or frozen intervals detected.
+- SHA-256: `23AB90CEA485BA9F04FB523FFE8162F0635C5BE891CB60F01115A209042344A8`.
+- The user explicitly authorized the full narration and subtitle render on 2026-12-21; no earlier final-render authorization was assumed.

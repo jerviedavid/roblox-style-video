@@ -106,6 +106,7 @@ def synthesize_clip(target, text, reference, settings, model_dir, state):
     from chatterbox.tts import ChatterboxTTS
 
     if not state:
+        torch.set_num_threads(min(8, os.cpu_count() or 1))
         device = "cuda" if torch.cuda.is_available() else "cpu"
         model = ChatterboxTTS.from_local(model_dir, device=device)
         model.prepare_conditionals(str(reference), exaggeration=settings["exaggeration"])
