@@ -168,9 +168,9 @@
     "note": "Narration, dialogue, music, and sound effects are documented as mix cues; audio is mixed externally."
   },
   "source_hashes": {
-    "cast.js": "6cc11b4d639454223fc0fa4cfc502d7a968c8eced42913885d9cb5a6c9417c84",
-    "toonbase.js": "6d807dde3de29e0133f27dd7beef4bdb0877581ad0cc413f58adecec2790f5e3",
-    "main.js": "cabbe47d2e26fc590e472cfdba6676bbf2c27f5d9fea77626a363bcd08fce34f"
+    "cast.js": "b152aa9b9ded1e800a1f8a2f936258606ac666b029de1b1476527284f70f7994",
+    "toonbase.js": "7945402a842f3baef76269fb00a49e6b5d37d51da19a13e7a45115e1a440ee30",
+    "main.js": "736b403b452b414ebab9081432dd4dc8c5935b6733543e639baa220fc0b02a12"
   },
   "production_limits": [
     "Only jun, kito character cards are included; new cast designs require renderer work.",

@@ -1,0 +1,96 @@
+{
+  "status": "pass",
+  "can_finalize": true,
+  "findings": [
+    {
+      "check": "schema",
+      "level": "pass",
+      "message": "Episode passes the declared JSON and renderer capability checks."
+    },
+    {
+      "check": "assets",
+      "level": "pass",
+      "message": "All shot characters are declared assets."
+    },
+    {
+      "check": "scene_references",
+      "level": "pass",
+      "message": "Shot IDs are unique."
+    },
+    {
+      "check": "continuity",
+      "level": "pass",
+      "message": "Character positions and actions are present for all blocked shots."
+    },
+    {
+      "check": "hook",
+      "level": "pass",
+      "message": "Hook payoff beat is explicitly linked."
+    },
+    {
+      "check": "repetition",
+      "level": "pass",
+      "message": "Shot camera movements vary or are appropriately limited."
+    },
+    {
+      "check": "editorial:hook_effectiveness",
+      "level": "pass",
+      "message": "Hook score is 100/100; verify the visual promise is paid off on screen."
+    },
+    {
+      "check": "editorial:narrative_progression",
+      "level": "pass",
+      "message": "The specification has a goal, obstacles, character choice, reveal, climax, and resolution."
+    },
+    {
+      "check": "editorial:visual_storytelling",
+      "level": "pass",
+      "message": "Every shot has a narrative purpose; verify the story remains understandable with audio muted."
+    },
+    {
+      "check": "editorial:originality",
+      "level": "pass",
+      "message": "Highest similarity is 13% against The Moon That Followed Us; compare story mechanics and revise if this is a superficial variation."
+    },
+    {
+      "check": "editorial:age_appropriateness",
+      "level": "pass",
+      "message": "Potentially sensitive terms require adult editorial review: "
+    },
+    {
+      "check": "editorial:title_and_thumbnail_integrity",
+      "level": "pass",
+      "message": "Potentially misleading title phrasing: "
+    },
+    {
+      "check": "editorial:copyright_and_branding",
+      "level": "pass",
+      "message": "Possible third-party brand/character references need licensing and originality review: "
+    },
+    {
+      "check": "editorial:audio_pacing",
+      "level": "pass",
+      "message": "Narration density is 0.00 words per second; a listening pass and audio-mix QA remain required."
+    },
+    {
+      "check": "editorial:audio_quality",
+      "level": "pass",
+      "message": "Check intelligibility, loudness, clipping, SFX masking, and sync in the final mix."
+    },
+    {
+      "check": "editorial:asset_licensing",
+      "level": "pass",
+      "message": "Confirm ownership/license for every source audio or media asset; code capability alone does not grant rights."
+    },
+    {
+      "check": "editorial:platform_quality",
+      "level": "pass",
+      "message": "Passing this internal gate does not guarantee YouTube or Facebook distribution or monetization."
+    }
+  ],
+  "summary": {
+    "pass": 17,
+    "warning": 0,
+    "fail": 0
+  }
+}

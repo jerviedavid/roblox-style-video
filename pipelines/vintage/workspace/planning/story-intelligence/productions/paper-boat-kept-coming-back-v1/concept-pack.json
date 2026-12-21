@@ -1,0 +1,121 @@
+{
+  "pack_id": "paper-boat-kept-coming-back-v1",
+  "created_by": "GitHub Copilot creative reasoning",
+  "generation_method": "human-authored-in-session",
+  "external_ai_provider_used": false,
+  "deterministic_fallback_used": false,
+  "duration_seconds": 60,
+  "fps": 30,
+  "concepts": [
+    {
+      "index": 1,
+      "title": "The Paper Boat That Kept Coming Back",
+      "premise": "Jun launches a paper boat and watches it return after every attempt, while cautious Kito quietly protects the gift from disappearing.",
+      "narrative_engine": "escalating visual mystery with a concealed physical cause",
+      "hook": "A paper boat reaches open water, then visibly returns to the same shore without changing direction.",
+      "twist": "The boat is tethered to Kito, who was afraid that letting it sail away meant giving up a shared memory.",
+      "resolution": "Jun shows that a memory can travel with them even when the boat is released; Kito lets the thread go.",
+      "material_difference": "A physical-return mystery becomes an emotional choice about trust and release.",
+      "required_assets": [
+        "paper_boats",
+        "connection_thread",
+        "glow",
+        "heart"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "The Boat With Two Winds",
+      "premise": "Jun and Kito place the same boat on opposite edges of the lake and use its changing direction to discover a hidden loop in the lakeside breeze.",
+      "narrative_engine": "natural-pattern investigation driven by contradictory observations",
+      "hook": "The paper boat points east in the first gust, west in the second, and then noses straight back toward the friends.",
+      "twist": "Alternating shore cover creates a small circular current; the boat is mapping the current, not choosing a friend.",
+      "resolution": "The friends follow the boat around the loop and make a harmless race of reading the wind.",
+      "material_difference": "The return is a natural cause-and-effect puzzle rather than a concealed character action.",
+      "required_assets": [
+        "paper_boats",
+        "leaf",
+        "sparkle"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "One Boat, Two Captains",
+      "premise": "Jun insists on steering a paper boat with grand commands while Kito insists on waiting; their alternating choices make the boat perform a comic zigzag.",
+      "narrative_engine": "role-reversal comedy with escalating control attempts",
+      "hook": "Jun orders a straight voyage, but one tiny wave sends the boat back between both friends.",
+      "twist": "Neither friend is steering it; each is responding to the other's overcorrection after the boat has already moved.",
+      "resolution": "They synchronize one quiet push and let the boat choose its own path.",
+      "material_difference": "The story is comic cooperation and timing, not a sentimental mystery.",
+      "required_assets": [
+        "paper_boats",
+        "puff",
+        "stars"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "The Shoreline Delivery",
+      "premise": "A paper boat repeatedly lands by Kito, who pushes it onward, while Jun follows the shore believing the lake is sending a delayed reply.",
+      "narrative_engine": "message-route reversal",
+      "hook": "Every time Jun waves to a departing boat, Kito appears at the next shoreline with it moments later.",
+      "twist": "Kito is deliberately relaying the boat so Jun will keep exploring the park instead of stopping at the first pier.",
+      "resolution": "Jun recognizes the route, joins Kito at the final bend, and sends the last voyage together.",
+      "material_difference": "Spatial relay and choreography provide the mystery; the emotional result is mutual participation.",
+      "required_assets": [
+        "paper_boats",
+        "connection_thread",
+        "sunny"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "The Boat That Would Not Race",
+      "premise": "Kito launches a boat to beat Jun around the pier, but it keeps circling a quiet patch while the friends race farther and farther apart.",
+      "narrative_engine": "goal inversion through a recurring visual obstacle",
+      "hook": "A race begins, yet the paper boat stops at the starting line whenever a leaf reaches the water.",
+      "twist": "The boat is not slow; its repeated circles expose that the friends are competing for an audience of one and leaving the shared moment behind.",
+      "resolution": "They abandon the finish line, sit together, and watch the boat leave when neither is racing it.",
+      "material_difference": "A comic competition reverses into stillness and observation, with the boat as a refusal rather than a messenger.",
+      "required_assets": [
+        "paper_boats",
+        "leaf",
+        "dream"
+      ]
+    }
+  ],
+  "evaluation": {
+    "criteria": [
+      "immediate_hook",
+      "visual_storytelling",
+      "mystery_escalation",
+      "emotional_payoff",
+      "originality",
+      "asset_feasibility"
+    ],
+    "ranked": [
+      {
+        "index": 1,
+        "score": 5.0
+      },
+      {
+        "index": 4,
+        "score": 4.1
+      },
+      {
+        "index": 2,
+        "score": 4.0
+      },
+      {
+        "index": 3,
+        "score": 3.8
+      },
+      {
+        "index": 5,
+        "score": 3.6
+      }
+    ],
+    "selected_index": 1,
+    "selected_reason": "The first concept opens on an impossible return, escalates through repeatable visual tests, gives Jun an investigator's role and Kito an emotional caretaker's role, pays off with a supported thread reveal, and ends on a release the audience can understand without dialogue. It is distinct from the approved moon-perspective mystery because the cause is a deliberate character choice rather than reflection."
+  }
+}

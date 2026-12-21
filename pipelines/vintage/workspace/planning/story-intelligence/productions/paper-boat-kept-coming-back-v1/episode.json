@@ -1,0 +1,1629 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "episode_id": "vintage-paper-boat-kept-coming-back-v1",
+    "title": "The Paper Boat That Kept Coming Back",
+    "fps": 30,
+    "duration_frames": 1800,
+    "aspect_ratio": "9:16",
+    "audience": "children_and_families_ages_4_9"
+  },
+  "story": {
+    "premise": "Jun launches a paper boat and watches it return after every attempt, while cautious Kito quietly protects the gift from disappearing.",
+    "genre": "gentle friendship mystery",
+    "archetype": "mystery reveal through a meaningful character choice",
+    "narrative_engine": "an escalating visual mystery reveals a hidden tether and turns its removal into an act of trust",
+    "narrative_engine_id": "tethered_return_release_choice",
+    "protagonist": "jun",
+    "motivation": "Jun wants to discover why the paper boat refuses its voyage and help Kito trust what happens when it sails away.",
+    "conflict": "Jun reads each return as a solvable lake mystery, while Kito keeps the boat close without explaining why.",
+    "obstacle": "Kito's concealed connection thread, and both friends' different ideas about what letting go means.",
+    "antagonist_or_obstacle": "Kito's hidden thread and fear of losing a shared keepsake",
+    "emotional_arc": [
+      "eager curiosity",
+      "competitive puzzlement",
+      "suspicion",
+      "gentle recognition",
+      "shared trust"
+    ],
+    "turning_points": [
+      "the boat returns after a clean launch",
+      "a second launch from another point returns again",
+      "Jun notices Kito's guarded hands",
+      "Jun reveals the thread",
+      "Kito chooses to release the boat"
+    ],
+    "twist": "The boat is not following a current; Kito has quietly tethered it because he fears that letting the gift sail away will erase their shared memory.",
+    "resolution": "Jun points from the departing boat to the friends themselves, showing Kito that the memory stays with them; Kito opens his hands and lets the thread snap.",
+    "ending_type": "emotionally satisfying visual release",
+    "narrative_structure": [
+      "impossible return",
+      "repeatable experiments",
+      "behavioral clue",
+      "physical reveal",
+      "empathetic choice",
+      "shared departure"
+    ],
+    "narration_structure": "silent hook, sparse dialogue only at the reveal, visual final button",
+    "dialogue_signature": "two short reactions; the action communicates the story",
+    "distinctive_visual_moments": [
+      "boat returns against its departure direction",
+      "three returns occupy different shore points",
+      "thread appears beneath Kito's guarded arm",
+      "thread snaps while Kito opens his hands",
+      "the tiny boat leaves between the friends' silhouettes"
+    ],
+    "visual_moments": [
+      "the boat reverses after reaching open water",
+      "Jun circles the pier to launch from a new angle",
+      "Kito conceals the pulling thread",
+      "the golden thread draws a line from Kito to the boat",
+      "the released boat disappears into morning light"
+    ]
+  },
+  "assets": {
+    "environment": "lakeside_park",
+    "characters": [
+      {
+        "id": "jun",
+        "outfit": "jun"
+      },
+      {
+        "id": "kito",
+        "outfit": "kito"
+      }
+    ],
+    "props": [
+      "paper_boats",
+      "connection_thread"
+    ],
+    "effects": [
+      "glow",
+      "heart",
+      "sparkle",
+      "stars"
+    ],
+    "custom_requirements": []
+  },
+  "hook": {
+    "category": "visual_anomaly",
+    "mechanism": "A departing object reverses course twice without a visible cause.",
+    "text": "The paper boat sails toward open water, then returns to the same shore.",
+    "promise": "The repeated return will be explained by a visible action and resolved through a character choice.",
+    "payoff_beat_id": "thread-reveal",
+    "ratings": {
+      "immediate_comprehension": 5,
+      "curiosity_gap": 5,
+      "visual_impact": 5,
+      "story_relevance": 5,
+      "promise_payoff_consistency": 5,
+      "age_suitability": 5
+    }
+  },
+  "audio": {
+    "narration": "",
+    "dialogue": [
+      {
+        "speaker": "jun",
+        "line": "Wait. That's not the lake."
+      },
+      {
+        "speaker": "kito",
+        "line": "I thought letting it go meant losing today."
+      }
+    ],
+    "sound_effect_cues": [
+      {
+        "frame": 0,
+        "cue": "soft shore ambience and a small paper splash"
+      },
+      {
+        "frame": 100,
+        "cue": "gentle reverse swoosh as the boat returns"
+      },
+      {
+        "frame": 570,
+        "cue": "two soft investigative taps near the water"
+      },
+      {
+        "frame": 1060,
+        "cue": "thread tension, nearly musical rather than sharp"
+      },
+      {
+        "frame": 1510,
+        "cue": "fine gold-thread snap and distant water chime"
+      },
+      {
+        "frame": 1690,
+        "cue": "broad lake ambience settles behind the final image"
+      }
+    ],
+    "music_cues": [
+      {
+        "frame": 0,
+        "cue": "curious plucked motif over dawn ambience"
+      },
+      {
+        "frame": 730,
+        "cue": "motif shortens and gains a guarded minor color"
+      },
+      {
+        "frame": 1220,
+        "cue": "drop instrumentation for the reveal"
+      },
+      {
+        "frame": 1510,
+        "cue": "warm major resolution opens with the thread release"
+      },
+      {
+        "frame": 1740,
+        "cue": "resolve on a held high note under water ambience"
+      }
+    ],
+    "duration_frames": 1800
+  },
+  "beats": [
+    {
+      "id": "impossible-return",
+      "label": "The impossible return",
+      "start_frame": 0,
+      "end_frame": 220,
+      "purpose": "Hook the viewer with the boat reversing course",
+      "description": "The boat reaches open water and returns while Jun reacts immediately and Kito stays tense.",
+      "hook_payoff": false
+    },
+    {
+      "id": "first-test",
+      "label": "Jun changes the launch point",
+      "start_frame": 220,
+      "end_frame": 380,
+      "purpose": "Make the mystery repeatable",
+      "description": "Jun launches from another side of the pier while Kito tries to hide his concern.",
+      "hook_payoff": false
+    },
+    {
+      "id": "second-return",
+      "label": "The second return",
+      "start_frame": 380,
+      "end_frame": 570,
+      "purpose": "Escalate the pattern",
+      "description": "The boat reaches a different far point and comes back again, this time making Jun suspicious rather than delighted.",
+      "hook_payoff": false
+    },
+    {
+      "id": "kito-clue",
+      "label": "Kito guards his hands",
+      "start_frame": 570,
+      "end_frame": 730,
+      "purpose": "Turn the mystery toward character behavior",
+      "description": "Every return is paired with Kito clutching his hands close, giving Jun a human clue.",
+      "hook_payoff": false
+    },
+    {
+      "id": "controlled-test",
+      "label": "A controlled third test",
+      "start_frame": 730,
+      "end_frame": 900,
+      "purpose": "Prove the boat is not responding to the lake",
+      "description": "Jun sends the boat on a changed route and watches both the water and Kito.",
+      "hook_payoff": false
+    },
+    {
+      "id": "notice",
+      "label": "Jun follows Kito's eyeline",
+      "start_frame": 900,
+      "end_frame": 1060,
+      "purpose": "Show the investigator changing targets",
+      "description": "Jun stops looking only at the boat and notices Kito's tightly controlled pose.",
+      "hook_payoff": false
+    },
+    {
+      "id": "thread-reveal",
+      "label": "The hidden thread appears",
+      "start_frame": 1060,
+      "end_frame": 1360,
+      "purpose": "Pay off the visual mystery",
+      "description": "A golden line becomes visible from Kito's guarded arm to the returning boat, revealing the physical cause.",
+      "hook_payoff": true
+    },
+    {
+      "id": "meaning",
+      "label": "Kito explains the return",
+      "start_frame": 1360,
+      "end_frame": 1510,
+      "purpose": "Reframe the trick as emotional protection",
+      "description": "Kito admits that releasing the boat felt like losing the memory attached to it.",
+      "hook_payoff": false
+    },
+    {
+      "id": "release-choice",
+      "label": "Kito releases the thread",
+      "start_frame": 1510,
+      "end_frame": 1660,
+      "purpose": "Resolve conflict through choice",
+      "description": "Jun gestures from the boat to their shared presence, and Kito opens his hands so the thread snaps.",
+      "hook_payoff": false
+    },
+    {
+      "id": "shared-departure",
+      "label": "A departure they can share",
+      "start_frame": 1660,
+      "end_frame": 1800,
+      "purpose": "Land the emotional ending",
+      "description": "The boat leaves into dawn light while Jun and Kito remain together, relaxed and no longer tethered.",
+      "hook_payoff": false
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot-01-hook",
+      "start_frame": 0,
+      "end_frame": 100,
+      "purpose": "Open on the paper boat completing a clear voyage away from shore.",
+      "camera": {
+        "angle": "low water-level close tracking",
+        "movement": "tracking",
+        "position": [
+          0.4,
+          0.65,
+          -12.0
+        ],
+        "look_at": [
+          0.2,
+          0.1,
+          -14.8
+        ],
+        "fov": 42,
+        "roll": -2,
+        "end_position": [
+          0.8,
+          0.8,
+          -11.5
+        ],
+        "end_look_at": [
+          0.2,
+          0.1,
+          -15.0
+        ],
+        "end_fov": 38,
+        "end_roll": 0
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            2.4,
+            0.4,
+            -11.2
+          ],
+          "expression": "hope",
+          "action": "stand",
+          "left_pose": "hang",
+          "right_pose": "wave",
+          "held_left": null,
+          "held_right": null,
+          "facing": -0.45
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.3,
+            0.4,
+            -11.4
+          ],
+          "expression": "nervous",
+          "action": "stand",
+          "left_pose": "clutch",
+          "right_pose": "hang",
+          "held_left": null,
+          "held_right": null,
+          "facing": -0.35
+        }
+      ],
+      "narration": "",
+      "dialogue": [],
+      "sound_effects": [
+        "a tiny splash followed by open-water hush"
+      ],
+      "lighting": {
+        "preset": "dawn",
+        "target": [
+          0,
+          0,
+          -12
+        ]
+      },
+      "depth_of_field": {
+        "focus": 13,
+        "cInf": 0
+      },
+      "effects": [
+        {
+          "effect": "glow",
+          "position": [
+            0.2,
+            0.15,
+            -15
+          ],
+          "start_frame": 20,
+          "end_frame": 92,
+          "scale": 0.4,
+          "color": "#ffd86a"
+        }
+      ],
+      "transition": "cut",
+      "continuity": [
+        "The boat begins far from shore and visibly points away from the friends."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            0.2,
+            0.1,
+            -15.0,
+            -0.2,
+            2.6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shot-02-return",
+      "start_frame": 100,
+      "end_frame": 220,
+      "purpose": "Deliver the immediate curiosity gap by placing the same boat back near the pier.",
+      "camera": {
+        "angle": "medium reaction two-shot",
+        "movement": "push",
+        "position": [
+          5.0,
+          2.0,
+          -9.0
+        ],
+        "look_at": [
+          2.0,
+          1.1,
+          -12.0
+        ],
+        "fov": 45,
+        "roll": 0,
+        "end_position": [
+          4.4,
+          1.8,
+          -10.4
+        ],
+        "end_look_at": [
+          2.4,
+          1.0,
+          -12.2
+        ],
+        "end_fov": 38,
+        "end_roll": 0
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            2.3,
+            0.4,
+            -12.0
+          ],
+          "expression": "shock",
+          "action": "stand",
+          "left_pose": "open",
+          "right_pose": "up",
+          "held_left": null,
+          "held_right": null,
+          "look": 0.15
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.25,
+            0.4,
+            -12.1
+          ],
+          "expression": "nervous",
+          "action": "stand",
+          "left_pose": "clutch",
+          "right_pose": "hang",
+          "held_left": null,
+          "held_right": null,
+          "head_tilt": -3
+        }
+      ],
+      "narration": "",
+      "dialogue": [],
+      "sound_effects": [
+        "soft reverse-water swoosh"
+      ],
+      "lighting": {
+        "preset": "dawn",
+        "target": [
+          1.5,
+          0,
+          -12
+        ]
+      },
+      "depth_of_field": {
+        "focus": 8,
+        "cInf": 0
+      },
+      "effects": [
+        {
+          "effect": "sparkle",
+          "position": [
+            0.8,
+            0.18,
+            -11.7
+          ],
+          "start_frame": 112,
+          "end_frame": 170,
+          "scale": 0.5
+        }
+      ],
+      "transition": "cut",
+      "continuity": [
+        "The same single boat now rests near the pier; Kito keeps his hands away from the viewer's strongest sightline."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            0.8,
+            0.1,
+            -11.4,
+            0.25,
+            2.4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shot-03-second-launch",
+      "start_frame": 220,
+      "end_frame": 380,
+      "purpose": "Jun changes the launch point to test whether the lake itself is causing the return.",
+      "camera": {
+        "angle": "high oblique pier view",
+        "movement": "crane",
+        "position": [
+          5.8,
+          5.5,
+          -9.5
+        ],
+        "look_at": [
+          2.0,
+          0.1,
+          -14.5
+        ],
+        "fov": 52,
+        "roll": 1,
+        "end_position": [
+          3.8,
+          4.1,
+          -7.5
+        ],
+        "end_look_at": [
+          1.5,
+          0.1,
+          -16.5
+        ],
+        "end_fov": 46,
+        "end_roll": 0
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            3.0,
+            0.4,
+            -13.0
+          ],
+          "expression": "grin",
+          "action": "stand",
+          "left_pose": "hip",
+          "right_pose": "reach",
+          "held_left": null,
+          "held_right": null,
+          "facing": -0.7
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.65,
+            0.4,
+            -12.8
+          ],
+          "expression": "stern",
+          "action": "stand",
+          "left_pose": "clutch",
+          "right_pose": "hang",
+          "held_left": null,
+          "held_right": null,
+          "facing": -0.25
+        }
+      ],
+      "narration": "",
+      "dialogue": [],
+      "sound_effects": [
+        "confident water flick from the new launch"
+      ],
+      "lighting": {
+        "preset": "dawn",
+        "to": "day",
+        "mix": 0.35,
+        "target": [
+          1.4,
+          0,
+          -14
+        ]
+      },
+      "depth_of_field": {
+        "focus": 18,
+        "cInf": 0
+      },
+      "effects": [],
+      "transition": "cut",
+      "continuity": [
+        "Jun moves to the outer pier; Kito remains one step behind with his hands close."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            1.9,
+            0.1,
+            -18.0,
+            -0.35,
+            2.3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shot-04-return-again",
+      "start_frame": 380,
+      "end_frame": 570,
+      "purpose": "Escalate the mystery with the second identical return from a new direction.",
+      "camera": {
+        "angle": "low shore close-up",
+        "movement": "dolly",
+        "position": [
+          1.0,
+          0.8,
+          -16.0
+        ],
+        "look_at": [
+          2.4,
+          0.25,
+          -11.5
+        ],
+        "fov": 42,
+        "roll": 0,
+        "end_position": [
+          0.2,
+          0.7,
+          -14.5
+        ],
+        "end_look_at": [
+          2.8,
+          0.45,
+          -12.0
+        ],
+        "end_fov": 38,
+        "end_roll": 1
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            2.9,
+            0.4,
+            -12.7
+          ],
+          "expression": "dazed",
+          "action": "stand",
+          "left_pose": "open",
+          "right_pose": "cheek",
+          "held_left": null,
+          "held_right": null
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.65,
+            0.4,
+            -12.6
+          ],
+          "expression": "nervous",
+          "action": "stand",
+          "left_pose": "clutch",
+          "right_pose": "clutch",
+          "held_left": null,
+          "held_right": null,
+          "head_tilt": -4
+        }
+      ],
+      "narration": "",
+      "dialogue": [],
+      "sound_effects": [
+        "short baffled ripple and a held beat of silence"
+      ],
+      "lighting": {
+        "preset": "day",
+        "target": [
+          2.1,
+          0,
+          -11.7
+        ]
+      },
+      "depth_of_field": {
+        "focus": 7.5,
+        "cInf": 0
+      },
+      "effects": [
+        {
+          "effect": "stars",
+          "position": [
+            2.9,
+            3.3,
+            -12.7
+          ],
+          "start_frame": 430,
+          "end_frame": 520,
+          "scale": 0.45
+        }
+      ],
+      "transition": "cut",
+      "continuity": [
+        "The boat again returns on the near side, making the return pattern clear."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            2.25,
+            0.1,
+            -12.0,
+            0.12,
+            2.35
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shot-05-human-clue",
+      "start_frame": 570,
+      "end_frame": 730,
+      "purpose": "Shift the visual question from the water to Kito's guarded hands.",
+      "camera": {
+        "angle": "over-the-shoulder profile",
+        "movement": "orbit",
+        "position": [
+          4.9,
+          2.3,
+          -10.3
+        ],
+        "look_at": [
+          2.7,
+          2.0,
+          -12.5
+        ],
+        "fov": 40,
+        "roll": 0,
+        "end_position": [
+          1.4,
+          2.1,
+          -10.6
+        ],
+        "end_look_at": [
+          3.0,
+          1.8,
+          -12.7
+        ],
+        "end_fov": 37,
+        "end_roll": -2
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            2.2,
+            0.4,
+            -12.3
+          ],
+          "expression": "stern",
+          "action": "stand",
+          "left_pose": "hip",
+          "right_pose": "hang",
+          "held_left": null,
+          "held_right": null,
+          "facing": 0.4
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.35,
+            0.4,
+            -12.5
+          ],
+          "expression": "nervous",
+          "action": "stand",
+          "left_pose": "clutch",
+          "right_pose": "clutch",
+          "held_left": null,
+          "held_right": null,
+          "look": -0.2
+        }
+      ],
+      "narration": "",
+      "dialogue": [],
+      "sound_effects": [
+        "two soft investigative taps, then a guarded breath"
+      ],
+      "lighting": {
+        "preset": "day",
+        "to": "dusk",
+        "mix": 0.16,
+        "target": [
+          3,
+          1.5,
+          -12.5
+        ]
+      },
+      "depth_of_field": {
+        "focus": 5.5,
+        "cInf": 0
+      },
+      "effects": [],
+      "transition": "cut",
+      "continuity": [
+        "Jun follows the boat's timing, then turns to compare it with Kito's reaction."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            2.25,
+            0.1,
+            -12.0,
+            0.12,
+            2.35
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shot-06-third-test",
+      "start_frame": 730,
+      "end_frame": 900,
+      "purpose": "Jun makes a third route change and explicitly watches Kito instead of the lake.",
+      "camera": {
+        "angle": "wide split composition",
+        "movement": "pan",
+        "position": [
+          -2.0,
+          2.8,
+          -8.3
+        ],
+        "look_at": [
+          2.0,
+          0.8,
+          -15.0
+        ],
+        "fov": 52,
+        "roll": 0,
+        "end_position": [
+          1.2,
+          2.8,
+          -7.8
+        ],
+        "end_look_at": [
+          3.0,
+          1.0,
+          -13.8
+        ],
+        "end_fov": 46,
+        "end_roll": 0
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            2.2,
+            0.4,
+            -12.7
+          ],
+          "expression": "stern",
+          "action": "stand",
+          "left_pose": "reach",
+          "right_pose": "open",
+          "held_left": null,
+          "held_right": null,
+          "facing": 0.45
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.5,
+            0.4,
+            -12.6
+          ],
+          "expression": "pained",
+          "action": "stand",
+          "left_pose": "clutch",
+          "right_pose": "clutch",
+          "held_left": null,
+          "held_right": null,
+          "facing": -0.25
+        }
+      ],
+      "narration": "",
+      "dialogue": [],
+      "sound_effects": [
+        "a tiny splash; then the plucked mystery motif stops"
+      ],
+      "lighting": {
+        "preset": "day",
+        "to": "dusk",
+        "mix": 0.28,
+        "target": [
+          2.5,
+          0.4,
+          -14
+        ]
+      },
+      "depth_of_field": {
+        "focus": 16,
+        "cInf": 0
+      },
+      "effects": [],
+      "transition": "cut",
+      "continuity": [
+        "Boat, Jun, and Kito are separated across the frame so the viewer can compare cause and reaction."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            1.15,
+            0.1,
+            -18.0,
+            0.7,
+            2.45
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shot-07-eyeline",
+      "start_frame": 900,
+      "end_frame": 1060,
+      "purpose": "Jun notices Kito watching the boat and guarding his forearms.",
+      "camera": {
+        "angle": "alternating extreme close-up",
+        "movement": "push",
+        "position": [
+          4.3,
+          2.35,
+          -10.8
+        ],
+        "look_at": [
+          3.35,
+          1.85,
+          -12.6
+        ],
+        "fov": 36,
+        "roll": 2,
+        "end_position": [
+          4.0,
+          2.2,
+          -11.1
+        ],
+        "end_look_at": [
+          3.35,
+          1.8,
+          -12.6
+        ],
+        "end_fov": 31,
+        "end_roll": 0
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            2.15,
+            0.4,
+            -12.5
+          ],
+          "expression": "neutral",
+          "action": "stand",
+          "left_pose": "hang",
+          "right_pose": "hang",
+          "held_left": null,
+          "held_right": null,
+          "facing": 0.65
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.35,
+            0.4,
+            -12.6
+          ],
+          "expression": "sadlook",
+          "action": "stand",
+          "left_pose": "stringLow",
+          "right_pose": "clutch",
+          "held_left": null,
+          "held_right": null,
+          "look": -0.35
+        }
+      ],
+      "narration": "",
+      "dialogue": [
+        {
+          "speaker": "jun",
+          "line": "Wait. That's not the lake."
+        }
+      ],
+      "sound_effects": [
+        "one restrained string pluck"
+      ],
+      "lighting": {
+        "preset": "dusk",
+        "target": [
+          3.2,
+          1.8,
+          -12.6
+        ]
+      },
+      "depth_of_field": {
+        "focus": 3.6,
+        "cInf": 0
+      },
+      "effects": [],
+      "transition": "cut",
+      "continuity": [
+        "This is the first subtle hand-pose clue; the thread itself remains concealed until the next shot."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            2.5,
+            0.1,
+            -12.2,
+            -0.18,
+            2.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shot-08-thread-trace",
+      "start_frame": 1060,
+      "end_frame": 1220,
+      "purpose": "Reveal the first visible section of the golden connection thread as Jun follows it.",
+      "camera": {
+        "angle": "low diagonal close-up",
+        "movement": "tilt",
+        "position": [
+          1.9,
+          1.0,
+          -11.0
+        ],
+        "look_at": [
+          2.85,
+          0.65,
+          -12.2
+        ],
+        "fov": 50,
+        "roll": -3,
+        "end_position": [
+          2.2,
+          1.7,
+          -10.9
+        ],
+        "end_look_at": [
+          3.0,
+          0.8,
+          -12.35
+        ],
+        "end_fov": 45,
+        "end_roll": 0
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            2.15,
+            0.4,
+            -12.5
+          ],
+          "expression": "shock",
+          "action": "stand",
+          "left_pose": "hang",
+          "right_pose": "reach",
+          "held_left": null,
+          "held_right": null,
+          "look": -0.1
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.35,
+            0.4,
+            -12.6
+          ],
+          "expression": "sad",
+          "action": "stand",
+          "left_pose": "stringLow",
+          "right_pose": "hang",
+          "held_left": null,
+          "held_right": null
+        }
+      ],
+      "narration": "",
+      "dialogue": [],
+      "sound_effects": [
+        "thread tension rising like a thin bowed note"
+      ],
+      "lighting": {
+        "preset": "dusk",
+        "to": "golden",
+        "mix": 0.45,
+        "target": [
+          3,
+          1.2,
+          -12.5
+        ]
+      },
+      "depth_of_field": {
+        "focus": 5,
+        "cInf": 0
+      },
+      "effects": [
+        {
+          "effect": "glow",
+          "position": [
+            2.55,
+            0.35,
+            -12.2
+          ],
+          "start_frame": 1060,
+          "end_frame": 1220,
+          "scale": 0.7,
+          "color": "#ffd86a"
+        }
+      ],
+      "transition": "cut",
+      "continuity": [
+        "The glowing thread line must visibly connect Kito's side of the frame to the returning boat."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            2.5,
+            0.1,
+            -12.2,
+            -0.18,
+            2.75
+          ]
+        ],
+        "thread": {
+          "from": [
+            3.28,
+            1.45,
+            -12.55
+          ],
+          "to": [
+            2.5,
+            0.15,
+            -12.2
+          ],
+          "grow": 0.62,
+          "snap": 0
+        }
+      }
+    },
+    {
+      "id": "shot-09-full-reveal",
+      "start_frame": 1220,
+      "end_frame": 1360,
+      "purpose": "Make the complete physical cause unmistakable in a clear profile two-shot.",
+      "camera": {
+        "angle": "profile reveal two-shot",
+        "movement": "hold",
+        "position": [
+          0.0,
+          2.2,
+          -10.0
+        ],
+        "look_at": [
+          2.7,
+          0.75,
+          -12.35
+        ],
+        "fov": 50,
+        "roll": 0,
+        "end_position": [
+          0.0,
+          2.2,
+          -10.0
+        ],
+        "end_look_at": [
+          2.7,
+          0.75,
+          -12.35
+        ],
+        "end_fov": 50,
+        "end_roll": 0
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            2.15,
+            0.4,
+            -12.5
+          ],
+          "expression": "relief",
+          "action": "stand",
+          "left_pose": "hang",
+          "right_pose": "open",
+          "held_left": null,
+          "held_right": null,
+          "facing": 0.55
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.35,
+            0.4,
+            -12.6
+          ],
+          "expression": "sad",
+          "action": "stand",
+          "left_pose": "string",
+          "right_pose": "sad",
+          "held_left": null,
+          "held_right": null,
+          "facing": -0.65,
+          "head_tilt": -5
+        }
+      ],
+      "narration": "",
+      "dialogue": [],
+      "sound_effects": [
+        "the mystery tone resolves into quiet tension, not triumph"
+      ],
+      "lighting": {
+        "preset": "golden",
+        "target": [
+          2.7,
+          1.1,
+          -12.5
+        ]
+      },
+      "depth_of_field": {
+        "focus": 5.5,
+        "cInf": 0
+      },
+      "effects": [
+        {
+          "effect": "heart",
+          "position": [
+            3.35,
+            2.55,
+            -12.6
+          ],
+          "start_frame": 1280,
+          "end_frame": 1350,
+          "scale": 0.45
+        }
+      ],
+      "transition": "flash",
+      "continuity": [
+        "The boat-to-hand thread is fully visible; the reveal is emotional, not accusatory."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            2.5,
+            0.1,
+            -12.2,
+            -0.18,
+            3.0
+          ]
+        ],
+        "thread": {
+          "from": [
+            3.28,
+            1.45,
+            -12.55
+          ],
+          "to": [
+            2.5,
+            0.15,
+            -12.2
+          ],
+          "grow": 1.0,
+          "snap": 0
+        }
+      }
+    },
+    {
+      "id": "shot-10-kito-choice",
+      "start_frame": 1360,
+      "end_frame": 1510,
+      "purpose": "Kito reframes the tether as protection, while Jun answers without blame.",
+      "camera": {
+        "angle": "intimate medium close-up",
+        "movement": "dolly",
+        "position": [
+          4.2,
+          2.0,
+          -10.7
+        ],
+        "look_at": [
+          2.9,
+          1.1,
+          -12.45
+        ],
+        "fov": 46,
+        "roll": 0,
+        "end_position": [
+          3.8,
+          1.85,
+          -11.0
+        ],
+        "end_look_at": [
+          2.8,
+          1.0,
+          -12.4
+        ],
+        "end_fov": 41,
+        "end_roll": 0
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            2.35,
+            0.4,
+            -12.5
+          ],
+          "expression": "soft",
+          "action": "stand",
+          "left_pose": "open",
+          "right_pose": "reach",
+          "held_left": null,
+          "held_right": null,
+          "facing": 0.7
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.25,
+            0.4,
+            -12.55
+          ],
+          "expression": "pained",
+          "action": "stand",
+          "left_pose": "clutch",
+          "right_pose": "clutch",
+          "held_left": null,
+          "held_right": null,
+          "facing": -0.55
+        }
+      ],
+      "narration": "",
+      "dialogue": [
+        {
+          "speaker": "kito",
+          "line": "I thought letting it go meant losing today."
+        }
+      ],
+      "sound_effects": [
+        "small inhale over near-silent lake ambience"
+      ],
+      "lighting": {
+        "preset": "golden",
+        "target": [
+          3.0,
+          1.5,
+          -12.55
+        ]
+      },
+      "depth_of_field": {
+        "focus": 3.9,
+        "cInf": 0
+      },
+      "effects": [],
+      "transition": "cut",
+      "continuity": [
+        "Jun's open hand points from boat to the shared space between them, then stays non-grabbing."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            2.5,
+            0.1,
+            -12.2,
+            -0.18,
+            3.0
+          ]
+        ],
+        "thread": {
+          "from": [
+            3.18,
+            1.45,
+            -12.5
+          ],
+          "to": [
+            2.5,
+            0.15,
+            -12.2
+          ],
+          "grow": 1.0,
+          "snap": 0
+        }
+      }
+    },
+    {
+      "id": "shot-11-release",
+      "start_frame": 1510,
+      "end_frame": 1660,
+      "purpose": "Let Kito choose the emotional resolution by opening his hands and releasing the tether.",
+      "camera": {
+        "angle": "low hero silhouette",
+        "movement": "push",
+        "position": [
+          0.7,
+          1.0,
+          -9.0
+        ],
+        "look_at": [
+          2.7,
+          1.7,
+          -13.5
+        ],
+        "fov": 45,
+        "roll": 0,
+        "end_position": [
+          1.2,
+          1.4,
+          -9.8
+        ],
+        "end_look_at": [
+          1.9,
+          1.5,
+          -16.0
+        ],
+        "end_fov": 39,
+        "end_roll": 0
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            2.15,
+            0.4,
+            -12.45
+          ],
+          "expression": "hope",
+          "action": "stand",
+          "left_pose": "open",
+          "right_pose": "wave",
+          "held_left": null,
+          "held_right": null,
+          "facing": -0.3
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.25,
+            0.4,
+            -12.5
+          ],
+          "expression": "relief_open",
+          "action": "stand",
+          "left_pose": "open",
+          "right_pose": "open",
+          "held_left": null,
+          "held_right": null,
+          "facing": -0.35
+        }
+      ],
+      "narration": "",
+      "dialogue": [],
+      "sound_effects": [
+        "clean thread snap, open-hand gesture, and first bright water chime"
+      ],
+      "lighting": {
+        "preset": "golden",
+        "to": "day",
+        "mix": 0.7,
+        "target": [
+          1.9,
+          0.5,
+          -16
+        ]
+      },
+      "depth_of_field": {
+        "focus": 11,
+        "cInf": 0
+      },
+      "effects": [
+        {
+          "effect": "glow",
+          "position": [
+            3.18,
+            1.45,
+            -12.5
+          ],
+          "start_frame": 1510,
+          "end_frame": 1575,
+          "scale": 0.65,
+          "color": "#ffd86a"
+        },
+        {
+          "effect": "sparkle",
+          "position": [
+            1.7,
+            0.18,
+            -17.6
+          ],
+          "start_frame": 1575,
+          "end_frame": 1655,
+          "scale": 0.55
+        }
+      ],
+      "transition": "cut",
+      "continuity": [
+        "The thread halves retract at the endpoints; the boat is now farther out and no longer on the return line."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            1.65,
+            0.1,
+            -17.6,
+            0.35,
+            3.0
+          ]
+        ],
+        "thread": {
+          "from": [
+            3.18,
+            1.45,
+            -12.5
+          ],
+          "to": [
+            1.65,
+            0.15,
+            -17.6
+          ],
+          "grow": 1.0,
+          "snap": 1.0
+        }
+      }
+    },
+    {
+      "id": "shot-12-shared-departure",
+      "start_frame": 1660,
+      "end_frame": 1800,
+      "purpose": "End on the released boat and the friends choosing to stay together after it leaves.",
+      "camera": {
+        "angle": "wide dawn silhouette",
+        "movement": "pull",
+        "position": [
+          4.8,
+          2.8,
+          -8.0
+        ],
+        "look_at": [
+          1.5,
+          1.0,
+          -17.0
+        ],
+        "fov": 43,
+        "roll": 0,
+        "end_position": [
+          4.0,
+          3.8,
+          -3.0
+        ],
+        "end_look_at": [
+          1.0,
+          1.1,
+          -19.0
+        ],
+        "end_fov": 55,
+        "end_roll": 0
+      },
+      "blocking": [
+        {
+          "character": "jun",
+          "position": [
+            2.2,
+            0.4,
+            -12.45
+          ],
+          "expression": "smile_closed",
+          "action": "stroll",
+          "left_pose": "hang",
+          "right_pose": "wave",
+          "held_left": null,
+          "held_right": null,
+          "phase": 0.7,
+          "facing": -0.25
+        },
+        {
+          "character": "kito",
+          "position": [
+            3.15,
+            0.4,
+            -12.45
+          ],
+          "expression": "soft",
+          "action": "stroll",
+          "left_pose": "hang",
+          "right_pose": "wave",
+          "held_left": null,
+          "held_right": null,
+          "phase": 1.4,
+          "facing": -0.35
+        }
+      ],
+      "narration": "",
+      "dialogue": [],
+      "sound_effects": [
+        "water widens around one fading paper ripple"
+      ],
+      "lighting": {
+        "preset": "golden",
+        "to": "day",
+        "mix": 0.35,
+        "target": [
+          1.0,
+          0.2,
+          -19
+        ]
+      },
+      "depth_of_field": {
+        "focus": 18,
+        "cInf": 0
+      },
+      "effects": [
+        {
+          "effect": "sparkle",
+          "position": [
+            0.9,
+            0.15,
+            -22
+          ],
+          "start_frame": 1690,
+          "end_frame": 1799,
+          "scale": 0.35
+        }
+      ],
+      "transition": "cut",
+      "continuity": [
+        "No thread remains; the tiny boat travels away between the friends' sightlines and dawn reflection."
+      ],
+      "world_state": {
+        "photos": [
+          [
+            0.9,
+            0.1,
+            -20.0,
+            0.5,
+            3.2
+          ]
+        ]
+      }
+    }
+  ],
+  "ending": {
+    "type": "emotionally satisfying visual release",
+    "resolution": "Kito lets the tether snap because Jun shows that the shared memory remains with them even after the boat leaves.",
+    "final_moment": "The friends stroll together as a single small paper boat sails into dawn light; no thread connects it to shore."
+  }
+}

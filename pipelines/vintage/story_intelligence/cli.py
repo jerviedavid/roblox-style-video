@@ -134,7 +134,6 @@ def main(argv=None, renderer_root=None, history_path=HISTORY_PATH, catalog_path=
         episode_path.parent.mkdir(parents=True, exist_ok=True)
         episode_path.write_text(json.dumps(episode, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if isinstance(destination, Path) and (destination / "lifecycle.json").is_file():
-            from .lifecycle import update_record
             record = update_record(destination, {
                 "selected_concept": selected,
                 "story_versions": [{"version": 1, "episode_id": episode["metadata"]["episode_id"], "path": str(episode_path)}],

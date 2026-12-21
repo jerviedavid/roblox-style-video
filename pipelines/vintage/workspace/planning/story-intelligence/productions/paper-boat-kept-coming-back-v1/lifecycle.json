@@ -1,0 +1,313 @@
+{
+  "episode_id": "vintage-paper-boat-kept-coming-back-v1",
+  "topic": "a 60-second vertical mystery about a paper boat that keeps returning",
+  "status": "generated",
+  "lifecycle": "preview_complete",
+  "created_at": "2026-12-20T23:20:00+08:00",
+  "updated_at": "2026-12-20T15:41:00+00:00",
+  "seed": null,
+  "duration_seconds": 60,
+  "concepts": [
+    "concept-pack.json",
+    "concept-pack.md"
+  ],
+  "selected_concept": "selected-concept.json",
+  "story_versions": [
+    {
+      "version": 1,
+      "episode_id": "vintage-paper-boat-kept-coming-back-v1",
+      "path": "episode.json"
+    }
+  ],
+  "script_versions": [
+    {
+      "version": 1,
+      "episode_id": "vintage-paper-boat-kept-coming-back-v1",
+      "path": "episode.json"
+    }
+  ],
+  "ai": {
+    "method": "GitHub Copilot creative reasoning",
+    "external_provider_called": false,
+    "external_api_key_required": false,
+    "deterministic_fallback_used": false,
+    "note": "Concepts and episode were authored directly in the current Copilot coding session."
+  },
+  "originality_reports": [
+    {
+      "type": "structured",
+      "path": "review.json"
+    },
+    {
+      "type": "semantic",
+      "path": "semantic-review.json"
+    }
+  ],
+  "editorial_reports": [
+    {
+      "type": "editorial",
+      "path": "review.json"
+    },
+    {
+      "type": "visual_preview_inspection",
+      "path": "preview-inspection.md"
+    }
+  ],
+  "asset_inventory": "pipelines/vintage/workspace/planning/asset-inventory.json",
+  "renderer": {
+    "status": "isolated_preview_only",
+    "configuration": "existing story adapter"
+  },
+  "preview": {
+    "status": "rendered",
+    "location": "C:\\Users\\Jervie\\copilot-worktrees\\roblox-style-video\\jerviedavid-supreme-eureka\\pipelines\\vintage\\workspace\\video\\productions\\vintage-paper-boat-kept-coming-back-v1\\preview\\preview.mp4",
+    "qa": {
+      "status": "pass",
+      "can_finalize": true,
+      "findings": [
+        {
+          "check": "schema",
+          "level": "pass",
+          "message": "Episode passes the declared JSON and renderer capability checks."
+        },
+        {
+          "check": "assets",
+          "level": "pass",
+          "message": "All shot characters are declared assets."
+        },
+        {
+          "check": "scene_references",
+          "level": "pass",
+          "message": "Shot IDs are unique."
+        },
+        {
+          "check": "continuity",
+          "level": "pass",
+          "message": "Character positions and actions are present for all blocked shots."
+        },
+        {
+          "check": "hook",
+          "level": "pass",
+          "message": "Hook payoff beat is explicitly linked."
+        },
+        {
+          "check": "repetition",
+          "level": "pass",
+          "message": "Shot camera movements vary or are appropriately limited."
+        },
+        {
+          "check": "editorial:hook_effectiveness",
+          "level": "pass",
+          "message": "Hook score is 100/100; verify the visual promise is paid off on screen."
+        },
+        {
+          "check": "editorial:narrative_progression",
+          "level": "pass",
+          "message": "The specification has a goal, obstacles, character choice, reveal, climax, and resolution."
+        },
+        {
+          "check": "editorial:visual_storytelling",
+          "level": "pass",
+          "message": "Every shot has a narrative purpose; verify the story remains understandable with audio muted."
+        },
+        {
+          "check": "editorial:originality",
+          "level": "pass",
+          "message": "Highest similarity is 13% against The Moon That Followed Us; compare story mechanics and revise if this is a superficial variation."
+        },
+        {
+          "check": "editorial:age_appropriateness",
+          "level": "pass",
+          "message": "Potentially sensitive terms require adult editorial review: "
+        },
+        {
+          "check": "editorial:title_and_thumbnail_integrity",
+          "level": "pass",
+          "message": "Potentially misleading title phrasing: "
+        },
+        {
+          "check": "editorial:copyright_and_branding",
+          "level": "pass",
+          "message": "Possible third-party brand/character references need licensing and originality review: "
+        },
+        {
+          "check": "editorial:audio_pacing",
+          "level": "pass",
+          "message": "Narration density is 0.00 words per second; a listening pass and audio-mix QA remain required."
+        },
+        {
+          "check": "editorial:audio_quality",
+          "level": "pass",
+          "message": "Check intelligibility, loudness, clipping, SFX masking, and sync in the final mix."
+        },
+        {
+          "check": "editorial:asset_licensing",
+          "level": "pass",
+          "message": "Confirm ownership/license for every source audio or media asset; code capability alone does not grant rights."
+        },
+        {
+          "check": "editorial:platform_quality",
+          "level": "pass",
+          "message": "Passing this internal gate does not guarantee YouTube or Facebook distribution or monetization."
+        },
+        {
+          "check": "render",
+          "level": "pass",
+          "message": "Preview file exists and is non-empty: C:\\Users\\Jervie\\copilot-worktrees\\roblox-style-video\\jerviedavid-supreme-eureka\\pipelines\\vintage\\workspace\\video\\productions\\vintage-paper-boat-kept-coming-back-v1\\preview\\preview.mp4"
+        }
+      ],
+      "summary": {
+        "pass": 18,
+        "warning": 0,
+        "fail": 0
+      }
+    }
+  },
+  "qa_results": [
+    {
+      "stage": "pre_preview",
+      "path": "qa-before-preview.json"
+    },
+    {
+      "stage": "preview",
+      "path": "qa-final.json",
+      "report": {
+        "status": "pass",
+        "can_finalize": true,
+        "findings": [
+          {
+            "check": "schema",
+            "level": "pass",
+            "message": "Episode passes the declared JSON and renderer capability checks."
+          },
+          {
+            "check": "assets",
+            "level": "pass",
+            "message": "All shot characters are declared assets."
+          },
+          {
+            "check": "scene_references",
+            "level": "pass",
+            "message": "Shot IDs are unique."
+          },
+          {
+            "check": "continuity",
+            "level": "pass",
+            "message": "Character positions and actions are present for all blocked shots."
+          },
+          {
+            "check": "hook",
+            "level": "pass",
+            "message": "Hook payoff beat is explicitly linked."
+          },
+          {
+            "check": "repetition",
+            "level": "pass",
+            "message": "Shot camera movements vary or are appropriately limited."
+          },
+          {
+            "check": "editorial:hook_effectiveness",
+            "level": "pass",
+            "message": "Hook score is 100/100; verify the visual promise is paid off on screen."
+          },
+          {
+            "check": "editorial:narrative_progression",
+            "level": "pass",
+            "message": "The specification has a goal, obstacles, character choice, reveal, climax, and resolution."
+          },
+          {
+            "check": "editorial:visual_storytelling",
+            "level": "pass",
+            "message": "Every shot has a narrative purpose; verify the story remains understandable with audio muted."
+          },
+          {
+            "check": "editorial:originality",
+            "level": "pass",
+            "message": "Highest similarity is 13% against The Moon That Followed Us; compare story mechanics and revise if this is a superficial variation."
+          },
+          {
+            "check": "editorial:age_appropriateness",
+            "level": "pass",
+            "message": "Potentially sensitive terms require adult editorial review: "
+          },
+          {
+            "check": "editorial:title_and_thumbnail_integrity",
+            "level": "pass",
+            "message": "Potentially misleading title phrasing: "
+          },
+          {
+            "check": "editorial:copyright_and_branding",
+            "level": "pass",
+            "message": "Possible third-party brand/character references need licensing and originality review: "
+          },
+          {
+            "check": "editorial:audio_pacing",
+            "level": "pass",
+            "message": "Narration density is 0.00 words per second; a listening pass and audio-mix QA remain required."
+          },
+          {
+            "check": "editorial:audio_quality",
+            "level": "pass",
+            "message": "Check intelligibility, loudness, clipping, SFX masking, and sync in the final mix."
+          },
+          {
+            "check": "editorial:asset_licensing",
+            "level": "pass",
+            "message": "Confirm ownership/license for every source audio or media asset; code capability alone does not grant rights."
+          },
+          {
+            "check": "editorial:platform_quality",
+            "level": "pass",
+            "message": "Passing this internal gate does not guarantee YouTube or Facebook distribution or monetization."
+          },
+          {
+            "check": "render",
+            "level": "pass",
+            "message": "Preview file exists and is non-empty: C:\\Users\\Jervie\\copilot-worktrees\\roblox-style-video\\jerviedavid-supreme-eureka\\pipelines\\vintage\\workspace\\video\\productions\\vintage-paper-boat-kept-coming-back-v1\\preview\\preview.mp4"
+          }
+        ],
+        "summary": {
+          "pass": 18,
+          "warning": 0,
+          "fail": 0
+        }
+      }
+    }
+  ],
+  "approvals": {
+    "concept": {
+      "status": "pending",
+      "approved_at": null,
+      "note": "Awaiting human review after production checks."
+    },
+    "story": {
+      "status": "pending",
+      "approved_at": null,
+      "note": "Awaiting human review after production checks."
+    },
+    "production_script": {
+      "status": "pending",
+      "approved_at": null,
+      "note": "Awaiting human review after production checks."
+    },
+    "preview": {
+      "status": "pending",
+      "approved_at": null,
+      "note": "Awaiting human review after preview inspection."
+    },
+    "final_render_authorization": {
+      "status": "pending",
+      "approved_at": null,
+      "note": "Not authorized and not requested automatically."
+    }
+  },
+  "final_render": {
+    "status": "not_authorized",
+    "location": null
+  },
+  "publication": {
+    "status": "not_published",
+    "location": null,
+    "published_at": null
+  }
+}
