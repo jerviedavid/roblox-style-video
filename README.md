@@ -32,6 +32,8 @@ The [cartoon short pipeline](pipelines/cartoon-short/README.md) runs the
 `skill2rick` 2D-card/3D-world renderer in its own workspace.
 The [Snx Blender pipeline](pipelines/snx-rskill2/README.md) runs the separately
 downloaded Snx style skills with the local rskill2 HDRIs and textures.
+The [rskill1 local pipeline](pipelines/rskill1/README.md) applies the In This
+Town storytelling guidance to the existing Roblox-style renderer.
 To package a pipeline for a Claude.ai chat, follow the
 [portable pipeline skill](skills/portable-pipeline-zip/SKILL.md); the
 [Vintage upload ZIP](pipelines/vintage/vintage-claude-upload.zip) is the
