@@ -14,12 +14,27 @@ directory. It does not modify the main Roblox renderer or the extracted skill.
 - The Roblox Starter Rig and HD Faces required by the Snx skill
 - A recorded narration file and its word timings JSON
 
-The supplied HDRIs and texture maps are detected automatically. The local
-VDB effects and model archives remain available in the assets folder, but
-aren't placed into a scene automatically: each one needs an intentional
-placement and timing in the scene script. The skill's setup check reports
+Downloaded assets are detected automatically by file name. Each new model
+must use a documented prop slot or an explicit scene-script import; the
+pipeline intentionally does not guess placements or timing. VDB volumes are
+not currently consumed by the Snx scripts and must be treated as unsupported
+until dedicated Blender wiring is added. The skill's setup check reports
 required assets that still need to be supplied. The rig download is not
 included in this repository; do not redistribute its files.
+
+Run `audit-assets` before rendering or publishing. It produces a deterministic
+machine-readable catalog with file hashes, format signatures, pipeline
+consumers, license provenance status, and large-file warnings:
+
+```powershell
+python pipelines\snx-rskill2\pipeline.py audit-assets
+python pipelines\snx-rskill2\pipeline.py audit-assets --strict
+```
+
+The asset formats, prop slots, and GitHub policy are documented in the
+[rskill2 asset library guide](../../skills/dskills/rskill2/README.md).
+Different original scene scripts can reuse the same library while producing
+varied story settings, camera plans, character actions, and narration.
 
 ## Set up
 
@@ -40,7 +55,7 @@ are elsewhere, pass `--assets-dir` to `init` or edit `assets_dir`.
 `prepare-assets` expands the nested Quaternius and KayKit animation packs into
 short-path folders under `skills\dskills\rskill2\_snx_extracted` so the skill's
 automatic asset search can find them on Windows. It does not modify or delete
-the original archives.
+the original archives. This generated directory is ignored by Git.
 
 The default config and output folders are ignored by Git. To use a different
 config, pass `--config <path>` to each command. A different skill checkout can

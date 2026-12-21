@@ -32,4 +32,5 @@ pipelines/pinoy/__pycache__/
 pipelines/cartoon-short/workspace/
 pipelines/cartoon-short/__pycache__/
 pipelines/snx-rskill2/workspace/
-pipelines/snx-rskill2/__pycache__/
+pipelines/snx-rskill2/**/__pycache__/
+skills/dskills/rskill2/_snx_extracted/

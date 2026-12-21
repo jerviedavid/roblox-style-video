@@ -12,6 +12,8 @@ import time
 import zipfile
 from pathlib import Path
 
+from asset_catalog import write_catalog
+
 
 ROOT = Path(__file__).resolve().parents[2]
 PIPELINE = Path(__file__).resolve().parent
@@ -21,7 +23,7 @@ DEFAULT_SKILL_ROOT = (
     / "skills"
     / "dskills"
     / "rskill2"
-    / "snx-style-skills-main-extracted"
+    / "snx-style-skills-main"
     / "snx-style-skills-main"
 )
 DEFAULT_ASSETS = ROOT / "skills" / "dskills" / "rskill2"
@@ -419,6 +421,26 @@ def prepare_assets(args):
     print(f"Prepared {found} of {len(archives)} optional animation libraries in {assets / '_snx_extracted'}.")
 
 
+def audit_assets(args):
+    assets = absolute(args.assets_dir or DEFAULT_ASSETS)
+    output = absolute(args.output or (DEFAULT_WORKSPACE / "asset_catalog.json"))
+    catalog = write_catalog(assets, output)
+    print(
+        f"Audited {catalog['asset_count']} assets: "
+        f"{catalog['directly_consumable_count']} directly consumable, "
+        f"{catalog['archive_count']} archives, {catalog['invalid_count']} invalid."
+    )
+    print(f"License blockers: {catalog['license_blocker_count']}")
+    print(f"GitHub large-file blockers: {catalog['large_file_blocker_count']}")
+    print(f"Pipeline compatibility blockers: {catalog['pipeline_blocker_count']}")
+    print(f"Catalog: {output}")
+    if args.strict and catalog["push_blockers"]:
+        raise SystemExit(
+            "Asset audit failed: "
+            + ", ".join(catalog["push_blockers"])
+        )
+
+
 def add_runtime_options(parser):
     parser.add_argument("--config", help="Path to snx_config.json")
     parser.add_argument("--skill-root", help="Downloaded snx-style-skills-main folder")
@@ -443,6 +465,15 @@ def main():
 
     prepare = actions.add_parser("prepare-assets", help="Extract the nested optional animation libraries")
     prepare.add_argument("--assets-dir", help="Folder containing the extracted rskill2 downloads")
+
+    audit = actions.add_parser("audit-assets", help="Validate and catalog assets for pipeline and GitHub use")
+    audit.add_argument("--assets-dir", help="Folder containing the rskill2 downloads")
+    audit.add_argument("--output", help="Catalog JSON output path")
+    audit.add_argument(
+        "--strict",
+        action="store_true",
+        help="Fail for invalid/unsupported files, unknown licenses, or files at least 50 MiB",
+    )
 
     build = actions.add_parser("build", help="Build a Blender scene without rendering it")
     add_runtime_options(build)
@@ -484,6 +515,9 @@ def main():
         return
     if args.action == "prepare-assets":
         prepare_assets(args)
+        return
+    if args.action == "audit-assets":
+        audit_assets(args)
         return
 
     path = config_path(args.config)
