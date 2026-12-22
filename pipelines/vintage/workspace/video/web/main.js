@@ -3,6 +3,7 @@ import * as THREE from './three.module.js';
 import * as PT from './paint.js';
 import { drawChar, drawFx } from './cast.js';
 import * as ST from './story.js';
+import { buildSet } from './sets.js';
 
 const W = 1080, H = 1920;
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
@@ -66,6 +67,10 @@ scene.fog = new THREE.Fog(0xcfe6f2, 40, 300);
 // =====================================================================
 // ---------- world ----------
 // =====================================================================
+const isLake = !ST.SET || ST.SET.id === 'lakeside_park';
+let lampGlass;
+if (!isLake) buildSet(ST.SET.id, ST.SET.seed, { add, grp, tbox, toon, texOf });
+else {
 T.grass = texOf(PT.grass('#79a84a'), 50, 50);
 add(new THREE.Mesh(new THREE.PlaneGeometry(500, 500), toon(0, T.grass)), 0, 0, 0).rotation.x = -Math.PI / 2;
 // lake (everything at z < -4)
@@ -91,7 +96,7 @@ const lampPost = grp(-1.55, 0, -0.25);
 const postM = toon('#2f4a3a');
 add(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 2.8, 10), postM), 0, 1.4, 0, lampPost);
 add(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.12, 8), postM), 0, 2.84, 0, lampPost);
-const lampGlass = add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.32, 8), glowM('#ffe2a0')), 0, 3.06, 0, lampPost, false);
+lampGlass = add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.32, 8), glowM('#ffe2a0')), 0, 3.06, 0, lampPost, false);
 add(new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.16, 8), postM), 0, 3.3, 0, lampPost);
 // more lamps along the path
 for (const x of [-9, -17, -25]) { const g = grp(x, 0, 3.4); add(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 2.8, 10), postM), 0, 1.4, 0, g); add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.32, 8), glowM('#ffe2a0')), 0, 3.0, 0, g, false); add(new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.16, 8), postM), 0, 3.24, 0, g); }
@@ -126,6 +131,7 @@ const pierM = toon(0, texOf(PT.planks('#a8784a', { n: 6, vertical: false, seed: 
 add(tbox(1.8, 0.14, 14, pierM, 1.6), 3.2, 0.33, -11.0);
 for (let i = 0; i < 8; i++) for (const sx of [-0.82, 0.82]) add(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.0, 8), toon('#6a4a2a')), 3.2 + sx, -0.1, -4.6 - i * 1.85);
 for (const sx of [-0.82, 0.82]) add(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.5, 8), toon('#6a4a2a')), 3.2 + sx, 0.6, -17.8);
+}
 // clouds
 const clouds = [];
 for (let i = 0; i < 10; i++) {
@@ -367,7 +373,10 @@ function applyLight(lt) {
   hemi.color.set(L.hs); hemi.groundColor.set(L.hg); hemi.intensity = L.hi;
   scene.fog.color.set(L.fog);
   compMat.uniforms.sat.value = L.sat; compMat.uniforms.gain.value.set(...L.gain); compMat.uniforms.lift.value.set(...L.lift);
-  lamp.intensity = L.lamp; lampGlass.material.color.set(L.lamp > 1 ? '#ffe6a0' : '#d8d0b8');
+  if (lampGlass) {
+    lamp.intensity = L.lamp;
+    lampGlass.material.color.set(L.lamp > 1 ? '#ffe6a0' : '#d8d0b8');
+  }
   // visible sun: on the horizon over the lake, seen from the camera
   const el = L.el * Math.PI / 180, D = 430;
   sunDisc.visible = sunHalo.visible = !!L.disc;
@@ -385,7 +394,7 @@ function applyLight(lt) {
 // ---------- world state ----------
 let lastKnot = null;
 function applyWorld(w, f) {
-  T.water.offset.set(f * 0.0006, f * 0.0011);
+  if (isLake) T.water.offset.set(f * 0.0006, f * 0.0011);
   // balloon
   const B = w.balloon;
   balloon.visible = !!B;

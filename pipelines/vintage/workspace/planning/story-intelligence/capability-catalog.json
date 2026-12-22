@@ -5,15 +5,24 @@
     "web/cast.js",
     "web/toonbase.js",
     "web/paint.js",
-    "web/main.js"
+    "web/main.js",
+    "web/sets.js"
   ],
   "characters": [
     "jun",
-    "kito"
+    "kito",
+    "mira",
+    "sol",
+    "penny",
+    "ren"
   ],
   "outfits": [
     "jun",
-    "kito"
+    "kito",
+    "mira",
+    "sol",
+    "penny",
+    "ren"
   ],
   "expressions": [
     "neutral",
@@ -63,6 +72,9 @@
     "wave"
   ],
   "held_props": [
+    "book",
+    "clipboard",
+    "letter",
     "photo"
   ],
   "effect_cards": [
@@ -168,14 +180,45 @@
     "note": "Narration, dialogue, music, and sound effects are documented as mix cues; audio is mixed externally."
   },
   "source_hashes": {
-    "cast.js": "b152aa9b9ded1e800a1f8a2f936258606ac666b029de1b1476527284f70f7994",
+    "cast.js": "ff79b8b3d42eeeccd0af75e12582c23c04b2857ea921deeedf9046af8088d457",
     "toonbase.js": "7945402a842f3baef76269fb00a49e6b5d37d51da19a13e7a45115e1a440ee30",
-    "main.js": "736b403b452b414ebab9081432dd4dc8c5935b6733543e639baa220fc0b02a12"
+    "main.js": "b623b009d4da7fa894246ec5391a71d1d5c7eefd86eeb2c9c44d5d4f8efb1bbb",
+    "sets.js": "ab99ee42f23999c200615c7b8685c60008894dcc35b0373f76527c031e229d27"
   },
   "production_limits": [
-    "Only jun, kito character cards are included; new cast designs require renderer work.",
-    "Only the lakeside park environment is built in; other locations require custom environment work.",
+    "Only jun, kito, mira, sol, penny, ren character cards are included; new cast designs require renderer work.",
+    "New sets are built from the reusable Vintage set library.",
     "Audio cues are planning data only; the renderer does not play narration, dialogue, music, or sound effects.",
     "An asset listed in this catalog is a renderer capability, not a separate licensed media file."
-  ]
+  ],
+  "sets": {
+    "city": {
+      "id": "city",
+      "label": "downtown plaza",
+      "world_state_fields": [],
+      "world_state_prop_requirements": {},
+      "world_object_ids": []
+    },
+    "home": {
+      "id": "home",
+      "label": "living room",
+      "world_state_fields": [],
+      "world_state_prop_requirements": {},
+      "world_object_ids": []
+    },
+    "street": {
+      "id": "street",
+      "label": "residential sidewalk",
+      "world_state_fields": [],
+      "world_state_prop_requirements": {},
+      "world_object_ids": []
+    },
+    "hospital": {
+      "id": "hospital",
+      "label": "hospital waiting room",
+      "world_state_fields": [],
+      "world_state_prop_requirements": {},
+      "world_object_ids": []
+    }
+  }
 }

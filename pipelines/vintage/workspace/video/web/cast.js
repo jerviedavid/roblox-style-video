@@ -4,6 +4,10 @@ import { Pen, bodyFront, bodySide, INK, SKIN, SKINS, mix, shade, fxBurst, fxPuff
 export const OUT = {
   jun: { jacket: '#506fc4', pants: '#d49b3f', boots: '#493b34', hat: 'long', hair: '#26335c', hairCut: 0.28, dress: '#e8a94b', skin: SKINS[1], buttons: '#f5e6bf' },
   kito: { jacket: '#df7045', pants: '#45616c', boots: '#eee2c2', hat: 'cap', cap: '#e9b64d', hair: '#39252e', hairCut: 0.35, skin: SKIN, buttons: '#f5e6bf' },
+  mira: { jacket: '#9b5470', pants: '#654c60', boots: '#55394c', hat: 'bonnet', cap: '#f2be86', hair: '#39282c', dress: '#ba735b', skin: SKINS[3], buttons: '#fff2d6' },
+  sol: { jacket: '#5d8a71', pants: '#aa768f', boots: '#4d4262', hat: 'hair', hair: '#62413b', hairCut: 0.19, skin: SKINS[2], buttons: '#ffe2a6' },
+  penny: { jacket: '#b67a46', pants: '#554b68', boots: '#5c4045', hat: 'tophat', cap: '#655579', hair: '#312833', skin: SKINS[3], buttons: '#fee2a1' },
+  ren: { jacket: '#54949a', pants: '#484964', boots: '#f1ded2', hat: 'long', hair: '#3e394b', hairCut: 0.21, skin: SKINS[1], buttons: '#eaeeb9' },
 };
 
 // ---------- arm poses (side -1 = canvas left, +1 = canvas right) ----------
@@ -56,6 +60,19 @@ export function drawProp(p, kind, hx, hy, u, side, ang = 0) {
       p.arc(cx, y - 15 * u, 3 * u, 2 * u, 20, 160, 0.9 * u);
     }
     heart(p, x, y - 33 * u, 4.5 * u, '#e8344a', 1.2 * u);
+  } else if (kind === 'book' || kind === 'clipboard' || kind === 'letter') {
+    const w = 29 * u, h = (kind === 'letter' ? 18 : 34) * u;
+    const top = y - h - 9 * u, bottom = y + 6 * u;
+    p.poly([[x - w, top], [x + w, top], [x + w, bottom], [x - w, bottom]],
+      kind === 'book' ? '#ba6d62' : kind === 'letter' ? '#f5dfb9' : '#9d795f', 2 * u);
+    if (kind === 'letter') {
+      p.poly([[x - w, top], [x + w, top], [x, y - 7 * u]], '#ffefce', 1.4 * u);
+    } else {
+      p.poly([[x - w + 6 * u, top + 5 * u], [x + w - 5 * u, top + 5 * u],
+        [x + w - 5 * u, bottom - 5 * u], [x - w + 6 * u, bottom - 5 * u]], '#fff0d6', 1.2 * u);
+      if (kind === 'clipboard') p.ell(x, top + 4 * u, 10 * u, 4 * u, '#61747c', 1.3 * u);
+      for (let i = 0; i < 3; i++) p.ell(x, top + (16 + i * 6) * u, (13 - i * 2) * u, u, '#a08a7a', 0);
+    }
   }
   p.rot = keep;
   g.restore();

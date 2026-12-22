@@ -9,6 +9,11 @@ PACKAGE_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = PACKAGE_DIR / "assets.json"
 
 
+def environments(catalog):
+    lake = catalog["environment"]
+    return {lake["id"]: lake, **catalog.get("sets", {})}
+
+
 def load_catalog(path=CATALOG_PATH):
     with Path(path).open(encoding="utf-8") as source:
         catalog = json.load(source)
@@ -21,6 +26,8 @@ def discover_catalog(web_root):
     """Rebuild the machine-readable catalog from actual renderer source files."""
     web_root = Path(web_root)
     files = {name: web_root / name for name in ("cast.js", "toonbase.js", "main.js")}
+    if (web_root / "sets.js").is_file():
+        files["sets.js"] = web_root / "sets.js"
     missing = [path for path in files.values() if not path.is_file()]
     if missing:
         raise FileNotFoundError("Missing Vintage renderer source: " + ", ".join(map(str, missing)))
@@ -122,6 +129,17 @@ def discover_catalog(web_root):
             "An asset listed in this catalog is a renderer capability, not a separate licensed media file.",
         ],
     }
+    if "sets.js" in source:
+        match = re.search(r"^export const SETS = (\{[^}]+\});", source["sets.js"], re.MULTILINE)
+        if not match:
+            raise ValueError("Could not read the Vintage set registry")
+        catalog["source_of_truth"].append("web/sets.js")
+        catalog["sets"] = {
+            ident: {"id": ident, "label": label, "world_state_fields": [],
+                    "world_state_prop_requirements": {}, "world_object_ids": []}
+            for ident, label in json.loads(match[1]).items()
+        }
+        catalog["production_limits"][1] = "New sets are built from the reusable Vintage set library."
     return catalog
 
 
@@ -136,6 +154,8 @@ def verify_catalog_against_source(catalog, web_root):
             errors.append(f"{key}: catalog={sorted(expected)} renderer={sorted(actual)}")
     if catalog.get("source_hashes") != live.get("source_hashes"):
         errors.append("renderer source hashes differ; run the catalog refresh command and review changes")
+    if catalog.get("sets") != live.get("sets"):
+        errors.append("set registry differs from the renderer")
     if errors:
         raise ValueError("Vintage capability catalog does not match the renderer:\n- " + "\n- ".join(errors))
     return True

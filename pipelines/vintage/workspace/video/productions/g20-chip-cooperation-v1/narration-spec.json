@@ -1,0 +1,47 @@
+{
+  "narration": {
+    "enabled": true,
+    "provider": "chatterbox",
+    "voiceId": "zd3",
+    "voiceReference": "../../../../../../assets/library/narration_voice/zd3.wav",
+    "language": "en",
+    "speed": 1.0,
+    "segments": [
+      {
+        "id": "opening",
+        "text": "China says its leaders and the United States have agreed to cooperate on semiconductors.",
+        "pauseAfterMs": 300
+      },
+      {
+        "id": "meeting",
+        "text": "Presidents Xi Jinping and Donald Trump met over dinner in Miami, following the G twenty summit in December twenty twenty-six.",
+        "pauseAfterMs": 300
+      },
+      {
+        "id": "china",
+        "text": "According to Chinese state media, Trump said the United States was willing to export more chips to China. The report did not specify which chips.",
+        "pauseAfterMs": 350
+      },
+      {
+        "id": "restrictions",
+        "text": "American export controls have limited China's access to some advanced semiconductors, adding tension to a long-running technology rivalry.",
+        "pauseAfterMs": 300
+      },
+      {
+        "id": "ai",
+        "text": "Artificial intelligence was also a major issue at the summit, as governments confronted the opportunities and risks of rapidly advancing technology.",
+        "pauseAfterMs": 300
+      },
+      {
+        "id": "caution",
+        "text": "Chip cooperation might ease supply-chain pressures, but the terms and practical steps remain unclear. Any joint work on A I safety is a possibility, not a confirmed agreement.",
+        "pauseAfterMs": 350
+      },
+      {
+        "id": "ending",
+        "text": "For now, the Chinese account points to an opening in a complicated relationship. What happens next depends on the details.",
+        "pauseAfterMs": 600
+      }
+    ]
+  }
+}

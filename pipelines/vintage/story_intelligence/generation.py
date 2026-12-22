@@ -2,10 +2,12 @@
 
 import json
 import logging
+import secrets
 from datetime import datetime, timezone
 from pathlib import Path
 
 from .concepts import generate_concepts
+from .catalog import environments
 from .providers import ProviderError, AIResult
 from .episode import validate_episode
 
@@ -25,7 +27,7 @@ class GenerationResult:
 
 
 def generate_ai_concepts(topic=None, seconds=60, seed=None, history_path=None,
-                        catalog=None, provider=None):
+                        catalog=None, provider=None, *, environment=None, previous_environment=None):
     """Call an AI provider for five concepts, or return a clearly marked deterministic pack."""
     from .concepts import write_concept_pack
     from .history import HISTORY_PATH
@@ -33,7 +35,8 @@ def generate_ai_concepts(topic=None, seconds=60, seed=None, history_path=None,
 
     history_path = history_path or HISTORY_PATH
     catalog = catalog or load_catalog()
-    deterministic = generate_concepts(topic, seconds, seed, history_path, catalog)
+    deterministic = generate_concepts(topic, seconds, seed, history_path, catalog,
+                                      environment, previous_environment)
     if provider is None:
         deterministic["generation"] = {
             "provider": "deterministic-fallback", "model": None,
@@ -51,15 +54,17 @@ def generate_ai_concepts(topic=None, seconds=60, seed=None, history_path=None,
         required_fields = ("concept_id", "title", "premise", "genre", "narrative_engine_id",
                            "hook", "protagonist", "motivation", "conflict", "resolution",
                            "required_assets")
+        selected_assets = deterministic["concepts"][0]["required_assets"]
         for concept in concepts:
             missing = [field for field in required_fields if field not in concept]
             if missing:
                 raise ProviderError(f"AI concept is missing fields: {', '.join(missing)}")
             assets = concept["required_assets"]
-            if assets.get("environment") != "lakeside_park":
-                raise ProviderError("AI concept invented an unsupported environment")
-            if not set(assets.get("characters", [])) <= set(catalog["characters"]):
-                raise ProviderError("AI concept invented unsupported characters")
+            for key in ("environment", "layout_seed"):
+                if assets.get(key) != selected_assets.get(key):
+                    raise ProviderError(f"AI concept did not preserve the selected {key}")
+            if set(assets.get("characters", [])) != set(selected_assets["characters"]):
+                raise ProviderError("AI concept did not preserve the selected cast")
         deterministic["concepts"] = concepts
         deterministic["generation"] = {
             "provider": result.provider, "model": result.model,
@@ -96,7 +101,8 @@ def build_concepts_prompt(pack):
         ],
         "output_format": {"concepts": "array of exactly five objects"},
         "rules": [
-            "Use only the required_assets shown in deterministic_reference_concepts.",
+            "Keep the exact selected environment, layout_seed (when present), and cast from deterministic_reference_concepts.",
+            "Use only required_assets shown in those reference concepts.",
             "Create materially different narrative engines, not title or clothing variants.",
             "Keep the opening hook and payoff connected.",
             "Do not invent character cards, locations, props, poses, effects, or monetization guarantees.",
@@ -118,7 +124,7 @@ def expand_concept_to_episode(concept, catalog, provider=None, seed=None):
             "concept": concept,
             "catalog": catalog,
             "schema_location": "story_intelligence/episode.schema.json",
-            "environment": "lakeside_park",
+            "environment": concept["required_assets"]["environment"],
             "output_format": "one JSON episode object only",
             "rules": [
                 "Use only supported characters, actions, arm poses, expressions, props, effects, lighting, and camera movements.",
@@ -126,6 +132,7 @@ def expand_concept_to_episode(concept, catalog, provider=None, seed=None):
                 "The first beat or shot must establish the opening hook.",
                 "Mark the exact beat that pays off the hook.",
                 "No custom_requirements may remain unresolved.",
+                "Keep the concept's environment, layout_seed (when present), and cast. Reusable stages face +z and have a clear acting area centered at the origin.",
             ],
         }, ensure_ascii=False, indent=2)
         try:
@@ -135,6 +142,11 @@ def expand_concept_to_episode(concept, catalog, provider=None, seed=None):
                                            system="You are a professional family film director and script writer. Return only valid episode JSON.")
             episode = result.data
             validate_episode(episode, catalog=catalog)
+            for key in ("environment", "layout_seed"):
+                if episode["assets"].get(key) != concept["required_assets"].get(key):
+                    raise ProviderError(f"AI episode did not preserve the selected {key}")
+            if {actor["id"] for actor in episode["assets"]["characters"]} != set(concept["required_assets"]["characters"]):
+                raise ProviderError("AI episode did not preserve the selected cast")
             return episode, result, False
         except Exception as error:
             LOGGER.warning("AI episode expansion failed; using deterministic fallback: %s", error)
@@ -165,7 +177,12 @@ def deterministic_episode(concept, catalog):
 
     effects = list(dict.fromkeys(concept["required_assets"].get("effects", [])))
     effects = [item for item in effects if item in catalog["effect_cards"]][:2]
-    props = [item for item in concept["required_assets"].get("props", []) if item in catalog["held_props"] or item in catalog["environment"]["world_object_ids"]]
+    required = concept["required_assets"]
+    environment = required["environment"]
+    reusable = environment in catalog.get("sets", {})
+    world_props = environments(catalog)[environment]["world_object_ids"]
+    props = [item for item in required.get("props", []) if item in catalog["held_props"] or item in world_props]
+    held_prop = next((item for item in props if item in catalog["held_props"]), None)
 
     beat_count = 6
     beats = []
@@ -193,19 +210,22 @@ def deterministic_episode(concept, catalog):
         start = index * frames // shot_count
         end = (index + 1) * frames // shot_count
         movement = camera_moves[index % len(camera_moves)] if camera_moves else "hold"
-        actor_positions = [-1.2, -0.6, 0.0, 0.6, 1.2, 1.8]
+        actor_positions = [-1.2, -0.6, 0.0, 0.6, 1.2, 1.8] if not reusable else [-0.62, -0.51, -0.75, -0.62, -0.46, -0.6]
         blocking = []
         for char_index, character in enumerate(characters[:2]):
             ident = character["id"]
             blocking.append({
                 "character": ident,
-                "position": [actor_positions[index] + char_index * 1.5, 0, 1 + char_index * 0.3],
-                "expression": expr,
+                "position": [actor_positions[index] + char_index * (1.2 if reusable else 1.5),
+                             0, char_index * 0.22 if reusable else 1 + char_index * 0.3],
+                "expression": ["shock", "nervous", "hope", "soft", "smile", "laugh"][index] if reusable else expr,
                 "action": action,
                 "left_pose": pose if index in (0, 4) else "hang",
-                "right_pose": "wave" if index == 5 and "wave" in catalog["arm_poses"] else pose,
+                "right_pose": ("photo" if held_prop and char_index == 0 else
+                               ["cheek", "open", "reach", "heart", "up", "wave"][index]) if reusable else (
+                                   "wave" if index == 5 and "wave" in catalog["arm_poses"] else pose),
                 "held_left": None,
-                "held_right": None,
+                "held_right": held_prop if reusable and char_index == 0 else None,
             })
         shot_effects = []
         if index == 0 or index == 5:
@@ -245,8 +265,20 @@ def deterministic_episode(concept, catalog):
             "continuity": ["Keep character eyelines and bench relationship consistent."],
             "world_state": {},
         })
+        if reusable:
+            x = [0, -0.45, 0.8, -0.65, 0.44, 0][index]
+            depth = [5.4, 4.65, 5.2, 5.0, 4.65, 5.2][index]
+            shots[-1]["camera"].update({
+                "position": [x, 1.78, depth], "look_at": [0, 1.22, -0.25],
+                "fov": 44, "end_position": [x * 0.72, 1.68, depth - 0.23],
+                "end_look_at": [0, 1.18, -0.25], "end_fov": 43,
+            })
+            shots[-1]["lighting"] = {
+                "preset": "golden" if environment == "home" else "day", "target": [0, 0, 0],
+            }
 
-    episode_id = f"ai-{concept['concept_id']}-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}"
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    episode_id = f"ai-{concept['concept_id']}-{stamp}-{secrets.token_hex(3)}"
     hook = {
         "category": concept["hook"]["category"],
         "mechanism": concept["hook"]["mechanism"],
@@ -288,7 +320,8 @@ def deterministic_episode(concept, catalog):
             "visual_moments": list(concept["visual_moments"]),
         },
         "assets": {
-            "environment": "lakeside_park",
+            "environment": environment,
+            **({"layout_seed": required["layout_seed"]} if reusable else {}),
             "characters": characters,
             "props": props,
             "effects": effects,

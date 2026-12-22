@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Arial,62,&H00FFFFFF,&H00FFFFFF,&H00180F14,&HAA000000,-1,0,0,0,100,100,0,0,1,5,3,2,100,100,320,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.10,Caption,,0,0,0,,Mira had a letter, but the name on the envelope was smudged.
+Dialogue: 0,0:00:05.10,0:00:09.67,Caption,,0,0,0,,She asked Ren to help find the person it belonged to.
+Dialogue: 0,0:00:09.67,0:00:13.90,Caption,,0,0,0,,They searched the street, but nobody claimed it.
+Dialogue: 0,0:00:13.90,0:00:18.17,Caption,,0,0,0,,Then Ren looked at the envelope and suddenly smiled.
+Dialogue: 0,0:00:18.17,0:00:23.13,Caption,,0,0,0,,He had written the letter himself, as a surprise for Mira.
+Dialogue: 0,0:00:23.13,0:00:27.87,Caption,,0,0,0,,Ren offered it to her, and she read the message inside.
+Dialogue: 0,0:00:27.87,0:00:31.20,Caption,,0,0,0,,Thank you for being my friend.
+Dialogue: 0,0:00:31.20,0:00:36.90,Caption,,0,0,0,,Mira smiled. Some mysteries have the nicest endings.

@@ -72,6 +72,32 @@ python pipelines\vintage\pipeline.py story-intel adapt path\to\episode.json
 
 V3 additionally adds a configurable OpenAI-compatible AI provider, AI concept/episode expansion, dependency-free or embedding semantic originality reports, production lifecycle records, QA reports, isolated preview renders, and explicit approval stages. AI provider credentials remain in environment variables. No provider call or successful preview is inferred when fallback or an error occurs.
 
+Local `story-intel generate` now assembles a seeded layout from reusable
+set pieces. It picks a different set from the last episode saved in the same
+production root unless you pin one with `--environment`. The starting
+sets are `city` (downtown plaza), `home` (living room), `street` (residential
+sidewalk), and `hospital` (waiting room). Use `lakeside_park` to opt back into
+the original lake and cast. The older `plan` command still targets the lake.
+
+```powershell
+python pipelines\vintage\pipeline.py story-intel generate --seconds 30 --provider none
+python pipelines\vintage\pipeline.py story-intel generate --environment hospital --seed waiting-room-01 --seconds 30 --provider none
+```
+
+New sets draw from Mira, Sol, Penny, and Ren. You can reuse those cards in
+episode JSON by setting a character's `id` and `outfit` to the same card ID.
+The `book`, `clipboard`, and `letter` are reusable held props: declare them in
+`assets.props` and assign one with `held_left` or `held_right` in shot blocking.
+Keep an episode's `assets.environment` and `assets.layout_seed` to render
+the same layout again. To build a new variant of the same set, change the seed.
+These new sets and cards are currently local-only; the existing portable ZIP
+still uses its own lake-based kit.
+
+For illustrated news reels, the separate
+[`Morning Cup News` template](workspace/video/templates/morning-cup-news/README.md)
+provides a branded watermark, reusable reporting scenes and animated Trump and
+Xi character illustrations. Copy it into a new production before authoring.
+
 See [`story_intelligence/AUTHORING.md`](story_intelligence/AUTHORING.md) for
 the approval workflow and capability limits. The JSON Schema, machine-readable
 asset catalog, approved history, and five catalog-grounded example concepts

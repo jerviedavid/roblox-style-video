@@ -1,0 +1,59 @@
+{
+  "segments": [
+    {
+      "id": "opening",
+      "headline": ["THE CHIP", "DIPLOMACY"],
+      "scene": "summit",
+      "source": "SOURCE: XINHUA / CHINESE STATE MEDIA",
+      "characters": {
+        "trump": { "expression": "neutral", "gesture": "gesture" },
+        "xi": { "expression": "neutral", "gesture": "idle" }
+      }
+    },
+    {
+      "id": "meeting",
+      "headline": ["A MIAMI", "MEETING"],
+      "scene": "summit",
+      "source": "SOURCE: XINHUA / CHINESE STATE MEDIA",
+      "characters": {
+        "trump": { "expression": "happy", "gesture": "idle" },
+        "xi": { "expression": "happy", "gesture": "gesture" }
+      }
+    },
+    {
+      "id": "china",
+      "headline": ["MORE CHIP", "EXPORTS?"],
+      "scene": "fabrication",
+      "source": "SOURCE: XINHUA / CHINESE STATE MEDIA",
+      "sceneOptions": { "line1": "SEMICONDUCTOR SUPPLY", "line2": "CHIP PRODUCTION" }
+    },
+    {
+      "id": "restrictions",
+      "headline": ["THE EXPORT", "CONTROLS"],
+      "scene": "fabrication",
+      "source": "A NEWS EXPLAINER  •  DECEMBER 2026"
+    },
+    {
+      "id": "ai",
+      "headline": ["AI RISKS", "& GOVERNANCE"],
+      "scene": "aiRoom",
+      "source": "A NEWS EXPLAINER  •  DECEMBER 2026"
+    },
+    {
+      "id": "caution",
+      "headline": ["WHAT IS", "ACTUALLY KNOWN?"],
+      "scene": "diplomacy",
+      "source": "A NEWS EXPLAINER  •  DECEMBER 2026"
+    },
+    {
+      "id": "ending",
+      "headline": ["THE NEXT", "CHAPTER"],
+      "scene": "summit",
+      "source": "A NEWS EXPLAINER  •  DECEMBER 2026",
+      "characters": {
+        "trump": { "expression": "concerned", "gesture": "gesture" },
+        "xi": { "expression": "concerned", "gesture": "gesture" }
+      }
+    }
+  ]
+}

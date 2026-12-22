@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-from .catalog import load_catalog
+from .catalog import environments, load_catalog
 from .hooks import score_hook
 from .schema import validate_json_schema
 
@@ -128,12 +128,15 @@ def _validate_story(story, errors):
 
 
 def _validate_assets(assets, catalog, errors):
-    environment = catalog["environment"]
-    if assets.get("environment") != environment["id"]:
+    available = environments(catalog)
+    environment = available.get(assets.get("environment"))
+    if environment is None:
         errors.append(
             f"assets.environment {assets.get('environment')!r} is unavailable; "
-            f"built-in environment is {environment['id']!r} (mark alternatives as custom work)"
+            f"available sets: {', '.join(available)} (mark alternatives as custom work)"
         )
+    elif environment["id"] in catalog.get("sets", {}) and "layout_seed" not in assets:
+        errors.append("assets.layout_seed is required for a reusable Vintage set")
     characters = assets.get("characters")
     if not isinstance(characters, list) or not characters:
         errors.append("assets.characters must be a non-empty array")
@@ -159,7 +162,7 @@ def _validate_assets(assets, catalog, errors):
     if not isinstance(props, list) or any(not isinstance(item, str) for item in props):
         errors.append("assets.props must be an array of asset identifiers")
         props = []
-    allowed_props = set(catalog["held_props"]) | set(environment["world_object_ids"])
+    allowed_props = set(catalog["held_props"]) | set((environment or {}).get("world_object_ids", []))
     for prop in props:
         if prop not in allowed_props:
             errors.append(f"asset prop {prop!r} is not supported by the renderer")
@@ -213,7 +216,7 @@ def _validate_shots(shots, assets, catalog, frames, errors):
     roster = {character.get("id") for character in assets.get("characters", []) if isinstance(character, dict)}
     props = set(assets.get("props", []))
     effect_assets = set(assets.get("effects", []))
-    environment = catalog["environment"]
+    environment = environments(catalog).get(assets.get("environment"), catalog["environment"])
     allowed_world_fields = set(environment["world_state_fields"])
     previous_end = 0
     ids = set()

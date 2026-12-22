@@ -1,0 +1,4 @@
+This is an isolated generated story.js adapter for the existing Vintage renderer.
+It does not modify web/main.js, web/cast.js, web/paint.js, or the bundled sample.
+Review the episode specification and render a short test before replacing a project story.js.
+Audio cues are planning data; mix narration/music/SFX externally to the exact frame duration.

@@ -1,0 +1,1390 @@
+{
+  "episode_id": "vintage-20261221-123759-a6e55b",
+  "topic": "a secret moon-shaped shadow in the lakeside park that seems to know when two friends need courage",
+  "status": "generated",
+  "lifecycle": "preview_complete",
+  "created_at": "2026-12-21T12:37:59+00:00",
+  "updated_at": "2026-12-21T13:02:48+00:00",
+  "seed": "moonlight-race-2026",
+  "duration_seconds": 60,
+  "concepts": [
+    {
+      "concept_id": "silent-encore",
+      "title": "The Silent Encore",
+      "premise": "Jun invents a one-character show beside the lakeside path, unaware that Kito is copying every pose just out of frame.",
+      "target_audience": "children_and_families_ages_4_9",
+      "duration_seconds": 60,
+      "genre": "playful friendship story",
+      "archetype": "an unnoticed audience becomes a surprise performer",
+      "narrative_engine": "a performance changes when the observer joins in",
+      "narrative_engine_id": "audience_to_duet_reversal",
+      "hook_category": "emotional_curiosity",
+      "hook": {
+        "category": "emotional_curiosity",
+        "mechanism": "Jun bows to an empty park, then hears one very enthusiastic clap from off-screen.",
+        "text": "Jun bows to an empty park, then hears one very enthusiastic clap from off-screen.",
+        "promise": "Discover who is watching Jun's tiny performance and why they stay quiet.",
+        "payoff": "They bow to each other, not to an imaginary crowd.",
+        "payoff_beat_id": "resolution",
+        "ratings": {
+          "immediate_comprehension": 4,
+          "curiosity_gap": 4,
+          "visual_impact": 4,
+          "story_relevance": 5,
+          "promise_payoff_consistency": 5,
+          "age_suitability": 5
+        },
+        "score": 90
+      },
+      "protagonist": "jun",
+      "other_character": "kito",
+      "motivation": "Jun wants to make Kito smile without asking directly.",
+      "conflict": "Jun performs for an audience they believe is not there, while Kito is too shy to reveal themself.",
+      "obstacle": "Each time Jun turns toward the sound, Kito freezes in a matching pose.",
+      "antagonist_or_obstacle": "Mutual shyness and a playful misunderstanding.",
+      "escalation": [
+        "Jun tries a grand pose.",
+        "A silent copy appears in a new camera angle.",
+        "Jun makes the performance smaller and more personal."
+      ],
+      "unexpected_development": "Kito steps into frame and turns the audience into a duet.",
+      "climax": "The friends perform one deliberately ridiculous pose together.",
+      "resolution": "They bow to each other, not to an imaginary crowd.",
+      "emotional_payoff": "A small invitation can make it easier for a shy friend to join.",
+      "twist": "The mystery audience was copying the performance because they wanted to take part.",
+      "ending_type": "playful mirrored pose",
+      "story_beats": [
+        "hook",
+        "introduce the performer",
+        "set a make-a-friend-smile goal",
+        "a clap answers the bow",
+        "copycat poses appear",
+        "choose a simple invitation",
+        "Kito steps into view",
+        "perform together",
+        "bow to one another",
+        "hold the mirrored pose"
+      ],
+      "narrative_structure": [
+        "hook",
+        "introduce the performer",
+        "set a make-a-friend-smile goal",
+        "a clap answers the bow",
+        "copycat poses appear",
+        "choose a simple invitation",
+        "Kito steps into view",
+        "perform together",
+        "bow to one another",
+        "hold the mirrored pose"
+      ],
+      "narration_structure": "curious hook, visual repetition, changing camera reveals, warm comic button",
+      "dialogue_signature": "mostly physical performance with one inviting line",
+      "visual_moments": [
+        "bow to empty space",
+        "off-screen clap reaction",
+        "matching silhouettes at opposite frame edges",
+        "two friends bowing to each other"
+      ],
+      "topic_lens": "a secret moon-shaped shadow in the lakeside park that seems to know when two friends need courage",
+      "required_assets": {
+        "environment": "lakeside_park",
+        "characters": [
+          "jun",
+          "kito"
+        ],
+        "props": [],
+        "effects": [
+          "burst",
+          "stars"
+        ],
+        "actions": [
+          "wave",
+          "open",
+          "stand",
+          "stroll"
+        ],
+        "character_modes": [
+          "stand",
+          "stroll"
+        ],
+        "arm_poses": [
+          "wave",
+          "open"
+        ],
+        "expressions": [
+          "nervous",
+          "shock",
+          "hope",
+          "laugh"
+        ],
+        "camera_coverage": [
+          "wide with negative space",
+          "edge-of-frame reveal",
+          "alternating close-ups",
+          "centered two-shot"
+        ],
+        "custom_requirements": []
+      },
+      "renderer_capability_note": "Only the current lakeside_park environment and listed renderer capabilities are assumed; any other item is custom work.",
+      "scriptwriter_prompt": "Write an original family-friendly narration and a complete shot-by-shot episode specification for \"The Silent Encore\" for viewers ages 4-9. Do not write or modify renderer code.\n\nApproved premise: Jun invents a one-character show beside the lakeside path, unaware that Kito is copying every pose just out of frame.\nNarrative engine: a performance changes when the observer joins in\nHook and promise: Jun bows to an empty park, then hears one very enthusiastic clap from off-screen. / Discover who is watching Jun's tiny performance and why they stay quiet.\nProtagonist and motivation: jun / Jun wants to make Kito smile without asking directly.\nConflict and obstacle: Jun performs for an audience they believe is not there, while Kito is too shy to reveal themself. / Each time Jun turns toward the sound, Kito freezes in a matching pose.\nEscalation: Jun tries a grand pose. A silent copy appears in a new camera angle. Jun makes the performance smaller and more personal.\nReveal: Kito steps into frame and turns the audience into a duet.\nClimax: The friends perform one deliberately ridiculous pose together.\nResolution and emotional payoff: They bow to each other, not to an imaginary crowd. / A small invitation can make it easier for a shy friend to join.\nTwist: The mystery audience was copying the performance because they wanted to take part.\nTarget: 60 seconds, 30 fps, 1800 frames.\n\nUse the episode schema at story_intelligence/episode.schema.json. The only built-in environment is `lakeside_park`. Verified characters: jun, kito. Outfits: jun, kito. Actions/modes: bench, fall, march, push, sit, stand, stroll, swing. Arm poses: cheek, clutch, hang, heart, hip, open, photo, reach, sad, seat, string, stringLow, up, wave. Expressions: neutral, stern, grin, laugh, whistle, nervous, shock, relief, relief_open, dazed, pained, smile, smile_closed, lick, sad, sadlook, hope, soft, closed. Held props: photo. Effects: burst, crack, dream, glow, heart, leaf, mug, puff, rain, shield, sparkle, stars, sunny. Lighting: day, golden, night, dusk, dawn.\n\nInclude a hook-payoff beat id, varied camera angles and moves, clear visual action that works without narration, character motivations and decisions, sound/music cue sheets, a memorable ending, and continuity notes. Keep the plot materially different from previous episodes. Do not claim cues are renderer-playable audio; sound is mixed externally. Return one JSON episode object only. Mark any unsupported art as custom requirements; do not invent built-in assets.",
+      "originality_review": {
+        "status": "no_high_similarity_match",
+        "most_similar": {
+          "episode_id": "included-the-moon-that-followed-us",
+          "title": "The Moon That Followed Us",
+          "similarity_score": 1,
+          "advisory_threshold": 62,
+          "above_threshold": false,
+          "field_scores": {
+            "narrative_engine_id": 0,
+            "archetype": 0,
+            "central_conflict": 0,
+            "hook_category": 0,
+            "twist": 0,
+            "emotional_arc": 0,
+            "ending_type": 0,
+            "narrative_structure": 0,
+            "narration_structure": 9,
+            "dialogue_signature": 0,
+            "character_motivations": 7,
+            "important_props": 0,
+            "environment": 100,
+            "distinctive_visual_moments": 0,
+            "narration_fingerprint": 0,
+            "dialogue_fingerprint": 0
+          },
+          "language_overlap": 1,
+          "reasons": [
+            "environment matches (100%)"
+          ]
+        },
+        "comparisons": [
+          {
+            "episode_id": "included-the-moon-that-followed-us",
+            "title": "The Moon That Followed Us",
+            "similarity_score": 1,
+            "advisory_threshold": 62,
+            "above_threshold": false,
+            "field_scores": {
+              "narrative_engine_id": 0,
+              "archetype": 0,
+              "central_conflict": 0,
+              "hook_category": 0,
+              "twist": 0,
+              "emotional_arc": 0,
+              "ending_type": 0,
+              "narrative_structure": 0,
+              "narration_structure": 9,
+              "dialogue_signature": 0,
+              "character_motivations": 7,
+              "important_props": 0,
+              "environment": 100,
+              "distinctive_visual_moments": 0,
+              "narration_fingerprint": 0,
+              "dialogue_fingerprint": 0
+            },
+            "language_overlap": 1,
+            "reasons": [
+              "environment matches (100%)"
+            ]
+          }
+        ],
+        "note": "Advisory originality signal only; it is not an automatic copyright, policy, or monetization verdict."
+      }
+    },
+    {
+      "concept_id": "marching-mismatch",
+      "title": "The Marching Mismatch",
+      "premise": "Jun and Kito each insist on setting the walking rhythm around the park, turning one short stroll into a harmless parade of wrong-footed poses.",
+      "target_audience": "children_and_families_ages_4_9",
+      "duration_seconds": 60,
+      "genre": "physical comedy",
+      "archetype": "competing plans become a shared rhythm",
+      "narrative_engine": "comic escalation through mismatched timing and movement",
+      "narrative_engine_id": "physical_synchronization_comedy",
+      "hook_category": "comedy",
+      "hook": {
+        "category": "comedy",
+        "mechanism": "Jun and Kito march into frame in perfect sync, then both freeze on opposite feet.",
+        "text": "Jun and Kito march into frame in perfect sync, then both freeze on opposite feet.",
+        "promise": "See whether the friends can finish one walk without copying the wrong step.",
+        "payoff": "The friends turn their failed march into a silly two-person parade.",
+        "payoff_beat_id": "resolution",
+        "ratings": {
+          "immediate_comprehension": 4,
+          "curiosity_gap": 4,
+          "visual_impact": 4,
+          "story_relevance": 5,
+          "promise_payoff_consistency": 5,
+          "age_suitability": 5
+        },
+        "score": 90
+      },
+      "protagonist": "kito",
+      "other_character": "jun",
+      "motivation": "Kito wants to prove there is one best way to walk in step.",
+      "conflict": "Jun and Kito keep copying each other's pace a beat too late.",
+      "obstacle": "Every attempt to lead makes the other friend overcorrect.",
+      "antagonist_or_obstacle": "Their competitive timing and stubborn need to lead.",
+      "escalation": [
+        "They start a grand march.",
+        "One speeds up while the other slows down.",
+        "They stop, restart, and accidentally mirror each other's pose."
+      ],
+      "unexpected_development": "Neither can lead while watching the other for mistakes; the simplest slow stroll is the only pace they can share.",
+      "climax": "They both choose the same small step without waiting to win the lead.",
+      "resolution": "The friends turn their failed march into a silly two-person parade.",
+      "emotional_payoff": "Cooperation feels more fun than being right.",
+      "twist": "The perfect rhythm appears only when neither friend tries to control it.",
+      "ending_type": "comic pose button",
+      "story_beats": [
+        "hook",
+        "show their matching goal",
+        "declare a leader",
+        "first pace mismatch",
+        "bigger overcorrections",
+        "choose a new rhythm",
+        "discover their slow shared pace",
+        "one final synchronized turn",
+        "walk together",
+        "freeze in an intentionally silly pose"
+      ],
+      "narrative_structure": [
+        "hook",
+        "show their matching goal",
+        "declare a leader",
+        "first pace mismatch",
+        "bigger overcorrections",
+        "choose a new rhythm",
+        "discover their slow shared pace",
+        "one final synchronized turn",
+        "walk together",
+        "freeze in an intentionally silly pose"
+      ],
+      "narration_structure": "quick setup, escalating comic beats, pause, reversal, punchline callback",
+      "dialogue_signature": "brief competitive claims followed by synchronized silence",
+      "visual_moments": [
+        "perfect march that ends on opposite feet",
+        "two exaggerated freezes",
+        "a slow stroll finally in sync",
+        "a proud two-person parade pose"
+      ],
+      "topic_lens": "a secret moon-shaped shadow in the lakeside park that seems to know when two friends need courage",
+      "required_assets": {
+        "environment": "lakeside_park",
+        "characters": [
+          "kito",
+          "jun"
+        ],
+        "props": [],
+        "effects": [
+          "burst",
+          "stars"
+        ],
+        "actions": [
+          "march",
+          "stroll",
+          "stand",
+          "fall"
+        ],
+        "character_modes": [
+          "march",
+          "stroll",
+          "stand",
+          "fall"
+        ],
+        "arm_poses": [],
+        "expressions": [
+          "stern",
+          "nervous",
+          "shock",
+          "laugh"
+        ],
+        "camera_coverage": [
+          "wide two-shot",
+          "low full-body shot",
+          "reaction close-ups",
+          "tracking move"
+        ],
+        "custom_requirements": []
+      },
+      "renderer_capability_note": "Only the current lakeside_park environment and listed renderer capabilities are assumed; any other item is custom work.",
+      "scriptwriter_prompt": "Write an original family-friendly narration and a complete shot-by-shot episode specification for \"The Marching Mismatch\" for viewers ages 4-9. Do not write or modify renderer code.\n\nApproved premise: Jun and Kito each insist on setting the walking rhythm around the park, turning one short stroll into a harmless parade of wrong-footed poses.\nNarrative engine: comic escalation through mismatched timing and movement\nHook and promise: Jun and Kito march into frame in perfect sync, then both freeze on opposite feet. / See whether the friends can finish one walk without copying the wrong step.\nProtagonist and motivation: kito / Kito wants to prove there is one best way to walk in step.\nConflict and obstacle: Jun and Kito keep copying each other's pace a beat too late. / Every attempt to lead makes the other friend overcorrect.\nEscalation: They start a grand march. One speeds up while the other slows down. They stop, restart, and accidentally mirror each other's pose.\nReveal: Neither can lead while watching the other for mistakes; the simplest slow stroll is the only pace they can share.\nClimax: They both choose the same small step without waiting to win the lead.\nResolution and emotional payoff: The friends turn their failed march into a silly two-person parade. / Cooperation feels more fun than being right.\nTwist: The perfect rhythm appears only when neither friend tries to control it.\nTarget: 60 seconds, 30 fps, 1800 frames.\n\nUse the episode schema at story_intelligence/episode.schema.json. The only built-in environment is `lakeside_park`. Verified characters: jun, kito. Outfits: jun, kito. Actions/modes: bench, fall, march, push, sit, stand, stroll, swing. Arm poses: cheek, clutch, hang, heart, hip, open, photo, reach, sad, seat, string, stringLow, up, wave. Expressions: neutral, stern, grin, laugh, whistle, nervous, shock, relief, relief_open, dazed, pained, smile, smile_closed, lick, sad, sadlook, hope, soft, closed. Held props: photo. Effects: burst, crack, dream, glow, heart, leaf, mug, puff, rain, shield, sparkle, stars, sunny. Lighting: day, golden, night, dusk, dawn.\n\nInclude a hook-payoff beat id, varied camera angles and moves, clear visual action that works without narration, character motivations and decisions, sound/music cue sheets, a memorable ending, and continuity notes. Keep the plot materially different from previous episodes. Do not claim cues are renderer-playable audio; sound is mixed externally. Return one JSON episode object only. Mark any unsupported art as custom requirements; do not invent built-in assets.",
+      "originality_review": {
+        "status": "no_high_similarity_match",
+        "most_similar": {
+          "episode_id": "included-the-moon-that-followed-us",
+          "title": "The Moon That Followed Us",
+          "similarity_score": 2,
+          "advisory_threshold": 62,
+          "above_threshold": false,
+          "field_scores": {
+            "narrative_engine_id": 0,
+            "archetype": 0,
+            "central_conflict": 0,
+            "hook_category": 0,
+            "twist": 0,
+            "emotional_arc": 0,
+            "ending_type": 13,
+            "narrative_structure": 3,
+            "narration_structure": 0,
+            "dialogue_signature": 0,
+            "character_motivations": 7,
+            "important_props": 0,
+            "environment": 100,
+            "distinctive_visual_moments": 0,
+            "narration_fingerprint": 0,
+            "dialogue_fingerprint": 0
+          },
+          "language_overlap": 3,
+          "reasons": [
+            "environment matches (100%)"
+          ]
+        },
+        "comparisons": [
+          {
+            "episode_id": "included-the-moon-that-followed-us",
+            "title": "The Moon That Followed Us",
+            "similarity_score": 2,
+            "advisory_threshold": 62,
+            "above_threshold": false,
+            "field_scores": {
+              "narrative_engine_id": 0,
+              "archetype": 0,
+              "central_conflict": 0,
+              "hook_category": 0,
+              "twist": 0,
+              "emotional_arc": 0,
+              "ending_type": 13,
+              "narrative_structure": 3,
+              "narration_structure": 0,
+              "dialogue_signature": 0,
+              "character_motivations": 7,
+              "important_props": 0,
+              "environment": 100,
+              "distinctive_visual_moments": 0,
+              "narration_fingerprint": 0,
+              "dialogue_fingerprint": 0
+            },
+            "language_overlap": 3,
+            "reasons": [
+              "environment matches (100%)"
+            ]
+          }
+        ],
+        "note": "Advisory originality signal only; it is not an automatic copyright, policy, or monetization verdict."
+      }
+    },
+    {
+      "concept_id": "two-friends-one-photo",
+      "title": "Two Friends, One New Photo",
+      "premise": "A keepsake photo sends Jun and Kito into a gentle disagreement about their best park memory, until they notice what both versions leave out.",
+      "target_audience": "children_and_families_ages_4_9",
+      "duration_seconds": 60,
+      "genre": "warm character drama",
+      "archetype": "a keepsake changes from a reminder into an invitation",
+      "narrative_engine": "a familiar picture prompts a new choice in the present",
+      "narrative_engine_id": "keepsake_reframed",
+      "hook_category": "emotional_curiosity",
+      "hook": {
+        "category": "emotional_curiosity",
+        "mechanism": "Kito holds a tiny photo backward, yet Jun recognizes the moment in it immediately.",
+        "text": "Kito holds a tiny photo backward, yet Jun recognizes the moment in it immediately.",
+        "promise": "Find out why the friends remember the same picture differently.",
+        "payoff": "They hold the photo beside their new matching pose.",
+        "payoff_beat_id": "resolution",
+        "ratings": {
+          "immediate_comprehension": 4,
+          "curiosity_gap": 4,
+          "visual_impact": 4,
+          "story_relevance": 5,
+          "promise_payoff_consistency": 5,
+          "age_suitability": 5
+        },
+        "score": 90
+      },
+      "protagonist": "kito",
+      "other_character": "jun",
+      "motivation": "Kito wants to preserve one perfect memory exactly as it was.",
+      "conflict": "Jun wants to make a new memory while Kito keeps comparing today with the picture.",
+      "obstacle": "Each friend focuses on a different detail and misses the other person's feeling.",
+      "antagonist_or_obstacle": "Nostalgia and a fear that new moments will replace old ones.",
+      "escalation": [
+        "They point out different details in the photo.",
+        "They try to recreate the pose but keep looking away.",
+        "The picture becomes a reason not to begin."
+      ],
+      "unexpected_development": "The photo is small enough to share, and their different memories both fit in it.",
+      "climax": "Kito lowers the photo and asks Jun to make a new pose together.",
+      "resolution": "They hold the photo beside their new matching pose.",
+      "emotional_payoff": "A new memory can sit beside an old one without erasing it.",
+      "twist": "The photo was not asking them to recreate the past; it was a reason to meet in the present.",
+      "ending_type": "image-to-live-pose match",
+      "story_beats": [
+        "hook",
+        "introduce the photo",
+        "set a recreate-the-memory goal",
+        "friends disagree over the details",
+        "failed pose recreations",
+        "choose to add something new",
+        "notice both versions belong",
+        "make a new shared pose",
+        "hold the photo beside it",
+        "match the picture's heart gesture"
+      ],
+      "narrative_structure": [
+        "hook",
+        "introduce the photo",
+        "set a recreate-the-memory goal",
+        "friends disagree over the details",
+        "failed pose recreations",
+        "choose to add something new",
+        "notice both versions belong",
+        "make a new shared pose",
+        "hold the photo beside it",
+        "match the picture's heart gesture"
+      ],
+      "narration_structure": "keepsake hook, alternating memories, gentle disagreement, visual match, hopeful close",
+      "dialogue_signature": "short memory corrections ending in a shared question",
+      "visual_moments": [
+        "photo held up against the real park",
+        "two mismatched recreation attempts",
+        "photo lowered as the friends face each other",
+        "live pose echoes the card"
+      ],
+      "topic_lens": "a secret moon-shaped shadow in the lakeside park that seems to know when two friends need courage",
+      "required_assets": {
+        "environment": "lakeside_park",
+        "characters": [
+          "kito",
+          "jun"
+        ],
+        "props": [
+          "photo"
+        ],
+        "effects": [
+          "heart",
+          "sparkle"
+        ],
+        "actions": [
+          "photo",
+          "reach",
+          "wave",
+          "stand"
+        ],
+        "character_modes": [
+          "stand"
+        ],
+        "arm_poses": [
+          "photo",
+          "reach",
+          "wave"
+        ],
+        "expressions": [
+          "soft",
+          "sadlook",
+          "hope",
+          "relief"
+        ],
+        "camera_coverage": [
+          "photo insert",
+          "over-the-shoulder",
+          "profile two-shot",
+          "gentle close-up"
+        ],
+        "custom_requirements": []
+      },
+      "renderer_capability_note": "Only the current lakeside_park environment and listed renderer capabilities are assumed; any other item is custom work.",
+      "scriptwriter_prompt": "Write an original family-friendly narration and a complete shot-by-shot episode specification for \"Two Friends, One New Photo\" for viewers ages 4-9. Do not write or modify renderer code.\n\nApproved premise: A keepsake photo sends Jun and Kito into a gentle disagreement about their best park memory, until they notice what both versions leave out.\nNarrative engine: a familiar picture prompts a new choice in the present\nHook and promise: Kito holds a tiny photo backward, yet Jun recognizes the moment in it immediately. / Find out why the friends remember the same picture differently.\nProtagonist and motivation: kito / Kito wants to preserve one perfect memory exactly as it was.\nConflict and obstacle: Jun wants to make a new memory while Kito keeps comparing today with the picture. / Each friend focuses on a different detail and misses the other person's feeling.\nEscalation: They point out different details in the photo. They try to recreate the pose but keep looking away. The picture becomes a reason not to begin.\nReveal: The photo is small enough to share, and their different memories both fit in it.\nClimax: Kito lowers the photo and asks Jun to make a new pose together.\nResolution and emotional payoff: They hold the photo beside their new matching pose. / A new memory can sit beside an old one without erasing it.\nTwist: The photo was not asking them to recreate the past; it was a reason to meet in the present.\nTarget: 60 seconds, 30 fps, 1800 frames.\n\nUse the episode schema at story_intelligence/episode.schema.json. The only built-in environment is `lakeside_park`. Verified characters: jun, kito. Outfits: jun, kito. Actions/modes: bench, fall, march, push, sit, stand, stroll, swing. Arm poses: cheek, clutch, hang, heart, hip, open, photo, reach, sad, seat, string, stringLow, up, wave. Expressions: neutral, stern, grin, laugh, whistle, nervous, shock, relief, relief_open, dazed, pained, smile, smile_closed, lick, sad, sadlook, hope, soft, closed. Held props: photo. Effects: burst, crack, dream, glow, heart, leaf, mug, puff, rain, shield, sparkle, stars, sunny. Lighting: day, golden, night, dusk, dawn.\n\nInclude a hook-payoff beat id, varied camera angles and moves, clear visual action that works without narration, character motivations and decisions, sound/music cue sheets, a memorable ending, and continuity notes. Keep the plot materially different from previous episodes. Do not claim cues are renderer-playable audio; sound is mixed externally. Return one JSON episode object only. Mark any unsupported art as custom requirements; do not invent built-in assets.",
+      "originality_review": {
+        "status": "no_high_similarity_match",
+        "most_similar": {
+          "episode_id": "included-the-moon-that-followed-us",
+          "title": "The Moon That Followed Us",
+          "similarity_score": 2,
+          "advisory_threshold": 62,
+          "above_threshold": false,
+          "field_scores": {
+            "narrative_engine_id": 0,
+            "archetype": 0,
+            "central_conflict": 0,
+            "hook_category": 0,
+            "twist": 5,
+            "emotional_arc": 0,
+            "ending_type": 0,
+            "narrative_structure": 3,
+            "narration_structure": 4,
+            "dialogue_signature": 0,
+            "character_motivations": 8,
+            "important_props": 0,
+            "environment": 100,
+            "distinctive_visual_moments": 0,
+            "narration_fingerprint": 0,
+            "dialogue_fingerprint": 0
+          },
+          "language_overlap": 3,
+          "reasons": [
+            "environment matches (100%)"
+          ]
+        },
+        "comparisons": [
+          {
+            "episode_id": "included-the-moon-that-followed-us",
+            "title": "The Moon That Followed Us",
+            "similarity_score": 2,
+            "advisory_threshold": 62,
+            "above_threshold": false,
+            "field_scores": {
+              "narrative_engine_id": 0,
+              "archetype": 0,
+              "central_conflict": 0,
+              "hook_category": 0,
+              "twist": 5,
+              "emotional_arc": 0,
+              "ending_type": 0,
+              "narrative_structure": 3,
+              "narration_structure": 4,
+              "dialogue_signature": 0,
+              "character_motivations": 8,
+              "important_props": 0,
+              "environment": 100,
+              "distinctive_visual_moments": 0,
+              "narration_fingerprint": 0,
+              "dialogue_fingerprint": 0
+            },
+            "language_overlap": 3,
+            "reasons": [
+              "environment matches (100%)"
+            ]
+          }
+        ],
+        "note": "Advisory originality signal only; it is not an automatic copyright, policy, or monetization verdict."
+      }
+    },
+    {
+      "concept_id": "the-quietest-parade",
+      "title": "The Quietest Parade",
+      "premise": "Kito plans the grandest lakeside parade ever, while Jun keeps pointing out that the whole audience is one leaf and one friend.",
+      "target_audience": "children_and_families_ages_4_9",
+      "duration_seconds": 60,
+      "genre": "surreal comedy",
+      "archetype": "a grand plan becomes a smaller and funnier version of itself",
+      "narrative_engine": "scale contrast between a character's grand gestures and a tiny audience",
+      "narrative_engine_id": "scale_contrast_comedy",
+      "hook_category": "contradiction",
+      "hook": {
+        "category": "contradiction",
+        "mechanism": "Kito opens both arms for a huge parade, but only one leaf drifts by.",
+        "text": "Kito opens both arms for a huge parade, but only one leaf drifts by.",
+        "promise": "Find out how Kito will make a parade for an audience of one.",
+        "payoff": "They bow to the leaf and then to each other.",
+        "payoff_beat_id": "resolution",
+        "ratings": {
+          "immediate_comprehension": 4,
+          "curiosity_gap": 4,
+          "visual_impact": 4,
+          "story_relevance": 5,
+          "promise_payoff_consistency": 5,
+          "age_suitability": 5
+        },
+        "score": 90
+      },
+      "protagonist": "kito",
+      "other_character": "jun",
+      "motivation": "Kito wants to make a moment that feels grand and unforgettable.",
+      "conflict": "Kito's oversized plan keeps getting interrupted by the quiet scale of the park.",
+      "obstacle": "Every grand gesture makes the small audience feel farther away.",
+      "antagonist_or_obstacle": "Kito's belief that a moment must be enormous to matter.",
+      "escalation": [
+        "A grand opening pose gets no response.",
+        "Kito adds more gestures.",
+        "Jun responds only with one small wave."
+      ],
+      "unexpected_development": "Kito discovers the tiny parade works best when it is meant for one friend.",
+      "climax": "The two friends make one small, perfectly synchronized parade step.",
+      "resolution": "They bow to the leaf and then to each other.",
+      "emotional_payoff": "A small moment can be important when it is shared.",
+      "twist": "The audience was never too small; the performance was aimed too wide.",
+      "ending_type": "tiny-scale punchline",
+      "story_beats": [
+        "hook",
+        "announce the parade",
+        "set a grandness goal",
+        "first pose gets no response",
+        "gestures grow bigger",
+        "choose a smaller audience",
+        "one friend joins",
+        "perform one shared step",
+        "bow to the leaf",
+        "hold on a small smile"
+      ],
+      "narrative_structure": [
+        "hook",
+        "announce the parade",
+        "set a grandness goal",
+        "first pose gets no response",
+        "gestures grow bigger",
+        "choose a smaller audience",
+        "one friend joins",
+        "perform one shared step",
+        "bow to the leaf",
+        "hold on a small smile"
+      ],
+      "narration_structure": "grand claim, visual undercut, escalating scale, intimate reveal, quiet punchline",
+      "dialogue_signature": "grand announcements answered by tiny observations",
+      "visual_moments": [
+        "huge parade pose with one leaf",
+        "Kito's increasingly large arms",
+        "Jun's tiny wave",
+        "two friends bowing to a leaf"
+      ],
+      "topic_lens": "a secret moon-shaped shadow in the lakeside park that seems to know when two friends need courage",
+      "required_assets": {
+        "environment": "lakeside_park",
+        "characters": [
+          "kito",
+          "jun"
+        ],
+        "props": [],
+        "effects": [
+          "leaf",
+          "burst"
+        ],
+        "actions": [
+          "open",
+          "march",
+          "stroll",
+          "stand"
+        ],
+        "character_modes": [
+          "march",
+          "stroll",
+          "stand"
+        ],
+        "arm_poses": [
+          "open"
+        ],
+        "expressions": [
+          "grin",
+          "shock",
+          "soft",
+          "laugh"
+        ],
+        "camera_coverage": [
+          "extreme wide",
+          "close reaction",
+          "low angle",
+          "quiet centered ending"
+        ],
+        "custom_requirements": []
+      },
+      "renderer_capability_note": "Only the current lakeside_park environment and listed renderer capabilities are assumed; any other item is custom work.",
+      "scriptwriter_prompt": "Write an original family-friendly narration and a complete shot-by-shot episode specification for \"The Quietest Parade\" for viewers ages 4-9. Do not write or modify renderer code.\n\nApproved premise: Kito plans the grandest lakeside parade ever, while Jun keeps pointing out that the whole audience is one leaf and one friend.\nNarrative engine: scale contrast between a character's grand gestures and a tiny audience\nHook and promise: Kito opens both arms for a huge parade, but only one leaf drifts by. / Find out how Kito will make a parade for an audience of one.\nProtagonist and motivation: kito / Kito wants to make a moment that feels grand and unforgettable.\nConflict and obstacle: Kito's oversized plan keeps getting interrupted by the quiet scale of the park. / Every grand gesture makes the small audience feel farther away.\nEscalation: A grand opening pose gets no response. Kito adds more gestures. Jun responds only with one small wave.\nReveal: Kito discovers the tiny parade works best when it is meant for one friend.\nClimax: The two friends make one small, perfectly synchronized parade step.\nResolution and emotional payoff: They bow to the leaf and then to each other. / A small moment can be important when it is shared.\nTwist: The audience was never too small; the performance was aimed too wide.\nTarget: 60 seconds, 30 fps, 1800 frames.\n\nUse the episode schema at story_intelligence/episode.schema.json. The only built-in environment is `lakeside_park`. Verified characters: jun, kito. Outfits: jun, kito. Actions/modes: bench, fall, march, push, sit, stand, stroll, swing. Arm poses: cheek, clutch, hang, heart, hip, open, photo, reach, sad, seat, string, stringLow, up, wave. Expressions: neutral, stern, grin, laugh, whistle, nervous, shock, relief, relief_open, dazed, pained, smile, smile_closed, lick, sad, sadlook, hope, soft, closed. Held props: photo. Effects: burst, crack, dream, glow, heart, leaf, mug, puff, rain, shield, sparkle, stars, sunny. Lighting: day, golden, night, dusk, dawn.\n\nInclude a hook-payoff beat id, varied camera angles and moves, clear visual action that works without narration, character motivations and decisions, sound/music cue sheets, a memorable ending, and continuity notes. Keep the plot materially different from previous episodes. Do not claim cues are renderer-playable audio; sound is mixed externally. Return one JSON episode object only. Mark any unsupported art as custom requirements; do not invent built-in assets.",
+      "originality_review": {
+        "status": "no_high_similarity_match",
+        "most_similar": {
+          "episode_id": "included-the-moon-that-followed-us",
+          "title": "The Moon That Followed Us",
+          "similarity_score": 2,
+          "advisory_threshold": 62,
+          "above_threshold": false,
+          "field_scores": {
+            "narrative_engine_id": 0,
+            "archetype": 0,
+            "central_conflict": 0,
+            "hook_category": 0,
+            "twist": 0,
+            "emotional_arc": 7,
+            "ending_type": 0,
+            "narrative_structure": 3,
+            "narration_structure": 4,
+            "dialogue_signature": 0,
+            "character_motivations": 17,
+            "important_props": 0,
+            "environment": 100,
+            "distinctive_visual_moments": 0,
+            "narration_fingerprint": 0,
+            "dialogue_fingerprint": 0
+          },
+          "language_overlap": 1,
+          "reasons": [
+            "environment matches (100%)"
+          ]
+        },
+        "comparisons": [
+          {
+            "episode_id": "included-the-moon-that-followed-us",
+            "title": "The Moon That Followed Us",
+            "similarity_score": 2,
+            "advisory_threshold": 62,
+            "above_threshold": false,
+            "field_scores": {
+              "narrative_engine_id": 0,
+              "archetype": 0,
+              "central_conflict": 0,
+              "hook_category": 0,
+              "twist": 0,
+              "emotional_arc": 7,
+              "ending_type": 0,
+              "narrative_structure": 3,
+              "narration_structure": 4,
+              "dialogue_signature": 0,
+              "character_motivations": 17,
+              "important_props": 0,
+              "environment": 100,
+              "distinctive_visual_moments": 0,
+              "narration_fingerprint": 0,
+              "dialogue_fingerprint": 0
+            },
+            "language_overlap": 1,
+            "reasons": [
+              "environment matches (100%)"
+            ]
+          }
+        ],
+        "note": "Advisory originality signal only; it is not an automatic copyright, policy, or monetization verdict."
+      }
+    },
+    {
+      "concept_id": "last-boat-before-dawn",
+      "title": "The Last Boat Before Dawn",
+      "premise": "Jun and Kito try to guide the last drifting paper boat to the open water before dawn, but each rescue attempt sends it in a different direction.",
+      "target_audience": "children_and_families_ages_4_9",
+      "duration_seconds": 60,
+      "genre": "gentle adventure",
+      "archetype": "a gentle deadline changes the characters' goal",
+      "narrative_engine": "countdown to a visible change, followed by a choice about what matters",
+      "narrative_engine_id": "gentle_countdown_choice",
+      "hook_category": "countdown",
+      "hook": {
+        "category": "countdown",
+        "mechanism": "A paper boat glides toward the end of the pier as the sky changes from dusk toward dawn.",
+        "text": "A paper boat glides toward the end of the pier as the sky changes from dusk toward dawn.",
+        "promise": "Find out whether the friends can send one last boat on its way before morning.",
+        "payoff": "The friends watch the boat move into open water and start their own walk into the new day.",
+        "payoff_beat_id": "resolution",
+        "ratings": {
+          "immediate_comprehension": 4,
+          "curiosity_gap": 4,
+          "visual_impact": 4,
+          "story_relevance": 5,
+          "promise_payoff_consistency": 5,
+          "age_suitability": 5
+        },
+        "score": 90
+      },
+      "protagonist": "jun",
+      "other_character": "kito",
+      "motivation": "Jun wants to make the tiny boat's journey feel important.",
+      "conflict": "Jun wants to control the boat's route while Kito wants to stop it from drifting away.",
+      "obstacle": "The boat keeps moving beyond their imagined route, and dawn is arriving.",
+      "antagonist_or_obstacle": "The characters' different ideas about what a successful journey looks like.",
+      "escalation": [
+        "They follow the boat along the shore.",
+        "A turn in the camera makes it seem lost.",
+        "The sky brightens before either can agree on a route."
+      ],
+      "unexpected_development": "The boat's journey is already complete when the friends stop trying to own its direction.",
+      "climax": "They choose to wave goodbye rather than chase the drifting boat.",
+      "resolution": "The friends watch the boat move into open water and start their own walk into the new day.",
+      "emotional_payoff": "Letting something continue without controlling it can be an act of care.",
+      "twist": "The boat did not need rescuing; the friends needed to agree on when to let it go.",
+      "ending_type": "dawn transition",
+      "story_beats": [
+        "hook",
+        "introduce the boat and friends",
+        "set a reach-the-open-water goal",
+        "boat drifts away",
+        "two rescue plans fail",
+        "choose to stop chasing",
+        "realize the boat is already on its way",
+        "wave goodbye together",
+        "begin a new walk",
+        "boat becomes a tiny shape in dawn light"
+      ],
+      "narrative_structure": [
+        "hook",
+        "introduce the boat and friends",
+        "set a reach-the-open-water goal",
+        "boat drifts away",
+        "two rescue plans fail",
+        "choose to stop chasing",
+        "realize the boat is already on its way",
+        "wave goodbye together",
+        "begin a new walk",
+        "boat becomes a tiny shape in dawn light"
+      ],
+      "narration_structure": "immediate image, clear deadline, two escalating plans, choice, dawn payoff",
+      "dialogue_signature": "one practical suggestion and one imaginative suggestion per obstacle",
+      "visual_moments": [
+        "a tiny boat near the pier",
+        "friends hurrying in opposite directions",
+        "the changing dawn light",
+        "a small boat and two waving silhouettes"
+      ],
+      "topic_lens": "a secret moon-shaped shadow in the lakeside park that seems to know when two friends need courage",
+      "required_assets": {
+        "environment": "lakeside_park",
+        "characters": [
+          "jun",
+          "kito"
+        ],
+        "props": [
+          "paper_boats"
+        ],
+        "effects": [
+          "sparkle"
+        ],
+        "actions": [
+          "reach",
+          "march",
+          "wave"
+        ],
+        "character_modes": [
+          "march"
+        ],
+        "arm_poses": [
+          "reach",
+          "wave"
+        ],
+        "expressions": [
+          "nervous",
+          "shock",
+          "hope",
+          "soft"
+        ],
+        "camera_coverage": [
+          "water-level insert",
+          "tracking profile",
+          "high wide",
+          "backlit final wide"
+        ],
+        "custom_requirements": []
+      },
+      "renderer_capability_note": "Only the current lakeside_park environment and listed renderer capabilities are assumed; any other item is custom work.",
+      "scriptwriter_prompt": "Write an original family-friendly narration and a complete shot-by-shot episode specification for \"The Last Boat Before Dawn\" for viewers ages 4-9. Do not write or modify renderer code.\n\nApproved premise: Jun and Kito try to guide the last drifting paper boat to the open water before dawn, but each rescue attempt sends it in a different direction.\nNarrative engine: countdown to a visible change, followed by a choice about what matters\nHook and promise: A paper boat glides toward the end of the pier as the sky changes from dusk toward dawn. / Find out whether the friends can send one last boat on its way before morning.\nProtagonist and motivation: jun / Jun wants to make the tiny boat's journey feel important.\nConflict and obstacle: Jun wants to control the boat's route while Kito wants to stop it from drifting away. / The boat keeps moving beyond their imagined route, and dawn is arriving.\nEscalation: They follow the boat along the shore. A turn in the camera makes it seem lost. The sky brightens before either can agree on a route.\nReveal: The boat's journey is already complete when the friends stop trying to own its direction.\nClimax: They choose to wave goodbye rather than chase the drifting boat.\nResolution and emotional payoff: The friends watch the boat move into open water and start their own walk into the new day. / Letting something continue without controlling it can be an act of care.\nTwist: The boat did not need rescuing; the friends needed to agree on when to let it go.\nTarget: 60 seconds, 30 fps, 1800 frames.\n\nUse the episode schema at story_intelligence/episode.schema.json. The only built-in environment is `lakeside_park`. Verified characters: jun, kito. Outfits: jun, kito. Actions/modes: bench, fall, march, push, sit, stand, stroll, swing. Arm poses: cheek, clutch, hang, heart, hip, open, photo, reach, sad, seat, string, stringLow, up, wave. Expressions: neutral, stern, grin, laugh, whistle, nervous, shock, relief, relief_open, dazed, pained, smile, smile_closed, lick, sad, sadlook, hope, soft, closed. Held props: photo. Effects: burst, crack, dream, glow, heart, leaf, mug, puff, rain, shield, sparkle, stars, sunny. Lighting: day, golden, night, dusk, dawn.\n\nInclude a hook-payoff beat id, varied camera angles and moves, clear visual action that works without narration, character motivations and decisions, sound/music cue sheets, a memorable ending, and continuity notes. Keep the plot materially different from previous episodes. Do not claim cues are renderer-playable audio; sound is mixed externally. Return one JSON episode object only. Mark any unsupported art as custom requirements; do not invent built-in assets.",
+      "originality_review": {
+        "status": "no_high_similarity_match",
+        "most_similar": {
+          "episode_id": "included-the-moon-that-followed-us",
+          "title": "The Moon That Followed Us",
+          "similarity_score": 3,
+          "advisory_threshold": 62,
+          "above_threshold": false,
+          "field_scores": {
+            "narrative_engine_id": 0,
+            "archetype": 0,
+            "central_conflict": 0,
+            "hook_category": 0,
+            "twist": 4,
+            "emotional_arc": 0,
+            "ending_type": 0,
+            "narrative_structure": 0,
+            "narration_structure": 0,
+            "dialogue_signature": 0,
+            "character_motivations": 0,
+            "important_props": 50,
+            "environment": 100,
+            "distinctive_visual_moments": 0,
+            "narration_fingerprint": 0,
+            "dialogue_fingerprint": 0
+          },
+          "language_overlap": 6,
+          "reasons": [
+            "environment matches (100%)"
+          ]
+        },
+        "comparisons": [
+          {
+            "episode_id": "included-the-moon-that-followed-us",
+            "title": "The Moon That Followed Us",
+            "similarity_score": 3,
+            "advisory_threshold": 62,
+            "above_threshold": false,
+            "field_scores": {
+              "narrative_engine_id": 0,
+              "archetype": 0,
+              "central_conflict": 0,
+              "hook_category": 0,
+              "twist": 4,
+              "emotional_arc": 0,
+              "ending_type": 0,
+              "narrative_structure": 0,
+              "narration_structure": 0,
+              "dialogue_signature": 0,
+              "character_motivations": 0,
+              "important_props": 50,
+              "environment": 100,
+              "distinctive_visual_moments": 0,
+              "narration_fingerprint": 0,
+              "dialogue_fingerprint": 0
+            },
+            "language_overlap": 6,
+            "reasons": [
+              "environment matches (100%)"
+            ]
+          }
+        ],
+        "note": "Advisory originality signal only; it is not an automatic copyright, policy, or monetization verdict."
+      }
+    }
+  ],
+  "selected_concept": {
+    "concept_id": "silent-encore",
+    "title": "The Silent Encore",
+    "premise": "Jun invents a one-character show beside the lakeside path, unaware that Kito is copying every pose just out of frame.",
+    "target_audience": "children_and_families_ages_4_9",
+    "duration_seconds": 60,
+    "genre": "playful friendship story",
+    "archetype": "an unnoticed audience becomes a surprise performer",
+    "narrative_engine": "a performance changes when the observer joins in",
+    "narrative_engine_id": "audience_to_duet_reversal",
+    "hook_category": "emotional_curiosity",
+    "hook": {
+      "category": "emotional_curiosity",
+      "mechanism": "Jun bows to an empty park, then hears one very enthusiastic clap from off-screen.",
+      "text": "Jun bows to an empty park, then hears one very enthusiastic clap from off-screen.",
+      "promise": "Discover who is watching Jun's tiny performance and why they stay quiet.",
+      "payoff": "They bow to each other, not to an imaginary crowd.",
+      "payoff_beat_id": "resolution",
+      "ratings": {
+        "immediate_comprehension": 4,
+        "curiosity_gap": 4,
+        "visual_impact": 4,
+        "story_relevance": 5,
+        "promise_payoff_consistency": 5,
+        "age_suitability": 5
+      },
+      "score": 90
+    },
+    "protagonist": "jun",
+    "other_character": "kito",
+    "motivation": "Jun wants to make Kito smile without asking directly.",
+    "conflict": "Jun performs for an audience they believe is not there, while Kito is too shy to reveal themself.",
+    "obstacle": "Each time Jun turns toward the sound, Kito freezes in a matching pose.",
+    "antagonist_or_obstacle": "Mutual shyness and a playful misunderstanding.",
+    "escalation": [
+      "Jun tries a grand pose.",
+      "A silent copy appears in a new camera angle.",
+      "Jun makes the performance smaller and more personal."
+    ],
+    "unexpected_development": "Kito steps into frame and turns the audience into a duet.",
+    "climax": "The friends perform one deliberately ridiculous pose together.",
+    "resolution": "They bow to each other, not to an imaginary crowd.",
+    "emotional_payoff": "A small invitation can make it easier for a shy friend to join.",
+    "twist": "The mystery audience was copying the performance because they wanted to take part.",
+    "ending_type": "playful mirrored pose",
+    "story_beats": [
+      "hook",
+      "introduce the performer",
+      "set a make-a-friend-smile goal",
+      "a clap answers the bow",
+      "copycat poses appear",
+      "choose a simple invitation",
+      "Kito steps into view",
+      "perform together",
+      "bow to one another",
+      "hold the mirrored pose"
+    ],
+    "narrative_structure": [
+      "hook",
+      "introduce the performer",
+      "set a make-a-friend-smile goal",
+      "a clap answers the bow",
+      "copycat poses appear",
+      "choose a simple invitation",
+      "Kito steps into view",
+      "perform together",
+      "bow to one another",
+      "hold the mirrored pose"
+    ],
+    "narration_structure": "curious hook, visual repetition, changing camera reveals, warm comic button",
+    "dialogue_signature": "mostly physical performance with one inviting line",
+    "visual_moments": [
+      "bow to empty space",
+      "off-screen clap reaction",
+      "matching silhouettes at opposite frame edges",
+      "two friends bowing to each other"
+    ],
+    "topic_lens": "a secret moon-shaped shadow in the lakeside park that seems to know when two friends need courage",
+    "required_assets": {
+      "environment": "lakeside_park",
+      "characters": [
+        "jun",
+        "kito"
+      ],
+      "props": [],
+      "effects": [
+        "burst",
+        "stars"
+      ],
+      "actions": [
+        "wave",
+        "open",
+        "stand",
+        "stroll"
+      ],
+      "character_modes": [
+        "stand",
+        "stroll"
+      ],
+      "arm_poses": [
+        "wave",
+        "open"
+      ],
+      "expressions": [
+        "nervous",
+        "shock",
+        "hope",
+        "laugh"
+      ],
+      "camera_coverage": [
+        "wide with negative space",
+        "edge-of-frame reveal",
+        "alternating close-ups",
+        "centered two-shot"
+      ],
+      "custom_requirements": []
+    },
+    "renderer_capability_note": "Only the current lakeside_park environment and listed renderer capabilities are assumed; any other item is custom work.",
+    "scriptwriter_prompt": "Write an original family-friendly narration and a complete shot-by-shot episode specification for \"The Silent Encore\" for viewers ages 4-9. Do not write or modify renderer code.\n\nApproved premise: Jun invents a one-character show beside the lakeside path, unaware that Kito is copying every pose just out of frame.\nNarrative engine: a performance changes when the observer joins in\nHook and promise: Jun bows to an empty park, then hears one very enthusiastic clap from off-screen. / Discover who is watching Jun's tiny performance and why they stay quiet.\nProtagonist and motivation: jun / Jun wants to make Kito smile without asking directly.\nConflict and obstacle: Jun performs for an audience they believe is not there, while Kito is too shy to reveal themself. / Each time Jun turns toward the sound, Kito freezes in a matching pose.\nEscalation: Jun tries a grand pose. A silent copy appears in a new camera angle. Jun makes the performance smaller and more personal.\nReveal: Kito steps into frame and turns the audience into a duet.\nClimax: The friends perform one deliberately ridiculous pose together.\nResolution and emotional payoff: They bow to each other, not to an imaginary crowd. / A small invitation can make it easier for a shy friend to join.\nTwist: The mystery audience was copying the performance because they wanted to take part.\nTarget: 60 seconds, 30 fps, 1800 frames.\n\nUse the episode schema at story_intelligence/episode.schema.json. The only built-in environment is `lakeside_park`. Verified characters: jun, kito. Outfits: jun, kito. Actions/modes: bench, fall, march, push, sit, stand, stroll, swing. Arm poses: cheek, clutch, hang, heart, hip, open, photo, reach, sad, seat, string, stringLow, up, wave. Expressions: neutral, stern, grin, laugh, whistle, nervous, shock, relief, relief_open, dazed, pained, smile, smile_closed, lick, sad, sadlook, hope, soft, closed. Held props: photo. Effects: burst, crack, dream, glow, heart, leaf, mug, puff, rain, shield, sparkle, stars, sunny. Lighting: day, golden, night, dusk, dawn.\n\nInclude a hook-payoff beat id, varied camera angles and moves, clear visual action that works without narration, character motivations and decisions, sound/music cue sheets, a memorable ending, and continuity notes. Keep the plot materially different from previous episodes. Do not claim cues are renderer-playable audio; sound is mixed externally. Return one JSON episode object only. Mark any unsupported art as custom requirements; do not invent built-in assets.",
+    "originality_review": {
+      "status": "no_high_similarity_match",
+      "most_similar": {
+        "episode_id": "included-the-moon-that-followed-us",
+        "title": "The Moon That Followed Us",
+        "similarity_score": 1,
+        "advisory_threshold": 62,
+        "above_threshold": false,
+        "field_scores": {
+          "narrative_engine_id": 0,
+          "archetype": 0,
+          "central_conflict": 0,
+          "hook_category": 0,
+          "twist": 0,
+          "emotional_arc": 0,
+          "ending_type": 0,
+          "narrative_structure": 0,
+          "narration_structure": 9,
+          "dialogue_signature": 0,
+          "character_motivations": 7,
+          "important_props": 0,
+          "environment": 100,
+          "distinctive_visual_moments": 0,
+          "narration_fingerprint": 0,
+          "dialogue_fingerprint": 0
+        },
+        "language_overlap": 1,
+        "reasons": [
+          "environment matches (100%)"
+        ]
+      },
+      "comparisons": [
+        {
+          "episode_id": "included-the-moon-that-followed-us",
+          "title": "The Moon That Followed Us",
+          "similarity_score": 1,
+          "advisory_threshold": 62,
+          "above_threshold": false,
+          "field_scores": {
+            "narrative_engine_id": 0,
+            "archetype": 0,
+            "central_conflict": 0,
+            "hook_category": 0,
+            "twist": 0,
+            "emotional_arc": 0,
+            "ending_type": 0,
+            "narrative_structure": 0,
+            "narration_structure": 9,
+            "dialogue_signature": 0,
+            "character_motivations": 7,
+            "important_props": 0,
+            "environment": 100,
+            "distinctive_visual_moments": 0,
+            "narration_fingerprint": 0,
+            "dialogue_fingerprint": 0
+          },
+          "language_overlap": 1,
+          "reasons": [
+            "environment matches (100%)"
+          ]
+        }
+      ],
+      "note": "Advisory originality signal only; it is not an automatic copyright, policy, or monetization verdict."
+    }
+  },
+  "story_versions": [
+    {
+      "version": 1,
+      "episode_id": "ai-silent-encore-20261221-123759",
+      "path": "C:\\Users\\jmonteja\\roblox-style-video\\pipelines\\vintage\\workspace\\planning\\story-intelligence\\productions\\vintage-20261221-123759-a6e55b\\episode.json"
+    }
+  ],
+  "script_versions": [
+    {
+      "version": 1,
+      "episode_id": "ai-silent-encore-20261221-123759",
+      "path": "C:\\Users\\jmonteja\\roblox-style-video\\pipelines\\vintage\\workspace\\planning\\story-intelligence\\productions\\vintage-20261221-123759-a6e55b\\episode.json"
+    }
+  ],
+  "ai": {
+    "provider": "deterministic-fallback",
+    "model": null,
+    "ai_called": false,
+    "used_fallback": true
+  },
+  "originality_reports": [],
+  "editorial_reports": [],
+  "asset_inventory": null,
+  "renderer": {
+    "status": "not_rendered",
+    "configuration": null
+  },
+  "preview": {
+    "status": "rendered",
+    "location": "C:\\Users\\jmonteja\\roblox-style-video\\pipelines\\vintage\\workspace\\video\\productions\\ai-silent-encore-20261221-123759\\preview\\preview.mp4",
+    "qa": {
+      "status": "warning",
+      "can_finalize": true,
+      "findings": [
+        {
+          "check": "schema",
+          "level": "pass",
+          "message": "Episode passes the declared JSON and renderer capability checks."
+        },
+        {
+          "check": "assets",
+          "level": "pass",
+          "message": "All shot characters are declared assets."
+        },
+        {
+          "check": "scene_references",
+          "level": "pass",
+          "message": "Shot IDs are unique."
+        },
+        {
+          "check": "continuity",
+          "level": "pass",
+          "message": "Character positions and actions are present for all blocked shots."
+        },
+        {
+          "check": "hook",
+          "level": "pass",
+          "message": "Hook payoff beat is explicitly linked."
+        },
+        {
+          "check": "repetition",
+          "level": "pass",
+          "message": "Shot camera movements vary or are appropriately limited."
+        },
+        {
+          "check": "editorial:hook_effectiveness",
+          "level": "pass",
+          "message": "Hook score is 90/100; verify the visual promise is paid off on screen."
+        },
+        {
+          "check": "editorial:narrative_progression",
+          "level": "pass",
+          "message": "The specification has a goal, obstacles, character choice, reveal, climax, and resolution."
+        },
+        {
+          "check": "editorial:visual_storytelling",
+          "level": "pass",
+          "message": "Every shot has a narrative purpose; verify the story remains understandable with audio muted."
+        },
+        {
+          "check": "editorial:originality",
+          "level": "pass",
+          "message": "Highest similarity is 1% against The Moon That Followed Us; compare story mechanics and revise if this is a superficial variation."
+        },
+        {
+          "check": "editorial:age_appropriateness",
+          "level": "pass",
+          "message": "Potentially sensitive terms require adult editorial review: "
+        },
+        {
+          "check": "editorial:title_and_thumbnail_integrity",
+          "level": "pass",
+          "message": "Potentially misleading title phrasing: "
+        },
+        {
+          "check": "editorial:copyright_and_branding",
+          "level": "pass",
+          "message": "Possible third-party brand/character references need licensing and originality review: "
+        },
+        {
+          "check": "editorial:audio_pacing",
+          "level": "warning",
+          "message": "Narration density is 0.33 words per second; a listening pass and audio-mix QA remain required."
+        },
+        {
+          "check": "editorial:audio_quality",
+          "level": "pass",
+          "message": "Check intelligibility, loudness, clipping, SFX masking, and sync in the final mix."
+        },
+        {
+          "check": "editorial:asset_licensing",
+          "level": "pass",
+          "message": "Confirm ownership/license for every source audio or media asset; code capability alone does not grant rights."
+        },
+        {
+          "check": "editorial:platform_quality",
+          "level": "pass",
+          "message": "Passing this internal gate does not guarantee YouTube or Facebook distribution or monetization."
+        },
+        {
+          "check": "render",
+          "level": "pass",
+          "message": "Preview file exists and is non-empty: C:\\Users\\jmonteja\\roblox-style-video\\pipelines\\vintage\\workspace\\video\\productions\\ai-silent-encore-20261221-123759\\preview\\preview.mp4"
+        }
+      ],
+      "summary": {
+        "pass": 17,
+        "warning": 1,
+        "fail": 0
+      }
+    }
+  },
+  "qa_results": [
+    {
+      "stage": "preview",
+      "report": {
+        "status": "warning",
+        "can_finalize": true,
+        "findings": [
+          {
+            "check": "schema",
+            "level": "pass",
+            "message": "Episode passes the declared JSON and renderer capability checks."
+          },
+          {
+            "check": "assets",
+            "level": "pass",
+            "message": "All shot characters are declared assets."
+          },
+          {
+            "check": "scene_references",
+            "level": "pass",
+            "message": "Shot IDs are unique."
+          },
+          {
+            "check": "continuity",
+            "level": "pass",
+            "message": "Character positions and actions are present for all blocked shots."
+          },
+          {
+            "check": "hook",
+            "level": "pass",
+            "message": "Hook payoff beat is explicitly linked."
+          },
+          {
+            "check": "repetition",
+            "level": "pass",
+            "message": "Shot camera movements vary or are appropriately limited."
+          },
+          {
+            "check": "editorial:hook_effectiveness",
+            "level": "pass",
+            "message": "Hook score is 90/100; verify the visual promise is paid off on screen."
+          },
+          {
+            "check": "editorial:narrative_progression",
+            "level": "pass",
+            "message": "The specification has a goal, obstacles, character choice, reveal, climax, and resolution."
+          },
+          {
+            "check": "editorial:visual_storytelling",
+            "level": "pass",
+            "message": "Every shot has a narrative purpose; verify the story remains understandable with audio muted."
+          },
+          {
+            "check": "editorial:originality",
+            "level": "pass",
+            "message": "Highest similarity is 1% against The Moon That Followed Us; compare story mechanics and revise if this is a superficial variation."
+          },
+          {
+            "check": "editorial:age_appropriateness",
+            "level": "pass",
+            "message": "Potentially sensitive terms require adult editorial review: "
+          },
+          {
+            "check": "editorial:title_and_thumbnail_integrity",
+            "level": "pass",
+            "message": "Potentially misleading title phrasing: "
+          },
+          {
+            "check": "editorial:copyright_and_branding",
+            "level": "pass",
+            "message": "Possible third-party brand/character references need licensing and originality review: "
+          },
+          {
+            "check": "editorial:audio_pacing",
+            "level": "warning",
+            "message": "Narration density is 0.33 words per second; a listening pass and audio-mix QA remain required."
+          },
+          {
+            "check": "editorial:audio_quality",
+            "level": "pass",
+            "message": "Check intelligibility, loudness, clipping, SFX masking, and sync in the final mix."
+          },
+          {
+            "check": "editorial:asset_licensing",
+            "level": "pass",
+            "message": "Confirm ownership/license for every source audio or media asset; code capability alone does not grant rights."
+          },
+          {
+            "check": "editorial:platform_quality",
+            "level": "pass",
+            "message": "Passing this internal gate does not guarantee YouTube or Facebook distribution or monetization."
+          },
+          {
+            "check": "render",
+            "level": "pass",
+            "message": "Preview file exists and is non-empty: C:\\Users\\jmonteja\\roblox-style-video\\pipelines\\vintage\\workspace\\video\\productions\\ai-silent-encore-20261221-123759\\preview\\preview.mp4"
+          }
+        ],
+        "summary": {
+          "pass": 17,
+          "warning": 1,
+          "fail": 0
+        }
+      }
+    }
+  ],
+  "approvals": {
+    "concept": {
+      "status": "pending",
+      "approved_at": null,
+      "note": ""
+    },
+    "story": {
+      "status": "pending",
+      "approved_at": null,
+      "note": ""
+    },
+    "production_script": {
+      "status": "pending",
+      "approved_at": null,
+      "note": ""
+    },
+    "preview": {
+      "status": "pending",
+      "approved_at": null,
+      "note": ""
+    },
+    "final_render_authorization": {
+      "status": "pending",
+      "approved_at": null,
+      "note": ""
+    }
+  },
+  "final_render": {
+    "status": "not_authorized",
+    "location": null
+  },
+  "publication": {
+    "status": "not_published",
+    "location": null,
+    "published_at": null
+  }
+}

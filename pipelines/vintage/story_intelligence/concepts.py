@@ -8,7 +8,7 @@ from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
 
-from .catalog import load_catalog
+from .catalog import environments, load_catalog
 from .history import HISTORY_PATH, load_history
 from .hooks import score_hook
 from .originality import review_originality
@@ -352,7 +352,8 @@ BLUEPRINTS = [
 ]
 
 
-def generate_concepts(topic=None, seconds=60, seed=None, history_path=HISTORY_PATH, catalog=None):
+def generate_concepts(topic=None, seconds=60, seed=None, history_path=HISTORY_PATH, catalog=None,
+                      environment=None, previous_environment=None):
     if not isinstance(seconds, int) or isinstance(seconds, bool) or not 15 <= seconds <= 180:
         raise ValueError("Concept duration must be an integer from 15 to 180 seconds")
     catalog = catalog or load_catalog()
@@ -361,22 +362,37 @@ def generate_concepts(topic=None, seconds=60, seed=None, history_path=HISTORY_PA
     history = load_history(history_path)
     seed_value = str(seed if seed is not None else secrets.token_hex(8))
     rng = random.Random(seed_value)
+    available = environments(catalog)
+    sets = catalog.get("sets", {})
+    if environment is None:
+        choices = [ident for ident in sets if ident != previous_environment] or list(sets)
+        environment = rng.choice(choices) if choices else catalog["environment"]["id"]
+    if environment not in available:
+        raise ValueError(f"Unknown Vintage environment {environment!r}; choose from {', '.join(available)}")
+    reusable = environment in sets
+    environment_props = available[environment]["world_object_ids"]
+    characters = catalog["characters"][:2]
+    layout_seed = None
+    if reusable:
+        characters = rng.sample(catalog["characters"][2:], 2)
+        layout_seed = rng.getrandbits(32)
     candidates = []
     for blueprint in BLUEPRINTS:
-        blueprint = _adapt_characters(blueprint, catalog["characters"][:2])
+        if reusable and blueprint["id"] in {"bench-seat-standoff", "last-boat-before-dawn",
+                                            "one-boat-two-captains", "cloud-curtain"}:
+            continue
+        blueprint = _adapt_blueprint(blueprint, characters, sets[environment]["label"] if reusable else None)
         if not set(blueprint["actions"]) <= set(catalog["character_modes"]) | set(catalog["arm_poses"]):
             continue
-        if not set((blueprint["protagonist"], catalog["characters"][1]
-                    if blueprint["protagonist"] == catalog["characters"][0]
-                    else catalog["characters"][0])) <= set(catalog["characters"]):
+        if blueprint["protagonist"] not in characters:
             continue
         if not set(blueprint["expressions"]) <= set(catalog["expressions"]):
             continue
         if not set(blueprint["effects"]) <= set(catalog["effect_cards"]):
             continue
-        if not set(blueprint["props"]) <= set(catalog["held_props"]) | set(catalog["environment"]["world_object_ids"]):
+        if not set(blueprint["props"]) <= set(catalog["held_props"]) | set(environment_props):
             continue
-        concept = _make_concept(blueprint, seconds, topic, catalog, catalog["characters"][:2])
+        concept = _make_concept(blueprint, seconds, topic, catalog, characters, environment, layout_seed)
         concept["originality_review"] = review_originality(_identity(concept), history)
         candidates.append(concept)
     candidates = [
@@ -467,7 +483,8 @@ def render_concept_pack(pack):
 
 **Audience:** Ages 4-9 and families  
 **Duration:** {pack['duration_seconds']} seconds at 30 fps  
-**Approved renderer environment:** lakeside park only  
+**Renderer environment:** {pack['concepts'][0]['required_assets']['environment']}
+
 **Topic lens:** {pack['topic_lens'] or 'open'}  
 
 Five concepts are selected from different narrative engines and compared with {pack['history_count']} approved episode(s). Similarity scores are advisory only.
@@ -476,7 +493,7 @@ Five concepts are selected from different narrative engines and compared with {p
 """
 
 
-def _make_concept(blueprint, seconds, topic, catalog, characters):
+def _make_concept(blueprint, seconds, topic, catalog, characters, environment, layout_seed):
     ratings = {
         "immediate_comprehension": 4,
         "curiosity_gap": 4,
@@ -526,7 +543,7 @@ def _make_concept(blueprint, seconds, topic, catalog, characters):
         "visual_moments": list(blueprint["visual_moments"]),
         "topic_lens": topic or "",
         "required_assets": {
-            "environment": "lakeside_park",
+            "environment": environment,
             "characters": [blueprint["protagonist"], characters[1] if blueprint["protagonist"] == characters[0]
                            else characters[0]],
             "props": list(blueprint["props"]),
@@ -538,14 +555,18 @@ def _make_concept(blueprint, seconds, topic, catalog, characters):
             "camera_coverage": list(blueprint["camera_coverage"]),
             "custom_requirements": [],
         },
-        "renderer_capability_note": "Only the current lakeside_park environment and listed renderer capabilities are assumed; any other item is custom work.",
+        "renderer_capability_note": "Use the selected environment and listed capabilities; other assets require custom work.",
         "scriptwriter_prompt": "",
     }
+    if layout_seed is not None:
+        concept["required_assets"]["layout_seed"] = layout_seed
     concept["scriptwriter_prompt"] = _scriptwriter_prompt(concept, catalog)
     return concept
 
 
 def _scriptwriter_prompt(concept, catalog):
+    assets = concept["required_assets"]
+    layout = f" Use layout_seed {assets['layout_seed']}." if "layout_seed" in assets else ""
     return f"""Write an original family-friendly narration and a complete shot-by-shot episode specification for "{concept['title']}" for viewers ages 4-9. Do not write or modify renderer code.
 
 Approved premise: {concept['premise']}
@@ -560,7 +581,7 @@ Resolution and emotional payoff: {concept['resolution']} / {concept['emotional_p
 Twist: {concept['twist']}
 Target: {concept['duration_seconds']} seconds, 30 fps, {concept['duration_seconds'] * FPS} frames.
 
-Use the episode schema at story_intelligence/episode.schema.json. The only built-in environment is `lakeside_park`. Verified characters: {', '.join(catalog['characters'])}. Outfits: {', '.join(catalog['outfits'])}. Actions/modes: {', '.join(catalog['character_modes'])}. Arm poses: {', '.join(catalog['arm_poses'])}. Expressions: {', '.join(catalog['expressions'])}. Held props: {', '.join(catalog['held_props'])}. Effects: {', '.join(catalog['effect_cards'])}. Lighting: {', '.join(catalog['lighting_presets'])}.
+Use the episode schema at story_intelligence/episode.schema.json. Use environment `{assets['environment']}`.{layout} Cast: {', '.join(assets['characters'])} (each outfit matches its card ID). Actions/modes: {', '.join(catalog['character_modes'])}. Arm poses: {', '.join(catalog['arm_poses'])}. Expressions: {', '.join(catalog['expressions'])}. Held props: {', '.join(catalog['held_props'])}. Effects: {', '.join(catalog['effect_cards'])}. Lighting: {', '.join(catalog['lighting_presets'])}.
 
 Include a hook-payoff beat id, varied camera angles and moves, clear visual action that works without narration, character motivations and decisions, sound/music cue sheets, a memorable ending, and continuity notes. Keep the plot materially different from previous episodes. Do not claim cues are renderer-playable audio; sound is mixed externally. Return one JSON episode object only. Mark any unsupported art as custom requirements; do not invent built-in assets."""
 
@@ -579,7 +600,7 @@ def _identity(concept):
         "character_motivations": [concept["motivation"]],
         "central_conflict": concept["conflict"],
         "antagonist_or_obstacle": concept["antagonist_or_obstacle"],
-        "environment": "lakeside_park",
+        "environment": concept["required_assets"]["environment"],
         "important_props": concept["required_assets"]["props"],
         "emotional_arc": [concept["motivation"], concept["emotional_payoff"]],
         "major_turning_points": concept["escalation"],
@@ -593,7 +614,7 @@ def _identity(concept):
     }
 
 
-def _adapt_characters(blueprint, characters):
+def _adapt_blueprint(blueprint, characters, setting):
     adapted = deepcopy(blueprint)
     replacements = {"jun": characters[0], "kito": characters[1]}
 
@@ -607,6 +628,13 @@ def _adapt_characters(blueprint, characters):
                 return replacements[value.lower()]
             for old, new in replacements.items():
                 value = re.sub(rf"\b{old}\b", new.title(), value, flags=re.IGNORECASE)
+        if setting:
+            value = re.sub(r"\blakeside(?: path| bench)?\b", lambda match: {
+                "lakeside path": setting, "lakeside bench": "seat"
+            }.get(match[0], setting), value)
+            value = re.sub(r"\bpark\b", setting, value)
+            value = re.sub(r"\bbench\b", "seat", value)
+            value = re.sub(r"\btree\b", "plant", value)
         return value
 
     return replace(adapted)

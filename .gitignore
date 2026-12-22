@@ -20,6 +20,7 @@ pipelines/vintage/workspace/video/work/
 pipelines/vintage/workspace/video/stills/
 pipelines/vintage/workspace/video/thumb/
 pipelines/vintage/__pycache__/
+pipelines/vintage/**/__pycache__/
 pipelines/vintage/cloud/__pycache__/
 pipelines/blocky/workspace/
 pipelines/blocky/__pycache__/

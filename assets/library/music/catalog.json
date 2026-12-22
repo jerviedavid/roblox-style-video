@@ -1,0 +1,979 @@
+{
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "tracks": {
+    "canon-in-d-major.mp3": {
+      "title": "Canon in D Major",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100301",
+      "credit": "Canon in D Major Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["book-summaries", "geography-facts", "health-wellness", "history", "mythology-folklore", "philosophy", "psychology-facts", "relationship-advice", "sleep-relaxation", "education", "travel"]
+    },
+    "cephalopod.mp3": {
+      "title": "Cephalopod",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200081",
+      "credit": "Cephalopod Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "animal-facts", "animal-facts copy", "conspiracy-mysteries", "scary-stories", "space-astronomy", "tech-gadgets", "true-crime", "unsolved-mysteries", "science", "pets"]
+    },
+    "string-impromptu-number-1.mp3": {
+      "title": "String Impromptu Number 1",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300004",
+      "credit": "String Impromptu Number 1 Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["celebrity-net-worth", "documentary-homade", "finance", "life-hacks", "luxury", "motivation", "netflix-recommendations", "survival-tips", "entertainment", "people", "howto", "news", "film"]
+    },
+    "carnivale-intrigue.mp3": {
+      "title": "Carnivale Intrigue",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500028",
+      "credit": "Carnivale Intrigue Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["mythology-folklore", "netflix-recommendations", "luxury", "motivation", "entertainment", "comedy"]
+    },
+    "fearless-first.mp3": {
+      "title": "Fearless First",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600058",
+      "credit": "Fearless First Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "finance", "life-hacks", "survival-tips", "tech-gadgets", "howto", "sports"]
+    },
+    "the-dread.mp3": {
+      "title": "The Dread",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100048",
+      "credit": "The Dread Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "scary-stories", "true-crime", "unsolved-mysteries", "mystery", "horror"]
+    },
+    "long-note-three.mp3": {
+      "title": "Long Note Three",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100424",
+      "credit": "Long Note Three Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["book-summaries", "documentary-homade", "history", "philosophy", "psychology-facts", "sleep-relaxation", "space-astronomy", "education", "science"]
+    },
+    "iron-bacon.mp3": {
+      "title": "Iron Bacon",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200011",
+      "credit": "Iron Bacon Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "celebrity-net-worth", "finance", "life-hacks", "luxury", "tech-gadgets", "technology", "business"]
+    },
+    "at-the-shore.mp3": {
+      "title": "At The Shore",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100770",
+      "credit": "At The Shore Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["animal-facts", "animal-facts copy", "geography-facts", "health-wellness", "relationship-advice", "sleep-relaxation", "survival-tips", "travel", "pets", "nature"]
+    },
+    "8bit-dungeon-boss.mp3": {
+      "title": "8bit Dungeon Boss",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200067",
+      "credit": "8bit Dungeon Boss Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "tech-gadgets", "gaming", "space-astronomy"]
+    },
+    "8bit-dungeon-level.mp3": {
+      "title": "8bit Dungeon Level",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200066",
+      "credit": "8bit Dungeon Level Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "conspiracy-mysteries", "scary-stories", "space-astronomy", "tech-gadgets", "true-crime", "unsolved-mysteries", "gaming"]
+    },
+    "fluffing-a-duck.mp3": {
+      "title": "Fluffing a Duck",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100768",
+      "credit": "Fluffing a Duck Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["animal-facts", "book-summaries", "life-hacks", "netflix-recommendations", "comedy", "pets"]
+    },
+    "sneaky-snitch.mp3": {
+      "title": "Sneaky Snitch",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772",
+      "credit": "Sneaky Snitch Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "history", "psychology-facts", "true-crime", "unsolved-mysteries", "comedy"]
+    },
+    "investigations.mp3": {
+      "title": "Investigations",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646",
+      "credit": "Investigations Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["book-summaries", "conspiracy-mysteries", "documentary-homade", "history", "psychology-facts", "true-crime", "unsolved-mysteries"]
+    },
+    "carefree.mp3": {
+      "title": "Carefree",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037",
+      "credit": "Carefree Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["health-wellness", "life-hacks", "motivation", "relationship-advice", "sleep-relaxation", "travel", "education"]
+    },
+    "faster-does-it.mp3": {
+      "title": "Faster Does It",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100794",
+      "credit": "Faster Does It Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "celebrity-net-worth", "finance", "life-hacks", "motivation", "tech-gadgets", "howto", "sports"]
+    },
+    "monkeys-spinning-monkeys.mp3": {
+      "title": "Monkeys Spinning Monkeys",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011",
+      "credit": "Monkeys Spinning Monkeys Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["animal-facts", "book-summaries", "life-hacks", "netflix-recommendations", "pets", "comedy"]
+    },
+    "local-forecast-slower.mp3": {
+      "title": "Local Forecast - Slower",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300011",
+      "credit": "Local Forecast - Slower Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["geography-facts", "health-wellness", "luxury", "relationship-advice", "sleep-relaxation", "travel", "documentary-homade"]
+    },
+    "edm-detection-mode.mp3": {
+      "title": "EDM Detection Mode",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500026",
+      "credit": "EDM Detection Mode Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "finance", "motivation", "tech-gadgets", "gaming", "sports"]
+    },
+    "darkest-child.mp3": {
+      "title": "Darkest Child",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100783",
+      "credit": "Darkest Child Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "mythology-folklore", "scary-stories", "true-crime", "unsolved-mysteries", "horror"]
+    },
+    "despair-and-triumph.mp3": {
+      "title": "Despair and Triumph",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400012",
+      "credit": "Despair and Triumph Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["celebrity-net-worth", "documentary-homade", "finance", "history", "motivation", "philosophy", "true-crime"]
+    },
+    "hero-down.mp3": {
+      "title": "Hero Down",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100880",
+      "credit": "Hero Down Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["documentary-homade", "history", "motivation", "mythology-folklore", "survival-tips", "film"]
+    },
+    "ghost-story.mp3": {
+      "title": "Ghost Story",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300034",
+      "credit": "Ghost Story Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "scary-stories", "sleep-relaxation", "unsolved-mysteries", "horror"]
+    },
+    "lightless-dawn.mp3": {
+      "title": "Lightless Dawn",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100655",
+      "credit": "Lightless Dawn Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "documentary-homade", "scary-stories", "space-astronomy", "true-crime", "unsolved-mysteries"]
+    },
+    "floating-cities.mp3": {
+      "title": "Floating Cities",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600018",
+      "credit": "Floating Cities Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "geography-facts", "luxury", "philosophy", "space-astronomy", "tech-gadgets"]
+    },
+    "on-the-ground.mp3": {
+      "title": "On the Ground",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400030",
+      "credit": "On the Ground Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["celebrity-net-worth", "conspiracy-mysteries", "documentary-homade", "finance", "history", "psychology-facts", "true-crime"]
+    },
+    "almost-new.mp3": {
+      "title": "Almost New",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800008",
+      "credit": "Almost New Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["book-summaries", "geography-facts", "health-wellness", "mythology-folklore", "philosophy", "relationship-advice", "sleep-relaxation"]
+    },
+    "impact-prelude.mp3": {
+      "title": "Impact Prelude",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100617",
+      "credit": "Impact Prelude Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["documentary-homade", "geography-facts", "history", "philosophy", "space-astronomy", "education"]
+    },
+    "hidden-agenda.mp3": {
+      "title": "Hidden Agenda",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200102",
+      "credit": "Hidden Agenda Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "life-hacks", "psychology-facts", "scary-stories", "true-crime", "unsolved-mysteries"]
+    },
+    "spy-glass.mp3": {
+      "title": "Spy Glass",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500058",
+      "credit": "Spy Glass Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "documentary-homade", "history", "psychology-facts", "true-crime", "unsolved-mysteries"]
+    },
+    "oppressive-gloom.mp3": {
+      "title": "Oppressive Gloom",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100885",
+      "credit": "Oppressive Gloom Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "scary-stories", "true-crime", "unsolved-mysteries", "horror"]
+    },
+    "day-of-chaos.mp3": {
+      "title": "Day of Chaos",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300040",
+      "credit": "Day of Chaos Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "scary-stories", "true-crime", "unsolved-mysteries", "horror"]
+    },
+    "five-armies.mp3": {
+      "title": "Five Armies",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100875",
+      "credit": "Five Armies Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["documentary-homade", "history", "motivation", "mythology-folklore", "survival-tips", "film"]
+    },
+    "professor-umlaut.mp3": {
+      "title": "Professor Umlaut",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600020",
+      "credit": "Professor Umlaut Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["book-summaries", "conspiracy-mysteries", "life-hacks", "netflix-recommendations", "psychology-facts", "comedy"]
+    },
+    "funkorama.mp3": {
+      "title": "Funkorama",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100474",
+      "credit": "Funkorama Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["celebrity-net-worth", "finance", "life-hacks", "luxury", "motivation", "tech-gadgets", "business"]
+    },
+    "happy-boy-end-theme.mp3": {
+      "title": "Happy Boy End Theme",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100648",
+      "credit": "Happy Boy End Theme Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["animal-facts", "life-hacks", "motivation", "netflix-recommendations", "relationship-advice", "comedy", "pets"]
+    },
+    "pixelland.mp3": {
+      "title": "Pixelland",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500076",
+      "credit": "Pixelland Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "animal-facts", "netflix-recommendations", "tech-gadgets", "gaming", "comedy", "pets"]
+    },
+    "wholesome.mp3": {
+      "title": "Wholesome",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900022",
+      "credit": "Wholesome Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["book-summaries", "health-wellness", "motivation", "relationship-advice", "sleep-relaxation", "education"]
+    },
+    "jaunty-gumption.mp3": {
+      "title": "Jaunty Gumption",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300017",
+      "credit": "Jaunty Gumption Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "book-summaries", "life-hacks", "motivation", "mythology-folklore", "netflix-recommendations", "tech-gadgets", "gaming", "comedy"]
+    },
+    "dentaneosuchus-hunt.mp3": {
+      "title": "Dentaneosuchus Hunt",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500003",
+      "credit": "Dentaneosuchus Hunt Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["animal-facts", "documentary-homade", "history", "geography-facts"]
+    },
+    "sauropod-spotting.mp3": {
+      "title": "Sauropod Spotting",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500002",
+      "credit": "Sauropod Spotting Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["animal-facts", "documentary-homade", "history", "geography-facts"]
+    },
+    "cretaceous-dawn.mp3": {
+      "title": "Cretaceous Dawn",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2500001",
+      "credit": "Cretaceous Dawn Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["animal-facts", "documentary-homade", "history", "geography-facts"]
+    },
+    "that-zen-moment.mp3": {
+      "title": "That Zen Moment",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2400001",
+      "credit": "That Zen Moment Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["health-wellness", "philosophy", "sleep-relaxation", "geography-facts"]
+    },
+    "mesmerizing-galaxy.mp3": {
+      "title": "Mesmerizing Galaxy",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300011",
+      "credit": "Mesmerizing Galaxy Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "space-astronomy", "tech-gadgets", "science"]
+    },
+    "equatorial-complex.mp3": {
+      "title": "Equatorial Complex",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300008",
+      "credit": "Equatorial Complex Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "space-astronomy", "geography-facts", "science"]
+    },
+    "cloud-dancer.mp3": {
+      "title": "Cloud Dancer",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300007",
+      "credit": "Cloud Dancer Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["motivation", "health-wellness", "ai-future-tech", "tech-gadgets"]
+    },
+    "brain-dance.mp3": {
+      "title": "Brain Dance",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300006",
+      "credit": "Brain Dance Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "psychology-facts", "tech-gadgets", "science"]
+    },
+    "vibing-over-venus.mp3": {
+      "title": "Vibing Over Venus",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300005",
+      "credit": "Vibing Over Venus Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["space-astronomy", "tech-gadgets", "health-wellness", "science"]
+    },
+    "southern-gothic.mp3": {
+      "title": "Southern Gothic",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300004",
+      "credit": "Southern Gothic Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["scary-stories", "conspiracy-mysteries", "true-crime", "unsolved-mysteries"]
+    },
+    "morning.mp3": {
+      "title": "Morning",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003",
+      "credit": "Morning Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["health-wellness", "life-hacks", "motivation", "relationship-advice"]
+    },
+    "evening.mp3": {
+      "title": "Evening",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300002",
+      "credit": "Evening Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["sleep-relaxation", "health-wellness", "relationship-advice", "philosophy"]
+    },
+    "paradise-found.mp3": {
+      "title": "Paradise Found",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300000",
+      "credit": "Paradise Found Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["travel", "geography-facts", "motivation", "relationship-advice"]
+    },
+    "boogie-party.mp3": {
+      "title": "Boogie Party",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2200002",
+      "credit": "Boogie Party Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["motivation", "netflix-recommendations", "celebrity-net-worth", "comedy"]
+    },
+    "journey-to-ascend.mp3": {
+      "title": "Journey To Ascend",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2200001",
+      "credit": "Journey To Ascend Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["geography-facts", "survival-tips", "mythology-folklore", "travel"]
+    },
+    "space-jazz.mp3": {
+      "title": "Space Jazz",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100030",
+      "credit": "Space Jazz Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["space-astronomy", "ai-future-tech", "science", "sleep-relaxation"]
+    },
+    "adventures-in-adventureland.mp3": {
+      "title": "Adventures in Adventureland",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100029",
+      "credit": "Adventures in Adventureland Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["mythology-folklore", "survival-tips", "history", "netflix-recommendations"]
+    },
+    "funky-boxstep.mp3": {
+      "title": "Funky Boxstep",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100011",
+      "credit": "Funky Boxstep Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["luxury", "netflix-recommendations", "celebrity-net-worth", "comedy"]
+    },
+    "pleasant-porridge.mp3": {
+      "title": "Pleasant Porridge",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100004",
+      "credit": "Pleasant Porridge Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["book-summaries", "netflix-recommendations", "life-hacks", "comedy"]
+    },
+    "late-night-radio.mp3": {
+      "title": "Late Night Radio",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100003",
+      "credit": "Late Night Radio Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["sleep-relaxation", "health-wellness", "luxury", "relationship-advice"]
+    },
+    "voxel-revolution.mp3": {
+      "title": "Voxel Revolution",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000025",
+      "credit": "Voxel Revolution Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["gaming", "ai-future-tech", "tech-gadgets", "motivation"]
+    },
+    "newer-wave.mp3": {
+      "title": "Newer Wave",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000024",
+      "credit": "Newer Wave Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["tech-gadgets", "ai-future-tech", "motivation", "finance"]
+    },
+    "neon-laser-horizon.mp3": {
+      "title": "Neon Laser Horizon",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000023",
+      "credit": "Neon Laser Horizon Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["finance", "tech-gadgets", "ai-future-tech", "motivation"]
+    },
+    "ether-vox.mp3": {
+      "title": "Ether Vox",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000022",
+      "credit": "Ether Vox Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["sleep-relaxation", "space-astronomy", "philosophy", "health-wellness"]
+    },
+    "bleeping-demo.mp3": {
+      "title": "Bleeping Demo",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000021",
+      "credit": "Bleeping Demo Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["tech-gadgets", "ai-future-tech", "life-hacks", "howto"]
+    },
+    "scp-x7x-6th-floor.mp3": {
+      "title": "SCP-x7x (6th Floor)",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000013",
+      "credit": "SCP-x7x (6th Floor) Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["scary-stories", "conspiracy-mysteries", "true-crime", "unsolved-mysteries", "horror"]
+    },
+    "tiki-bar-mixer.mp3": {
+      "title": "Tiki Bar Mixer",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000006",
+      "credit": "Tiki Bar Mixer Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["travel", "geography-facts", "animal-facts", "comedy"]
+    },
+    "moonlight-beach.mp3": {
+      "title": "Moonlight Beach",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000005",
+      "credit": "Moonlight Beach Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["travel", "geography-facts", "health-wellness", "relationship-advice"]
+    },
+    "energizing.mp3": {
+      "title": "Energizing",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900040",
+      "credit": "Energizing Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["motivation", "health-wellness", "life-hacks", "education"]
+    },
+    "kalimba-relaxation-music.mp3": {
+      "title": "Kalimba Relaxation Music",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900039",
+      "credit": "Kalimba Relaxation Music Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["sleep-relaxation", "health-wellness", "book-summaries", "relationship-advice"]
+    },
+    "study-and-relax.mp3": {
+      "title": "Study And Relax",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900030",
+      "credit": "Study And Relax Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["book-summaries", "sleep-relaxation", "psychology-facts", "education"]
+    },
+    "aquarium.mp3": {
+      "title": "Aquarium",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900026",
+      "credit": "Aquarium Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["animal-facts", "geography-facts", "science", "nature"]
+    },
+    "celebration.mp3": {
+      "title": "Celebration",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900023",
+      "credit": "Celebration Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["motivation", "luxury", "finance", "entertainment"]
+    },
+    "lotus.mp3": {
+      "title": "Lotus",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900019",
+      "credit": "Lotus Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["sleep-relaxation", "health-wellness", "geography-facts", "philosophy"]
+    },
+    "stay-the-course.mp3": {
+      "title": "Stay the Course",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900018",
+      "credit": "Stay the Course Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "survival-tips", "true-crime", "unsolved-mysteries"]
+    },
+    "almost-bliss.mp3": {
+      "title": "Almost Bliss",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900015",
+      "credit": "Almost Bliss Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["health-wellness", "sleep-relaxation", "relationship-advice", "travel"]
+    },
+    "half-mystery.mp3": {
+      "title": "Half Mystery",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900009",
+      "credit": "Half Mystery Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "true-crime", "psychology-facts", "unsolved-mysteries"]
+    },
+    "beauty-flow.mp3": {
+      "title": "Beauty Flow",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900008",
+      "credit": "Beauty Flow Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["health-wellness", "life-hacks", "tech-gadgets", "psychology-facts"]
+    },
+    "past-sadness.mp3": {
+      "title": "Past Sadness",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900007",
+      "credit": "Past Sadness Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["health-wellness", "relationship-advice", "philosophy", "sleep-relaxation"]
+    },
+    "symmetry.mp3": {
+      "title": "Symmetry",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900006",
+      "credit": "Symmetry Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["scary-stories", "conspiracy-mysteries", "true-crime", "unsolved-mysteries", "horror"]
+    },
+    "midnight-tale.mp3": {
+      "title": "Midnight Tale",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900004",
+      "credit": "Midnight Tale Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["mythology-folklore", "history", "book-summaries", "netflix-recommendations"]
+    },
+    "magistar.mp3": {
+      "title": "Magistar",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900003",
+      "credit": "Magistar Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["mythology-folklore", "space-astronomy", "motivation", "film"]
+    },
+    "leaving-home.mp3": {
+      "title": "Leaving Home",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900002",
+      "credit": "Leaving Home Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["relationship-advice", "health-wellness", "documentary-homade", "book-summaries"]
+    },
+    "envision.mp3": {
+      "title": "Envision",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900000",
+      "credit": "Envision Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["psychology-facts", "conspiracy-mysteries", "ai-future-tech", "unsolved-mysteries"]
+    },
+    "onion-capers.mp3": {
+      "title": "Onion Capers",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800023",
+      "credit": "Onion Capers Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["comedy", "life-hacks", "animal-facts", "netflix-recommendations"]
+    },
+    "le-grand-chase.mp3": {
+      "title": "Le Grand Chase",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800021",
+      "credit": "Le Grand Chase Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["comedy", "netflix-recommendations", "life-hacks", "entertainment"]
+    },
+    "flying-kerfuffle.mp3": {
+      "title": "Flying Kerfuffle",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800020",
+      "credit": "Flying Kerfuffle Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["motivation", "comedy", "relationship-advice", "entertainment"]
+    },
+    "dream-catcher.mp3": {
+      "title": "Dream Catcher",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800019",
+      "credit": "Dream Catcher Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["psychology-facts", "sleep-relaxation", "tech-gadgets", "unsolved-mysteries"]
+    },
+    "laserpack.mp3": {
+      "title": "Laserpack",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800018",
+      "credit": "Laserpack Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "tech-gadgets", "gaming", "motivation"]
+    },
+    "derp-nugget.mp3": {
+      "title": "Derp Nugget",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800013",
+      "credit": "Derp Nugget Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["animal-facts", "comedy", "gaming", "netflix-recommendations"]
+    },
+    "the-britons.mp3": {
+      "title": "The Britons",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2600004",
+      "credit": "The Britons Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["history", "mythology-folklore", "documentary-homade", "netflix-recommendations"]
+    },
+    "goblin-tinker-soldier-spy.mp3": {
+      "title": "Goblin Tinker Soldier Spy",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300001",
+      "credit": "Goblin Tinker Soldier Spy Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["comedy", "gaming", "life-hacks", "mythology-folklore"]
+    },
+    "fox-tale-waltz-part-1.mp3": {
+      "title": "Fox Tale Waltz Part 1",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100028",
+      "credit": "Fox Tale Waltz Part 1 Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["mythology-folklore", "netflix-recommendations", "history", "comedy"]
+    },
+    "grand-dark-waltz-trio-vivace.mp3": {
+      "title": "Grand Dark Waltz Trio Vivace",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100027",
+      "credit": "Grand Dark Waltz Trio Vivace Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["relationship-advice", "health-wellness", "sleep-relaxation", "luxury"]
+    },
+    "valse-gymnopedie.mp3": {
+      "title": "Valse Gymnopedie",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100012",
+      "credit": "Valse Gymnopedie Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["philosophy", "sleep-relaxation", "health-wellness", "luxury"]
+    },
+    "ancient-mystery-waltz-presto.mp3": {
+      "title": "Ancient Mystery Waltz (Presto)",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100007",
+      "credit": "Ancient Mystery Waltz (Presto) Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["conspiracy-mysteries", "history", "mythology-folklore", "unsolved-mysteries"]
+    },
+    "ethernight-club.mp3": {
+      "title": "Ethernight Club",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100002",
+      "credit": "Ethernight Club Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "tech-gadgets", "conspiracy-mysteries", "space-astronomy"]
+    },
+    "guzheng-city.mp3": {
+      "title": "Guzheng City",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100001",
+      "credit": "Guzheng City Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["travel", "geography-facts", "luxury", "health-wellness"]
+    },
+    "aerosol-of-my-love.mp3": {
+      "title": "Aerosol of my Love",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000020",
+      "credit": "Aerosol of my Love Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["relationship-advice", "netflix-recommendations", "comedy", "life-hacks"]
+    },
+    "scp-x6x-hopes.mp3": {
+      "title": "SCP-x6x (Hopes)",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000012",
+      "credit": "SCP-x6x (Hopes) Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["scary-stories", "conspiracy-mysteries", "true-crime", "unsolved-mysteries", "horror"]
+    },
+    "island-meet-and-greet.mp3": {
+      "title": "Island Meet and Greet",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000004",
+      "credit": "Island Meet and Greet Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["travel", "geography-facts", "comedy", "animal-facts"]
+    },
+    "trouble-with-tribals.mp3": {
+      "title": "Trouble with Tribals",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000002",
+      "credit": "Trouble with Tribals Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["survival-tips", "history", "documentary-homade", "action"]
+    },
+    "a-very-brady-special.mp3": {
+      "title": "A Very Brady Special",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900060",
+      "credit": "A Very Brady Special Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["documentary-homade", "netflix-recommendations", "history", "people"]
+    },
+    "blippy-trance.mp3": {
+      "title": "Blippy Trance",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900055",
+      "credit": "Blippy Trance Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["ai-future-tech", "tech-gadgets", "gaming", "life-hacks"]
+    },
+    "ancient-rite.mp3": {
+      "title": "Ancient Rite",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900048",
+      "credit": "Ancient Rite Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["mythology-folklore", "history", "philosophy", "documentary-homade"]
+    },
+    "night-vigil.mp3": {
+      "title": "Night Vigil",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900047",
+      "credit": "Night Vigil Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["history", "documentary-homade", "mythology-folklore", "sleep-relaxation"]
+    },
+    "screen-saver.mp3": {
+      "title": "Screen Saver",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900046",
+      "credit": "Screen Saver Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["tech-gadgets", "ai-future-tech", "gaming", "space-astronomy"]
+    },
+    "adding-the-sun.mp3": {
+      "title": "Adding the Sun",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900041",
+      "credit": "Adding the Sun Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["motivation", "health-wellness", "education", "life-hacks"]
+    },
+    "mana-two-part-1.mp3": {
+      "title": "Mana Two - Part 1",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900036",
+      "credit": "Mana Two - Part 1 Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["sleep-relaxation", "health-wellness", "philosophy", "relationship-advice"]
+    },
+    "still-pickin.mp3": {
+      "title": "Still Pickin",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900033",
+      "credit": "Still Pickin Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["travel", "animal-facts", "comedy", "survival-tips"]
+    },
+    "hillbilly-swing.mp3": {
+      "title": "Hillbilly Swing",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900032",
+      "credit": "Hillbilly Swing Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["comedy", "travel", "animal-facts", "netflix-recommendations"]
+    },
+    "del-rio-bravo.mp3": {
+      "title": "Del Rio Bravo",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900031",
+      "credit": "Del Rio Bravo Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["travel", "geography-facts", "history", "relationship-advice"]
+    },
+    "krampus-workshop.mp3": {
+      "title": "Krampus Workshop",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900029",
+      "credit": "Krampus Workshop Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["mythology-folklore", "scary-stories", "netflix-recommendations", "comedy"]
+    },
+    "realizer.mp3": {
+      "title": "Realizer",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900024",
+      "credit": "Realizer Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["motivation", "tech-gadgets", "entertainment", "finance"]
+    },
+    "verano-sensual.mp3": {
+      "title": "Verano Sensual",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900020",
+      "credit": "Verano Sensual Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["luxury", "relationship-advice", "travel", "celebrity-net-worth"]
+    },
+    "fuzzball-parade.mp3": {
+      "title": "Fuzzball Parade",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900017",
+      "credit": "Fuzzball Parade Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["comedy", "animal-facts", "netflix-recommendations", "pets"]
+    },
+    "sincerely.mp3": {
+      "title": "Sincerely",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900016",
+      "credit": "Sincerely Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["relationship-advice", "health-wellness", "psychology-facts", "philosophy"]
+    },
+    "tyrant.mp3": {
+      "title": "Tyrant",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900014",
+      "credit": "Tyrant Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["motivation", "tech-gadgets", "scary-stories", "conspiracy-mysteries"]
+    },
+    "raving-energy.mp3": {
+      "title": "Raving Energy",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900013",
+      "credit": "Raving Energy Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["motivation", "gaming", "sports", "tech-gadgets"]
+    },
+    "rising-tide.mp3": {
+      "title": "Rising Tide",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900010",
+      "credit": "Rising Tide Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["documentary-homade", "celebrity-net-worth", "finance", "people"]
+    },
+    "glitter-blast.mp3": {
+      "title": "Glitter Blast",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900001",
+      "credit": "Glitter Blast Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["comedy", "animal-facts", "pets", "motivation"]
+    },
+    "crusade-heavy-industry.mp3": {
+      "title": "Crusade - Heavy Industry",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800022",
+      "credit": "Crusade - Heavy Industry Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["mythology-folklore", "history", "survival-tips", "documentary-homade"]
+    },
+    "northern-glade.mp3": {
+      "title": "Northern Glade",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800017",
+      "credit": "Northern Glade Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["sleep-relaxation", "health-wellness", "animal-facts", "nature"]
+    },
+    "farm.mp3": {
+      "title": "Farm",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800016",
+      "credit": "Farm Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["animal-facts", "survival-tips", "life-hacks", "nature"]
+    },
+    "manor.mp3": {
+      "title": "Manor",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800015",
+      "credit": "Manor Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["gaming", "life-hacks", "tech-gadgets", "comedy"]
+    },
+    "cottages.mp3": {
+      "title": "Cottages",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800014",
+      "credit": "Cottages Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["sleep-relaxation", "health-wellness", "relationship-advice", "geography-facts"]
+    },
+    "club-seamus.mp3": {
+      "title": "Club Seamus",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800012",
+      "credit": "Club Seamus Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["entertainment", "comedy", "luxury", "netflix-recommendations"]
+    },
+    "arroz-con-pollo.mp3": {
+      "title": "Arroz Con Pollo",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800011",
+      "credit": "Arroz Con Pollo Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["travel", "geography-facts", "history", "comedy"]
+    },
+    "morgana-rides.mp3": {
+      "title": "Morgana Rides",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800010",
+      "credit": "Morgana Rides Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["mythology-folklore", "conspiracy-mysteries", "scary-stories", "unsolved-mysteries"]
+    },
+    "twisting.mp3": {
+      "title": "Twisting",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800009",
+      "credit": "Twisting Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["documentary-homade", "psychology-facts", "true-crime", "film"]
+    },
+    "loopster.mp3": {
+      "title": "Loopster",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800007",
+      "credit": "Loopster Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["entertainment", "comedy", "tech-gadgets", "life-hacks"]
+    },
+    "fantasia-fantasia.mp3": {
+      "title": "Fantasia Fantasia",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800006",
+      "credit": "Fantasia Fantasia Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["mythology-folklore", "netflix-recommendations", "motivation", "film"]
+    },
+    "werq.mp3": {
+      "title": "Werq",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800005",
+      "credit": "Werq Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["motivation", "tech-gadgets", "life-hacks", "entertainment"]
+    },
+    "townie-loop.mp3": {
+      "title": "Townie Loop",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800003",
+      "credit": "Townie Loop Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["life-hacks", "animal-facts", "comedy", "health-wellness"]
+    },
+    "captain-scurvy.mp3": {
+      "title": "Captain Scurvy",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800000",
+      "credit": "Captain Scurvy Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["comedy", "travel", "geography-facts", "mythology-folklore"]
+    },
+    "man-down.mp3": {
+      "title": "Man Down",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700086",
+      "credit": "Man Down Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["documentary-homade", "history", "relationship-advice", "philosophy"]
+    },
+    "outfoxing-the-fox.mp3": {
+      "title": "Outfoxing the Fox",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700083",
+      "credit": "Outfoxing the Fox Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["animal-facts", "pets", "comedy", "life-hacks"]
+    },
+    "andreas-theme.mp3": {
+      "title": "Andreas Theme",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700080",
+      "credit": "Andreas Theme Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["tech-gadgets", "ai-future-tech", "documentary-homade", "film"]
+    },
+    "jet-fueled-vixen.mp3": {
+      "title": "Jet Fueled Vixen",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700079",
+      "credit": "Jet Fueled Vixen Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["tech-gadgets", "finance", "motivation", "sports"]
+    },
+    "smooth-lovin.mp3": {
+      "title": "Smooth Lovin",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700077",
+      "credit": "Smooth Lovin Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "categories": ["luxury", "relationship-advice", "health-wellness", "celebrity-net-worth"]
+    }
+  }
+}

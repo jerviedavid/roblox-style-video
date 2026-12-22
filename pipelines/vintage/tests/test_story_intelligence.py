@@ -158,7 +158,7 @@ class StoryIntelligenceTests(unittest.TestCase):
         self.assertEqual(provider.retries, 1)
 
     def test_ai_episode_expansion_returns_valid_episode_or_deterministic_fallback(self):
-        concept_pack = generate_concepts(seed="episode-expansion-test")
+        concept_pack = generate_concepts(seed="episode-expansion-test", environment="lakeside_park")
         concept = concept_pack["concepts"][0]
         episode, result, fallback = expand_concept_to_episode(concept, load_catalog(), provider=None)
         self.assertTrue(fallback)
@@ -248,7 +248,7 @@ class StoryIntelligenceTests(unittest.TestCase):
                 approve_episode(episode, path)
 
     def test_five_concepts_use_distinct_engines_and_verified_assets(self):
-        pack = generate_concepts(seed="unit-test-concepts")
+        pack = generate_concepts(seed="unit-test-concepts", environment="lakeside_park")
         self.assertEqual(len(pack["concepts"]), 5)
         self.assertEqual(len({item["narrative_engine_id"] for item in pack["concepts"]}), 5)
         catalog = load_catalog()
@@ -261,6 +261,34 @@ class StoryIntelligenceTests(unittest.TestCase):
             self.assertLessEqual(set(assets["effects"]), set(catalog["effect_cards"]))
             self.assertLessEqual(set(assets["character_modes"]), set(catalog["character_modes"]))
             self.assertLessEqual(set(assets["arm_poses"]), set(catalog["arm_poses"]))
+
+    def test_auto_generation_changes_sets_and_fixed_seed_replays_the_design(self):
+        first = generate_concepts(seed="reusable-set-test")
+        assets = first["concepts"][0]["required_assets"]
+        second = generate_concepts(seed="reusable-set-test", previous_environment=assets["environment"])
+        self.assertNotEqual(second["concepts"][0]["required_assets"]["environment"], assets["environment"])
+        replay = generate_concepts(seed="reusable-set-test")
+        self.assertEqual(replay["concepts"], first["concepts"])
+        variant = generate_concepts(seed="new-layout", environment=assets["environment"])
+        self.assertNotEqual(variant["concepts"][0]["required_assets"]["layout_seed"], assets["layout_seed"])
+        self.assertTrue(set(assets["characters"]).isdisjoint({"jun", "kito"}))
+
+    def test_reusable_sets_validate_and_adapt_with_their_selected_layout(self):
+        catalog = load_catalog()
+        for setting in ("city", "home", "street", "hospital"):
+            with self.subTest(setting=setting):
+                concept = generate_concepts(seed="design-test", environment=setting)["concepts"][0]
+                episode, _, _ = expand_concept_to_episode(concept, catalog)
+                self.assertEqual(episode["assets"]["environment"], setting)
+                self.assertEqual(episode["assets"]["layout_seed"], concept["required_assets"]["layout_seed"])
+                self.assertIn("export const SET", generate_story_module(episode))
+                episode["shots"][0]["world_state"]["reflection"] = 0.5
+                with self.assertRaisesRegex(EpisodeValidationError, "reflection"):
+                    validate_episode(episode)
+                del episode["shots"][0]["world_state"]["reflection"]
+                del episode["assets"]["layout_seed"]
+                with self.assertRaisesRegex(EpisodeValidationError, "layout_seed"):
+                    validate_episode(episode)
 
     def test_portable_concepts_use_the_bundled_characters_and_props(self):
         catalog = load_catalog(ROOT / "story_intelligence" / "assets.portable.json")

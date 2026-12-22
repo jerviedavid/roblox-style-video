@@ -27,6 +27,11 @@ WORKSPACE = PACKAGE_DIR.parent / "workspace"
 DEFAULT_CATALOG_REPORT = WORKSPACE / "planning" / "story-intelligence" / "capability-catalog.json"
 
 
+def _last_generated_environment(root):
+    latest = max(root.glob("*/episode.json"), key=lambda path: path.stat().st_mtime_ns, default=None)
+    return load_episode(latest)["assets"]["environment"] if latest else None
+
+
 def main(argv=None, renderer_root=None, history_path=HISTORY_PATH, catalog_path=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -35,6 +40,7 @@ def main(argv=None, renderer_root=None, history_path=HISTORY_PATH, catalog_path=
     concepts.add_argument("--topic", help="Optional topic lens; unsupported assets are never assumed")
     concepts.add_argument("--seconds", type=int, default=60)
     concepts.add_argument("--seed", help="Repeatable concept selection seed")
+    concepts.add_argument("--environment", help="Choose a built-in set instead of selecting automatically")
     concepts.add_argument("--output-root", type=Path, default=PACKS_DIR)
 
     discover = commands.add_parser("discover", help="Refresh a machine-readable catalog from renderer source")
@@ -75,6 +81,7 @@ def main(argv=None, renderer_root=None, history_path=HISTORY_PATH, catalog_path=
     generate.add_argument("--topic", help="Creative brief or story topic")
     generate.add_argument("--seconds", type=int, default=60)
     generate.add_argument("--seed")
+    generate.add_argument("--environment", help="Choose a built-in set instead of varying it automatically")
     generate.add_argument("--provider", choices=["openai-compatible", "none"], default=None)
     generate.add_argument("--concept-index", type=int, default=0)
     generate.add_argument("--output-root", type=Path)
@@ -111,8 +118,11 @@ def main(argv=None, renderer_root=None, history_path=HISTORY_PATH, catalog_path=
                 provider_error = str(error)
         else:
             provider_error = "AI provider disabled with --provider none"
-        pack_result = generate_ai_concepts(args.topic, args.seconds, args.seed,
-                                          history_path, catalog, provider)
+        previous = None
+        if catalog.get("sets") and args.environment is None:
+            previous = _last_generated_environment(args.output_root or LIFECYCLE_DIR)
+        pack_result = generate_ai_concepts(args.topic, args.seconds, args.seed, history_path, catalog,
+                                           provider, environment=args.environment, previous_environment=previous)
         pack = pack_result.data
         if args.output_root:
             destination = write_concept_pack(pack, args.output_root)
@@ -150,13 +160,16 @@ def main(argv=None, renderer_root=None, history_path=HISTORY_PATH, catalog_path=
             "episode": str(episode_path),
             "concept_index": index,
             "selected_title": selected["title"],
+            "environment": episode["assets"]["environment"],
+            "layout_seed": episode["assets"].get("layout_seed"),
             "generation": pack["generation"],
         }, ensure_ascii=False, indent=2))
         return 0
     if args.command == "concepts":
         catalog = load_catalog(catalog_path) if catalog_path else load_catalog()
         _verify_if_available(catalog, renderer_root)
-        pack = generate_concepts(args.topic, args.seconds, args.seed, history_path, catalog)
+        pack = generate_concepts(args.topic, args.seconds, args.seed, history_path, catalog,
+                                 environment=args.environment)
         destination = write_concept_pack(pack, args.output_root)
         print(f"Generated five concepts: {destination / 'concept-pack.md'}")
         print(f"Structured concept pack: {destination / 'concept-pack.json'}")

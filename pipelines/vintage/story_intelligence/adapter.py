@@ -15,6 +15,7 @@ def generate_story_module(episode, catalog=None):
 const EPISODE = {data};
 const FPS = 30;
 export const N = EPISODE.metadata.duration_frames;
+export const SET = {{ id: EPISODE.assets.environment, seed: EPISODE.assets.layout_seed ?? 0 }};
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = (x) => {{ x = clamp(x); return x * x * (3 - 2 * x); }};
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);

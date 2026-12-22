@@ -55,8 +55,11 @@ The verified catalog is
 [`assets.json`](./assets.json). `discover` extracts capabilities from the live
 renderer source. Review the report before using `--update-catalog`; changes to
 source hashes indicate the catalog should be checked, not blindly trusted.
-Only the existing `jun` and `kito` cards, lakeside park, listed expressions,
-poses, modes, props, effects, and lighting are treated as renderer-supported.
+Use the catalog's listed cards, environments, expressions, poses, modes, props,
+effects, and lighting. Local reusable sets require `assets.layout_seed` (an
+unsigned 32-bit integer); keep it fixed within an episode. Stage actors near
+`[0, 0, 0]` and initially frame from positive Z. Lake-specific `world_state`
+fields and world props are unavailable on the reusable sets.
 The renderer is portrait 9:16. Audio cues are mix instructions only; narration,
 dialogue, music, and sound effects must be mixed outside the renderer.
 
